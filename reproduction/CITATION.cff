@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this reproducibility package and the accompanying manuscript."
+title: "Classical Communication Area Laws and Rate--Exponent Trade-offs in Modular Quantum Error Correction"
+type: software
+authors:
+  - family-names: "Scavino Alfaro"
+    given-names: "Vicenzo"
+license:
+  - MIT
+  - CC-BY-4.0
+# archive identifiers
+doi: "10.5281/zenodo.24815192"
+repository-code: "https://github.com/vicenzoscavino1999/modular-qec-communication"

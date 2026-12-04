@@ -1,0 +1,276 @@
+{
+  "manuscript/main.tex": {
+    "source": "manuscript_arxiv/main.tex",
+    "sha256": "9c2acd7576f89543522f5ca59561002697f5fd326112d68f910b4f89e6d953aa"
+  },
+  "manuscript/evidence.tex": {
+    "source": "manuscript_arxiv/evidence.tex",
+    "sha256": "33b5e1af2940f9296d892fd99b22e1e2101fd91c1fc2b101ee985af2ec450b02"
+  },
+  "manuscript/references.bib": {
+    "source": "manuscript_arxiv/references.bib",
+    "sha256": "b4bf367d1dcbe09f6ed51f4c43c580c4050ca1eb49fffc9bda7d52ad82b779f5"
+  },
+  "manuscript/main.bbl": {
+    "source": "manuscript_arxiv/main.bbl",
+    "sha256": "0ab7625e59c45437a9c104b61f31b5f3be2f0b2a4d2604d23e3954f48567db31"
+  },
+  "manuscript/main.pdf": {
+    "source": "manuscript_arxiv/main.pdf",
+    "sha256": "2c7496b593fb143762b2ddb859a912c70477e76c8a1ded4c939a3e69e47cc5eb"
+  },
+  "manuscript/figures/fig1_area_law_2d_scale.pdf": {
+    "source": "manuscript_arxiv/figures/fig1_area_law_2d_scale.pdf",
+    "sha256": "a851c32f0b51b6f3f37f3f7d3efb7a246a4621940bbbecc4d3335d9c2dadede5",
+    "measurement_source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/fig1_area_law_2d_scale.pdf"
+  },
+  "manuscript/figures/fig2_erasures_3L2_scale.pdf": {
+    "source": "manuscript_arxiv/figures/fig2_erasures_3L2_scale.pdf",
+    "sha256": "065a1008fd7c7ab4a2a8bfc68961617857d35d9686cebbd6d50445bb6b305ac9",
+    "measurement_source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/fig2_erasures_3L2_scale.pdf"
+  },
+  "manuscript/figures/fig3_comb_exact_dp.pdf": {
+    "source": "manuscript_arxiv/figures/fig3_comb_exact_dp.pdf",
+    "sha256": "bf28b14671e5e47063a16f7c19c48879b883d96dd3cf47b04a0259c211061d5b",
+    "measurement_source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/fig3_comb_exact_dp.pdf"
+  },
+  "manuscript/figures/fig4_2p1d_stim_modular.pdf": {
+    "source": "manuscript_arxiv/figures/fig4_2p1d_stim_modular.pdf",
+    "sha256": "56d5d0417f1ed767786d3fa54df377c2362d7d728231b3c536711d211591f45c",
+    "measurement_source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/fig4_2p1d_stim_modular.pdf"
+  },
+  "manuscript/figures/fig5a_willow_virtual_bipartition.pdf": {
+    "source": "manuscript_arxiv/figures/fig5a_willow_virtual_bipartition.pdf",
+    "sha256": "ec7dcb5925537285e217494fb2d49626caa2305649ef0bc426fc3ac500f3e2b1",
+    "measurement_source": "Piloto_costura/G3-20_Hardware_Real/fig5a_willow_virtual_bipartition.pdf"
+  },
+  "manuscript/figures/fig5b_kunlun_ibm_virtual_bipartition.pdf": {
+    "source": "manuscript_arxiv/figures/fig5b_kunlun_ibm_virtual_bipartition.pdf",
+    "sha256": "d1092ce9b918e62a6f8c7c3fc9a712fa0ad2630a32ee90b2ef73ef24411f286b",
+    "measurement_source": "Piloto_costura/G3-20_Hardware_Real/fig5b_kunlun_ibm_virtual_bipartition.pdf"
+  },
+  "data/planar_2d.json.gz": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/resultados_g3_19a.json",
+    "sha256": "2fc6cf4e069a3aa6b0dab160380849637a0785cc7f5f8750e23da5ef4968f681",
+    "public_payload_sha256": "efadc448e069e03ea35b02077dc58c359b3ba374aacff7fc42aca358d19886ed",
+    "normalized_fields": [
+      "/environment/executable"
+    ]
+  },
+  "data/erasures_3L2.json.gz": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/resultados_g3_19b.json",
+    "sha256": "4c1321d4a5241ae26882203da67d9bdd8934496839d32bb4b19f8bc8d429a758",
+    "public_payload_sha256": "893d9a7180630a255237f36e10ae7958da3dbd3b816a13688be5d0c8c3bd4350",
+    "normalized_fields": [
+      "/environment/executable"
+    ]
+  },
+  "data/comb_exact_dp.json.gz": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/resultados_g3_19c.json",
+    "sha256": "99a8d5904ce084f07c2e7944afdeee5958048691e225fd59e81c9ec5ca8d3b98",
+    "public_payload_sha256": "d0258d747c9b6f1678c21b9c6df6ecb1b124201f89838a93ac1af0c281ae06b3",
+    "normalized_fields": [
+      "/environment/executable"
+    ]
+  },
+  "data/circuit_2p1d.json.gz": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/resultados_g3_19d.json",
+    "sha256": "9bacb3cb8290976788373d8daa5d6459dff35fab95825d15d61c81ed07454c51",
+    "public_payload_sha256": "9bacb3cb8290976788373d8daa5d6459dff35fab95825d15d61c81ed07454c51",
+    "normalized_fields": []
+  },
+  "finite/13": {
+    "source": "Piloto_costura/G3-13_Teoria_NoLineal_y_Escalado_reproduccion.zip!src/minimal.json",
+    "sha256": "3e331cab95a3e074c5f3086e3dc3c797cca43d82e0154902465ffe176c639c39",
+    "archive_sha256": "176d890112aadaf18bb62c73d106d7557f9c16ddd13d32a8b9c9f0e571309ec0",
+    "canonical_object_sha256": "1bda78ab9a0b675952bb02f130c9606eafd57b3ceaa3c4b6b35e783db270861f"
+  },
+  "finite/15": {
+    "source": "Piloto_costura/G3-15_Ley_de_Area_y_Diagrama_Tasa_Exponente_reproduccion.zip!enlaces.json",
+    "sha256": "380259a093e7a4030676830d00152b748ed32ea75ef04107f16485c747d041f1",
+    "archive_sha256": "26da78ff7c157c2f75af01571af9a60f77b6438c5fdfda65023efffb77fa6a83",
+    "canonical_object_sha256": "325618bac9eeb86464895593c2ccd38c028a1a493915cbd1937c97a60cbd6f2b"
+  },
+  "finite/16": {
+    "source": "Piloto_costura/G3-16_Puerta_A_Umbrales_y_Separacion_Finita_reproduccion.zip!resultados.json",
+    "sha256": "768c91bc3f6b2b2672c1a0a6c7bdcb13bdd646107a9d59ded504a1400718f301",
+    "archive_sha256": "12b29071eeb7268f3d56311f8cfb027021fb479ee30742817ade8078a86f5b5b",
+    "canonical_object_sha256": "46416e6f4a8c1373cd97c503c46255f49057c0b5c7d2f4094fa52545c615a026"
+  },
+  "finite/17": {
+    "source": "Piloto_costura/G3-17_Puerta_A_Ruido_sin_aviso_reproduccion.zip!resultados.json",
+    "sha256": "dce2ecc0cf74242b6eca1c276c44a5ba8b48ea67ec7014a74b57135d1f2b51bf",
+    "archive_sha256": "886472c476d1aa0ddca9c4589d0fde61acd1875bfc8f0f1edd218e9327be698c",
+    "canonical_object_sha256": "14afbacfae983c66dd0bdbc088c162893581c75c01eef11c587434feba130037"
+  },
+  "finite/18": {
+    "source": "Piloto_costura/G3-18_Puerta_A_Dos_tasas_a_igual_ruido_reproduccion.zip!resultados.json",
+    "sha256": "f1a17164a5e1b44a35b51e1742afe19dba8c60db2bb22c0db4e0f405a59ee05d",
+    "archive_sha256": "a1446aad5fbe6a0309c2c06594ca620a7b0070f2aee0be74b44327eb99f1f97f",
+    "canonical_object_sha256": "d43fc32e41b14fa6c8a031f4ea966e05bfc4041d686aa2541a2609b6acfcf176"
+  },
+  "src/stage1_exact_theory/minimal.py": {
+    "source": "Piloto_costura/G3-13_Teoria_NoLineal_y_Escalado_reproduccion.zip!src/minimal.py",
+    "sha256": "61a31ec814ecda81eb7dd0fe9c5c55e9e3e98e70d7c2ab46a2a6b3b8f2a140cf"
+  },
+  "src/stage1_exact_theory/separation.py": {
+    "source": "Piloto_costura/G3-13_Teoria_NoLineal_y_Escalado_reproduccion.zip!src/separation.py",
+    "sha256": "f71f2b7fadd3a410505c7145489fec81066490dd76335be8c30f8aa0a99f16c9"
+  },
+  "src/stage1_exact_theory/parche.py": {
+    "source": "Piloto_costura/G3-15_Ley_de_Area_y_Diagrama_Tasa_Exponente_reproduccion.zip!parche.py",
+    "sha256": "a06d2a95c20c1113c9a65f6db89eec73ab4c4c05c5fe51f3c82762db4976ee5a"
+  },
+  "src/stage1_exact_theory/protocolo.py": {
+    "source": "Piloto_costura/G3-15_Ley_de_Area_y_Diagrama_Tasa_Exponente_reproduccion.zip!protocolo.py",
+    "sha256": "5d768acc9eadaf16c4aaf0ac150352405161afda5a798968a95ceccb14a7d789"
+  },
+  "src/stage1_exact_theory/borrados.py": {
+    "source": "Piloto_costura/G3-16_Puerta_A_Umbrales_y_Separacion_Finita_reproduccion.zip!borrados.py",
+    "sha256": "4b5d10d23189f32d85f8bbd889cf3cbec81ae8e28cfe3ce7183a5967a8a06cd8"
+  },
+  "src/stage1_exact_theory/frontera_finita.py": {
+    "source": "Piloto_costura/G3-16_Puerta_A_Umbrales_y_Separacion_Finita_reproduccion.zip!frontera_finita.py",
+    "sha256": "748a4f54b1bbb256edc75803607a9f661ba8335cdc47761accb9b7502b473d6c"
+  },
+  "src/stage1_exact_theory/frontera.py": {
+    "source": "Piloto_costura/G3-17_Puerta_A_Ruido_sin_aviso_reproduccion.zip!frontera.py",
+    "sha256": "27e4b15750151ce59d6d5a3a62f531d934adc276fc797673168f1ba72af3ceb5"
+  },
+  "src/stage1_exact_theory/plaqueta.py": {
+    "source": "Piloto_costura/G3-17_Puerta_A_Ruido_sin_aviso_reproduccion.zip!plaqueta.py",
+    "sha256": "a1630bd9053c236f09e17bdf4c3a317b7152e7c0e9572432932e71fe05ff26da"
+  },
+  "src/stage1_exact_theory/verificar.py": {
+    "source": "Piloto_costura/G3-17_Puerta_A_Ruido_sin_aviso_reproduccion.zip!verificar.py",
+    "sha256": "84e305b20f26b5a9b066c1d520e86a7c9c6f386230808cb000eb72608f8bd383"
+  },
+  "src/stage1_exact_theory/caras.py": {
+    "source": "Piloto_costura/G3-18_Puerta_A_Dos_tasas_a_igual_ruido_reproduccion.zip!caras.py",
+    "sha256": "f3e47a177b0fd759c6fcf0cd9c933ea832ccd64956d8ed9bd7a8b4ccd3bc6463"
+  },
+  "src/stage1_exact_theory/espectro.py": {
+    "source": "Piloto_costura/G3-18_Puerta_A_Dos_tasas_a_igual_ruido_reproduccion.zip!espectro.py",
+    "sha256": "4c0c1fac0935e72c0982a434fa3a624bfab1ace24a1a73ac8baf32b519c9deeb"
+  },
+  "src/core/planar_2d.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/frontera_2d_fast.py",
+    "sha256": "9d9ce7f238857d55a6e1e3e8d23f875abd3926fe561a35acc22d6cfc2a2e337d"
+  },
+  "src/core/erasures_3L2.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/borrados_3L2.py",
+    "sha256": "361d5b2f1c2bf756b51003f2faf0d13b93e89c9846792a920f8ee5a4010db3a6"
+  },
+  "src/stage2_planar_erasures/pfaffian_altura.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/pfaffian_altura.py",
+    "sha256": "15ae0713907a0d151a5825ecba879ebf0286563699284cc880924aff161d089c"
+  },
+  "src/stage3_comb_exact/peine_dp_exacto.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/peine_dp_exacto.py",
+    "sha256": "8a9d223948edb763589114118d1baa3db8143c2ddbf1ff1dadf1097d8bea660f"
+  },
+  "src/stage4_circuit_2p1d/puente_2p1d_exacto.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/puente_2p1d_exacto.py",
+    "sha256": "d9fcb880bfe7e2498d0ea4074ebd01061f36fcd6ad25fdbf7cf8013922df1f3a"
+  },
+  "src/stage4_circuit_2p1d/controles_g3_19d.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/controles_g3_19d.py",
+    "sha256": "f84b552c30248305e79618f737d72dc89db272029f47fabbdaf84ee4e586f831"
+  },
+  "src/core/frontier_2p1d.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/frontier_2p1d.py",
+    "sha256": "c24a1c43417cf5ecb524086600ef529d44a4e7c0ddcc893452e57943b15daad9"
+  },
+  "src/core/erasures_3L2_kernel.cpp": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/borrados_3L2_kernel.cpp",
+    "sha256": "b4eef1985feec9b53126f0554754f5cc08c617f36e9ee0259a8328fce04b1f93"
+  },
+  "src/stage2_planar_erasures/verificar_g3_19a.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/verificar_g3_19a.py",
+    "sha256": "9e73011e715bc95519c2568444b77f29786837596cd359d613cff6f39e276201"
+  },
+  "src/stage2_planar_erasures/verificar_g3_19b.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/verificar_g3_19b.py",
+    "sha256": "78e094dc8c7554cb5155b8412b187fd140864d5cbc86aa9a658c00a567d098ee"
+  },
+  "src/stage3_comb_exact/verificar_g3_19c.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/verificar_g3_19c.py",
+    "sha256": "1a632c3cb6dc6ae2aafcb6eb4ade5979b813b41658123f5e54c9a4265a01a277"
+  },
+  "src/stage4_circuit_2p1d/verificar_g3_19d.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/verificar_g3_19d.py",
+    "sha256": "a2cb2323b377fc1c1956458ae46b6601a82e786296a38375807cdadb48be18b8"
+  },
+  "src/stage2_planar_erasures/analisis_g3_19a.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/analisis_g3_19a.py",
+    "sha256": "cc6d4640aed13a26ae9b8c746405522abb69400125aae5a976ee87bbc54e66c2"
+  },
+  "src/stage2_planar_erasures/analisis_g3_19b.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/analisis_g3_19b.py",
+    "sha256": "1230cafd9d070ce2fefb472df0a76894922ea8191133a8de619051d2b4e6581a"
+  },
+  "src/stage4_circuit_2p1d/analisis_g3_19d.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/analisis_g3_19d.py",
+    "sha256": "d02c6f5ba85888be1163cd1b7e3e2035dce19c562896ce3212b482a2a3d378b7"
+  },
+  "src/stage3_comb_exact/figura_g3_19c.py": {
+    "source": "Piloto_costura/G3-19_Simulaciones_Gran_Escala/figura_g3_19c.py",
+    "sha256": "ba5421a748cab2603e7706363771012c94aae1ac9add04481d6c4034471b4b43"
+  },
+  "src/core/statistics.py": {
+    "source": "Piloto_costura/G3-20_Hardware_Real/estadistica_g3_20b.py",
+    "sha256": "f0f1143b7692ad509002080ff4dec0b522cea2015697e275a094dddee96ce6c0"
+  },
+  "src/stage5_hardware/g3_20a_willow.py": {
+    "source": "Piloto_costura/G3-20_Hardware_Real/g3_20a_willow.py",
+    "sha256": "9efcf5cdad9de050729d52bba83c6d5b5e0672cf3e5449534d064126fddf5c7e"
+  },
+  "src/stage5_hardware/g3_20b_kunlun_ibm.py": {
+    "source": "Piloto_costura/G3-20_Hardware_Real/g3_20b_kunlun_ibm.py",
+    "sha256": "358fe277d58158cfaf8158d42b87e793400249ba3a20778df81abcf57fe84dbe"
+  },
+  "src/stage5_hardware/cadena_ibm_g3_20b.py": {
+    "source": "Piloto_costura/G3-20_Hardware_Real/cadena_ibm_g3_20b.py",
+    "sha256": "9f3c4799cbe8116f2b76ea6055aeade1225e4b9d0800c42c764068588ebb739b"
+  },
+  "src/stage5_hardware/informe_g3_20b.py": {
+    "source": "Piloto_costura/G3-20_Hardware_Real/informe_g3_20b.py",
+    "sha256": "b0f79cc53c51b9e630acced0418ec2a71a69400105cdc3415f1851cb28345348"
+  },
+  "src/stage5_hardware/input_checksums.json": {
+    "source": "Piloto_costura/G3-20_Hardware_Real/fuentes/fuentes.json",
+    "sha256": "c3e2a04506afba55df271bf5badc63c68924f377eb3df65596a7a6d260faeaed"
+  },
+  "release/arxiv": {
+    "source": "manuscript_arxiv/arxiv_v1_source.tar.gz",
+    "sha256": "6897bf877e897e3faefe01d953d5742cbd3e33ae22e6d588697f0b7ded64f48c",
+    "distribution_sha256": "6897bf877e897e3faefe01d953d5742cbd3e33ae22e6d588697f0b7ded64f48c"
+  },
+  "data/hardware_willow.json.gz": {
+    "source": "Piloto_costura/G3-20_Hardware_Real/resultados_g3_20a_willow.json",
+    "sha256": "47911b18a14629a742f1e4e12acded85ab3b844c1a31793b92cb89f8522d3fdf",
+    "public_payload_sha256": "627afde299b74b8aef893d5bd076d39441904a780866e6255957dc9dc1e514f4",
+    "normalized_fields": [
+      "/frozen_module",
+      "/runtime/executable"
+    ]
+  },
+  "data/hardware_kunlun_ibm.json.gz": {
+    "source": "Piloto_costura/G3-20_Hardware_Real/resultados_g3_20b_kunlun_ibm.json",
+    "sha256": "263e357f2ca0e75fb725409c8944da9c1e67511595c2a0ade9d51af8d4c21c2a",
+    "public_payload_sha256": "263e357f2ca0e75fb725409c8944da9c1e67511595c2a0ade9d51af8d4c21c2a",
+    "normalized_fields": []
+  },
+  "src/stage1_exact_theory/strips.py": {
+    "source": "manuscript_arxiv/verificar_manuscrito.py",
+    "sha256": "73fe85743f0f06521eda69ff9d24af22f8d6f50d646969ceb9dbab80cd3b51c9"
+  },
+  "src/stage6_manuscript/evidence.py": {
+    "source": "manuscript_arxiv/verificar_manuscrito.py",
+    "sha256": "d9b4a659f96d715e80946e02d7e1e869861ef6476c0784c77592acb4e5018395"
+  },
+  "src/stage6_manuscript/build.py": {
+    "source": "manuscript_arxiv/verificar_manuscrito.py",
+    "sha256": "a1238d0f990be7ee198a8920262dea86f6a8fef915fbebd46fca33c0bd7329d5"
+  }
+}
