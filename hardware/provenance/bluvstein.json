@@ -1,0 +1,130 @@
+{
+  "record": 15685795,
+  "url": "https://zenodo.org/api/records/15685795/files/Zenodo.zip/content",
+  "archive_checksum": "md5:4c45c542b63a9bbcda7f2fbd85577eb8",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "files": {
+    "d3_metadata.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_metadata.npz",
+      "bytes": 3888,
+      "compressed": 903,
+      "sha256": "3aec0c67baeca0a949c7991ae73808cd73016846abd14daa350ed5fc1565e82b"
+    },
+    "d3_X_memory_ll.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_X_memory_ll.npz",
+      "bytes": 930042,
+      "compressed": 61753,
+      "sha256": "45c6e77435ef2b82500adf6a017f074488ae8ee73ccc06378d1b213e261295ed"
+    },
+    "d3_X_memory_lr.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_X_memory_lr.npz",
+      "bytes": 943848,
+      "compressed": 62448,
+      "sha256": "810a93e538cea7fef6127a1d1539a47176e6e70837fb15eb4e24e62866962203"
+    },
+    "d3_X_memory_ul.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_X_memory_ul.npz",
+      "bytes": 859950,
+      "compressed": 53960,
+      "sha256": "fd5003e55c9e6ae9b82a735786382a4b4db866f59c55c4bfb7e232a28ac22cbe"
+    },
+    "d3_X_memory_ur.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_X_memory_ur.npz",
+      "bytes": 862074,
+      "compressed": 54872,
+      "sha256": "8c6c3992491bc70d28a074c57f7f71d849068309c1a382993b05c5bf56b1a357"
+    },
+    "d3_Z_memory_ll.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_Z_memory_ll.npz",
+      "bytes": 915174,
+      "compressed": 60520,
+      "sha256": "5a1f0d9d52332f03113bb4c913989fec1a5f37c44a0cd5550800d61d48677eb6"
+    },
+    "d3_Z_memory_lr.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_Z_memory_lr.npz",
+      "bytes": 966858,
+      "compressed": 65060,
+      "sha256": "677751d04c07c3566ad893b31f33e51723014b4276d1aa628997663120c1216f"
+    },
+    "d3_Z_memory_ul.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_Z_memory_ul.npz",
+      "bytes": 864198,
+      "compressed": 54234,
+      "sha256": "32ee4b90b3bd7a2fc6d7f649a1b937f732d37edb96d732d1ea96770d46e2eca7"
+    },
+    "d3_Z_memory_ur.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance3/d3_Z_memory_ur.npz",
+      "bytes": 833400,
+      "compressed": 54469,
+      "sha256": "f04211703ff78107083defa67744c4f184c90bab132b46f4297d754fc78cb31a"
+    },
+    "d5_metadata.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance5/d5_metadata.npz",
+      "bytes": 3834,
+      "compressed": 801,
+      "sha256": "8141ccca96bbe400b51af9b65479310fdb2b503267790d14c408308f00d2fdfd"
+    },
+    "d5_X_memory.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance5/d5_X_memory.npz",
+      "bytes": 4602564,
+      "compressed": 443140,
+      "sha256": "33bcebf660f2e2afd551c230069d4bd621380cbd573109e0c52aa068518be29f"
+    },
+    "d5_Z_memory.npz": {
+      "member": "Zenodo/SurfaceCodeData/Data/Distance5/d5_Z_memory.npz",
+      "bytes": 5800850,
+      "compressed": 321309,
+      "sha256": "1f5d5f11c0958aa147fc40959af5d3a7bb5bde285802933f07e38b6ca475ac02"
+    },
+    "instruction.py": {
+      "member": "Zenodo/SurfaceCodeData/ML_decoder/instruction.py",
+      "bytes": 1784,
+      "compressed": 597,
+      "sha256": "a0fc892a638f450327e2625922422fdd85d5f0c989a3bb26824299eb53127e92"
+    },
+    "logical_circuit.py": {
+      "member": "Zenodo/SurfaceCodeData/ML_decoder/logical_circuit.py",
+      "bytes": 5388,
+      "compressed": 1537,
+      "sha256": "02dc34c115ac56d0feaa51c87e5d7247c47408e4d3f5c8ac6e01da093b372116"
+    },
+    "measurement_tracker.py": {
+      "member": "Zenodo/SurfaceCodeData/ML_decoder/measurement_tracker.py",
+      "bytes": 543,
+      "compressed": 216,
+      "sha256": "03e29fabf4c311ab7287efede173abca4e06e1c3de0f13b0c39982f2b2beb825"
+    },
+    "memory.py": {
+      "member": "Zenodo/SurfaceCodeData/ML_decoder/memory.py",
+      "bytes": 2517,
+      "compressed": 689,
+      "sha256": "93bca2051bde3521182b6f10ddf42a2eb8d04f7cf60c78a6f57cfa6373bfe73d"
+    },
+    "noise_model.py": {
+      "member": "Zenodo/SurfaceCodeData/ML_decoder/noise_model.py",
+      "bytes": 5582,
+      "compressed": 1161,
+      "sha256": "d51983dde312a7a49fc3a8612ef89314348e7fe7fd2771649f40000453c32db6"
+    },
+    "simulator.py": {
+      "member": "Zenodo/SurfaceCodeData/ML_decoder/simulator.py",
+      "bytes": 2228,
+      "compressed": 813,
+      "sha256": "6794c4d4249001a3e40687011380f96f289185cd7dd8a2dec5990f8f79e8ada6"
+    },
+    "surface_code.py": {
+      "member": "Zenodo/SurfaceCodeData/ML_decoder/surface_code.py",
+      "bytes": 10777,
+      "compressed": 2171,
+      "sha256": "6bc71c5587088f43d336f99db14195f0affbb5b24ceda3328d5d726f0aa10dd6"
+    },
+    "surface_code_d3.py": {
+      "member": "Zenodo/SurfaceCodeData/ML_decoder/surface_code_d3.py",
+      "bytes": 12045,
+      "compressed": 2334,
+      "sha256": "d64dc9cf641af8fb404822431edb99af556237c11dac80c293a9b879ebc295aa"
+    }
+  }
+}

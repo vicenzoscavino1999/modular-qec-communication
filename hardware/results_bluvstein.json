@@ -1,0 +1,3111 @@
+{
+  "files": {
+    "d3_X_memory_ll.npz": {
+      "clean_invariance_shots": 762,
+      "ancilla_loss": 2185,
+      "data_loss": 1042,
+      "shots_with_loss": 1860,
+      "readouts_A": 19,
+      "shared_ids": [
+        0,
+        1,
+        5,
+        8,
+        9,
+        13,
+        16,
+        17,
+        21,
+        24,
+        25,
+        29,
+        32,
+        35
+      ],
+      "ports": 12,
+      "seam_checks": 11,
+      "computing_s": {
+        "Global bare": 0.02427440000246861,
+        "Global flagged": 0.14942529999825638,
+        "Global BP+OSD flagged": 0.6552663000002212,
+        "Frontier bare": 0.021202500000072177,
+        "Frontier flagged": 0.14563900000212016,
+        "Half bare": 0.005536300002859207,
+        "Half B flags": 0.032267200000205776,
+        "Zero bare": 0.00740100000257371,
+        "Vote bare": 0.0005693000020983163,
+        "Zero B flags": 0.03646870000011404,
+        "Vote B flags": 0.0008058999992499594
+      },
+      "bp": {
+        "seconds": 0.651286500000424,
+        "decode_calls": 2622,
+        "bp_converged": 1644,
+        "mean_bp_iterations": 42.72234935163997,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 32,
+        "columns": 247,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "x",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 13
+      },
+      "cut": 0.5,
+      "circuit_sha256": "4ae25de3ad16f0de6f110536264dc32f20a4e0eb9202130042bf59dd1bfa5177",
+      "dem_sha256": "6fbef1293589ba3ce8ca6958b4b66be50fac9761f8cc50b93a0f6b30887dd5f7",
+      "n": 2622,
+      "matches": 2622,
+      "observable_sha256": "6a8583974b9e4fe422caf760d0d3359417f60e39d0bb43b9baf8aa74327b5f0b",
+      "bits": {
+        "Global bare": 16,
+        "Global flagged": 35,
+        "Global BP+OSD flagged": 35,
+        "Frontier bare": 13,
+        "Frontier flagged": 27,
+        "Half bare": 9,
+        "Half B flags": 9,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d3_X_memory_lr.npz": {
+      "clean_invariance_shots": 777,
+      "ancilla_loss": 2238,
+      "data_loss": 1109,
+      "shots_with_loss": 1884,
+      "readouts_A": 19,
+      "shared_ids": [
+        0,
+        1,
+        5,
+        8,
+        9,
+        13,
+        16,
+        17,
+        21,
+        24,
+        25,
+        29,
+        32,
+        35
+      ],
+      "ports": 12,
+      "seam_checks": 11,
+      "computing_s": {
+        "Global bare": 0.019156800000928342,
+        "Global flagged": 0.15801360000114073,
+        "Global BP+OSD flagged": 0.6738396999971883,
+        "Frontier bare": 0.020937499997671694,
+        "Frontier flagged": 0.1592692000012903,
+        "Half bare": 0.005648999998811632,
+        "Half B flags": 0.030824600002233637,
+        "Zero bare": 0.008783000001130858,
+        "Vote bare": 0.0009011000001919456,
+        "Zero B flags": 0.0444074000006367,
+        "Vote B flags": 0.0005203000000619795
+      },
+      "bp": {
+        "seconds": 0.6701150000008056,
+        "decode_calls": 2661,
+        "bp_converged": 1659,
+        "mean_bp_iterations": 43.87523487410748,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 32,
+        "columns": 247,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "x",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 13
+      },
+      "cut": 0.5,
+      "circuit_sha256": "2b1fba01f235dfa456ee3caed888f6980e6f7cca8e95d8d8cee1e3e5b9daa447",
+      "dem_sha256": "6d76d845fd33270049f63ea4e70e914c36ba7ff620720158ae8157ef869529b6",
+      "n": 2661,
+      "matches": 2661,
+      "observable_sha256": "99ffe9c0266ac68ea46962f5da59adbe41a80a26ba92a40d35b12f93e1ecf5b6",
+      "bits": {
+        "Global bare": 16,
+        "Global flagged": 35,
+        "Global BP+OSD flagged": 35,
+        "Frontier bare": 13,
+        "Frontier flagged": 27,
+        "Half bare": 9,
+        "Half B flags": 9,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d3_X_memory_ul.npz": {
+      "clean_invariance_shots": 829,
+      "ancilla_loss": 1707,
+      "data_loss": 934,
+      "shots_with_loss": 1595,
+      "readouts_A": 19,
+      "shared_ids": [
+        0,
+        1,
+        5,
+        8,
+        9,
+        13,
+        16,
+        17,
+        21,
+        24,
+        25,
+        29,
+        32,
+        35
+      ],
+      "ports": 12,
+      "seam_checks": 11,
+      "computing_s": {
+        "Global bare": 0.016797600001154933,
+        "Global flagged": 0.1691610000016226,
+        "Global BP+OSD flagged": 1.095839600002364,
+        "Frontier bare": 0.0417051000003994,
+        "Frontier flagged": 0.42223720000038156,
+        "Half bare": 0.013352999998460291,
+        "Half B flags": 0.07515210000201478,
+        "Zero bare": 0.015124699999432778,
+        "Vote bare": 0.0028590000001713634,
+        "Zero B flags": 0.138346099996852,
+        "Vote B flags": 0.004733500001748325
+      },
+      "bp": {
+        "seconds": 1.0883969999995315,
+        "decode_calls": 2424,
+        "bp_converged": 1600,
+        "mean_bp_iterations": 39.91130363036304,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 32,
+        "columns": 247,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "x",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 13
+      },
+      "cut": 0.5,
+      "circuit_sha256": "aa697da4be471661d017be49abd8ab45ffab0942946a1757f1665acf25706548",
+      "dem_sha256": "b6f23b0da21a6101cba758893750097a304764df3edf3df51092404227330ade",
+      "n": 2424,
+      "matches": 2424,
+      "observable_sha256": "97b25ef603b359603dc0f000bd96579b1298d2f89632f899c7b230578624e124",
+      "bits": {
+        "Global bare": 16,
+        "Global flagged": 35,
+        "Global BP+OSD flagged": 35,
+        "Frontier bare": 13,
+        "Frontier flagged": 27,
+        "Half bare": 9,
+        "Half B flags": 9,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d3_X_memory_ur.npz": {
+      "clean_invariance_shots": 746,
+      "ancilla_loss": 1936,
+      "data_loss": 974,
+      "shots_with_loss": 1684,
+      "readouts_A": 19,
+      "shared_ids": [
+        0,
+        1,
+        5,
+        8,
+        9,
+        13,
+        16,
+        17,
+        21,
+        24,
+        25,
+        29,
+        32,
+        35
+      ],
+      "ports": 12,
+      "seam_checks": 11,
+      "computing_s": {
+        "Global bare": 0.047263499996915925,
+        "Global flagged": 0.5582761999976356,
+        "Global BP+OSD flagged": 2.29968849999932,
+        "Frontier bare": 0.0432583000001614,
+        "Frontier flagged": 0.522608899998886,
+        "Half bare": 0.013500299999577692,
+        "Half B flags": 0.0839693999987503,
+        "Zero bare": 0.01750230000106967,
+        "Vote bare": 0.0008392000017920509,
+        "Zero B flags": 0.18806930000209832,
+        "Vote B flags": 0.0007650999978068285
+      },
+      "bp": {
+        "seconds": 2.2794973000018217,
+        "decode_calls": 2430,
+        "bp_converged": 1553,
+        "mean_bp_iterations": 41.9201646090535,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 32,
+        "columns": 247,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "x",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 13
+      },
+      "cut": 0.5,
+      "circuit_sha256": "047445c32dff9af3919b507e7d71410ca860d8f1147e6f84fbe987ed61bd4e2a",
+      "dem_sha256": "f253e9f3726a0032cbf15e9286bf6f8937f893cb6e0161cf43777871de4051ff",
+      "n": 2430,
+      "matches": 2430,
+      "observable_sha256": "5ade08b1d6b579054b7c51da58b29aeee09f56b1f3950876d5034a8a2cf4dd94",
+      "bits": {
+        "Global bare": 16,
+        "Global flagged": 35,
+        "Global BP+OSD flagged": 35,
+        "Frontier bare": 13,
+        "Frontier flagged": 27,
+        "Half bare": 9,
+        "Half B flags": 9,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d3_Z_memory_ll.npz": {
+      "clean_invariance_shots": 781,
+      "ancilla_loss": 2130,
+      "data_loss": 1031,
+      "shots_with_loss": 1799,
+      "readouts_A": 19,
+      "shared_ids": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        25,
+        26,
+        27,
+        33,
+        34
+      ],
+      "ports": 13,
+      "seam_checks": 11,
+      "computing_s": {
+        "Global bare": 0.0502792999977828,
+        "Global flagged": 0.6602261999978509,
+        "Global BP+OSD flagged": 1.8499998999977834,
+        "Frontier bare": 0.020851999997830717,
+        "Frontier flagged": 0.22817370000120718,
+        "Half bare": 0.008341199998540105,
+        "Half B flags": 0.03778479999891715,
+        "Zero bare": 0.007058700000925455,
+        "Vote bare": 0.0009473000027355738,
+        "Zero B flags": 0.08575089999794727,
+        "Vote B flags": 0.0009372999993502162
+      },
+      "bp": {
+        "seconds": 1.8342821999976877,
+        "decode_calls": 2580,
+        "bp_converged": 1576,
+        "mean_bp_iterations": 45.12286821705426,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 32,
+        "columns": 248,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "y",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 14
+      },
+      "cut": 0.5,
+      "circuit_sha256": "ec9b1c4628caf3b907a5948838610a141bd68490c958c1899263aa914cb2ad93",
+      "dem_sha256": "8a9624ae2f627916a4d99adb87abf28d57b70c2fd80ed2b7dc408616775a9540",
+      "n": 2580,
+      "matches": 2580,
+      "observable_sha256": "581dc11680c50194bfec7e43df9ed6da413edb40f4d81be3e083c5401a61f875",
+      "bits": {
+        "Global bare": 16,
+        "Global flagged": 35,
+        "Global BP+OSD flagged": 35,
+        "Frontier bare": 14,
+        "Frontier flagged": 28,
+        "Half bare": 6,
+        "Half B flags": 6,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d3_Z_memory_lr.npz": {
+      "clean_invariance_shots": 762,
+      "ancilla_loss": 2355,
+      "data_loss": 1126,
+      "shots_with_loss": 1964,
+      "readouts_A": 19,
+      "shared_ids": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        25,
+        26,
+        27,
+        33,
+        34
+      ],
+      "ports": 13,
+      "seam_checks": 11,
+      "computing_s": {
+        "Global bare": 0.025450900000578258,
+        "Global flagged": 0.3223093999986304,
+        "Global BP+OSD flagged": 1.1782213000005868,
+        "Frontier bare": 0.02213570000094478,
+        "Frontier flagged": 0.24887440000020433,
+        "Half bare": 0.005957900000794325,
+        "Half B flags": 0.043268599998555146,
+        "Zero bare": 0.009216300000844058,
+        "Vote bare": 0.0012367999988782685,
+        "Zero B flags": 0.07370029999947292,
+        "Vote B flags": 0.0009050000007846393
+      },
+      "bp": {
+        "seconds": 1.1700774999990244,
+        "decode_calls": 2726,
+        "bp_converged": 1679,
+        "mean_bp_iterations": 44.730007336757154,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 32,
+        "columns": 248,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "y",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 14
+      },
+      "cut": 0.5,
+      "circuit_sha256": "21a5782d1978dde1871026f1c18da0efa9135ee0cb78c612109d09adc21cd0db",
+      "dem_sha256": "e640d635c877ce047ab8dfe724a1f925522e1ae61ae1caa2a68acd3887086a62",
+      "n": 2726,
+      "matches": 2726,
+      "observable_sha256": "f85af6c9ed85f3934331672bf12afaec964a891ca53d7ab4ba88e5fcdc2e621a",
+      "bits": {
+        "Global bare": 16,
+        "Global flagged": 35,
+        "Global BP+OSD flagged": 35,
+        "Frontier bare": 14,
+        "Frontier flagged": 28,
+        "Half bare": 6,
+        "Half B flags": 6,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d3_Z_memory_ul.npz": {
+      "clean_invariance_shots": 844,
+      "ancilla_loss": 1711,
+      "data_loss": 929,
+      "shots_with_loss": 1592,
+      "readouts_A": 19,
+      "shared_ids": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        25,
+        26,
+        27,
+        33,
+        34
+      ],
+      "ports": 13,
+      "seam_checks": 11,
+      "computing_s": {
+        "Global bare": 0.029560000002675224,
+        "Global flagged": 0.2234000999997079,
+        "Global BP+OSD flagged": 1.0545855999989726,
+        "Frontier bare": 0.01991959999941173,
+        "Frontier flagged": 0.19517329999871436,
+        "Half bare": 0.005490499999723397,
+        "Half B flags": 0.032487899999978254,
+        "Zero bare": 0.0067319999980099965,
+        "Vote bare": 0.0009911999986798037,
+        "Zero B flags": 0.08331560000078753,
+        "Vote B flags": 0.0009365999976580497
+      },
+      "bp": {
+        "seconds": 1.0473488999996334,
+        "decode_calls": 2436,
+        "bp_converged": 1547,
+        "mean_bp_iterations": 43.166666666666664,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 32,
+        "columns": 248,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "y",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 14
+      },
+      "cut": 0.5,
+      "circuit_sha256": "be37c08a1a019a4184f26c6f6914356b624daa27285c01c78708c9d46ba9d850",
+      "dem_sha256": "422ebe32133c1414610c347072e050f8447b29e577dab9b28fc786a55cda39b3",
+      "n": 2436,
+      "matches": 2436,
+      "observable_sha256": "1de0fa863418accc80b1fedb822bd96a68b38f8df437edbe50becd2703b690a8",
+      "bits": {
+        "Global bare": 16,
+        "Global flagged": 35,
+        "Global BP+OSD flagged": 35,
+        "Frontier bare": 14,
+        "Frontier flagged": 28,
+        "Half bare": 6,
+        "Half B flags": 6,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d3_Z_memory_ur.npz": {
+      "clean_invariance_shots": 667,
+      "ancilla_loss": 2019,
+      "data_loss": 971,
+      "shots_with_loss": 1682,
+      "readouts_A": 19,
+      "shared_ids": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        25,
+        26,
+        27,
+        33,
+        34
+      ],
+      "ports": 13,
+      "seam_checks": 11,
+      "computing_s": {
+        "Global bare": 0.02488900000025751,
+        "Global flagged": 0.28295470000011846,
+        "Global BP+OSD flagged": 1.0388421999996353,
+        "Frontier bare": 0.019010700001672376,
+        "Frontier flagged": 0.25241340000138734,
+        "Half bare": 0.005517399997188477,
+        "Half B flags": 0.031955000002199085,
+        "Zero bare": 0.007035499998892192,
+        "Vote bare": 0.0007719999994151294,
+        "Zero B flags": 0.07258980000187876,
+        "Vote B flags": 0.0009180000015476253
+      },
+      "bp": {
+        "seconds": 1.0314137999994273,
+        "decode_calls": 2349,
+        "bp_converged": 1441,
+        "mean_bp_iterations": 44.631758194976584,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 32,
+        "columns": 248,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "y",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 14
+      },
+      "cut": 0.5,
+      "circuit_sha256": "6a7d5cb61b4f4431b478aaa0711af6b8d7062ce1a2331ca3a0f381ebebe5c0e5",
+      "dem_sha256": "71c9b49e8df21e81c8e569220855d7dcd50bb6ccc01c14b70b0fd6b460bdf797",
+      "n": 2349,
+      "matches": 2349,
+      "observable_sha256": "7087e4ca1331a9d800bba027856313d047bac9436bf733f1d2394205541cfb32",
+      "bits": {
+        "Global bare": 16,
+        "Global flagged": 35,
+        "Global BP+OSD flagged": 35,
+        "Frontier bare": 14,
+        "Frontier flagged": 28,
+        "Half bare": 6,
+        "Half B flags": 6,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d5_X_memory.npz": {
+      "clean_invariance_shots": 338,
+      "ancilla_loss": 20845,
+      "data_loss": 10054,
+      "shots_with_loss": 8683,
+      "readouts_A": 58,
+      "shared_ids": [
+        3,
+        9,
+        13,
+        19,
+        22,
+        27,
+        33,
+        37,
+        43,
+        46,
+        51,
+        57,
+        61,
+        67,
+        70,
+        75,
+        81,
+        85,
+        91,
+        94,
+        102,
+        107,
+        112,
+        117
+      ],
+      "ports": 23,
+      "seam_checks": 19,
+      "computing_s": {
+        "Global bare": 0.36061899999913294,
+        "Global flagged": 35.662496799999644,
+        "Global BP+OSD flagged": 36.971327700000984,
+        "Frontier bare": 0.23204619999887655,
+        "Frontier flagged": 4.0168343000004825,
+        "Half bare": 0.08009369999854243,
+        "Half B flags": 0.5222987000015564,
+        "Zero bare": 0.10088529999848106,
+        "Vote bare": 0.015022299998236122,
+        "Zero B flags": 1.5728658000007272,
+        "Vote B flags": 0.014271699998062104
+      },
+      "bp": {
+        "seconds": 36.83861180000167,
+        "decode_calls": 9021,
+        "bp_converged": 2206,
+        "mean_bp_iterations": 76.74836492628312,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 96,
+        "columns": 909,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "x",
+        "A": 29,
+        "S": 19,
+        "B": 48,
+        "bits": 24
+      },
+      "cut": 1.5,
+      "circuit_sha256": "87bafc45135bb963a88265340542e02f2ae0ba4f6853785522ed7eab3d398ebe",
+      "dem_sha256": "a0c06250ebedcdaf0320f68234c629b876d2c0df399ea0e881a828eda31761ca",
+      "n": 9021,
+      "matches": 9021,
+      "observable_sha256": "d8069314037cc3a37f8ee55b720d8a82473e61201b410073ab6dedbfec2172ad",
+      "bits": {
+        "Global bare": 48,
+        "Global flagged": 106,
+        "Global BP+OSD flagged": 106,
+        "Frontier bare": 24,
+        "Frontier flagged": 48,
+        "Half bare": 11,
+        "Half B flags": 11,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    },
+    "d5_Z_memory.npz": {
+      "clean_invariance_shots": 205,
+      "ancilla_loss": 13484,
+      "data_loss": 6399,
+      "shots_with_loss": 5629,
+      "readouts_A": 58,
+      "shared_ids": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        31,
+        32,
+        33,
+        34,
+        35,
+        55,
+        56,
+        57,
+        58,
+        59,
+        79,
+        80,
+        81,
+        82,
+        83,
+        101,
+        102,
+        103,
+        104
+      ],
+      "ports": 23,
+      "seam_checks": 19,
+      "computing_s": {
+        "Global bare": 0.21942119999948773,
+        "Global flagged": 9.98100980000163,
+        "Global BP+OSD flagged": 16.416832799997792,
+        "Frontier bare": 0.15040589999989606,
+        "Frontier flagged": 13.703454900001816,
+        "Half bare": 0.39994560000195634,
+        "Half B flags": 2.7982962999994925,
+        "Zero bare": 0.4443900999976904,
+        "Vote bare": 0.06516920000285609,
+        "Zero B flags": 8.575018899999122,
+        "Vote B flags": 0.0649185000002035
+      },
+      "bp": {
+        "seconds": 16.403419199999917,
+        "decode_calls": 5834,
+        "bp_converged": 1430,
+        "mean_bp_iterations": 76.75008570449091,
+        "max_iter": 100,
+        "osd_order": 4,
+        "osd_method": "osd_cs",
+        "syndrome_checks": 96,
+        "columns": 911,
+        "max_fault_degree": 4
+      },
+      "geometry": {
+        "axis": "y",
+        "A": 29,
+        "S": 19,
+        "B": 48,
+        "bits": 24
+      },
+      "cut": 1.5,
+      "circuit_sha256": "ea65c5ab9a20ada3684117445a558a61b25db4c1a764f1d071147b24286571e0",
+      "dem_sha256": "dec1ec2a6629a408dabfdc77b2d44de0ff2fcf67cdcae0d8aea6cb092e85449e",
+      "n": 5834,
+      "matches": 5834,
+      "observable_sha256": "d70207fe3828be0baef16a5e99a413ff6ae9c1a3b171a75d3995c9163884b72e",
+      "bits": {
+        "Global bare": 48,
+        "Global flagged": 106,
+        "Global BP+OSD flagged": 106,
+        "Frontier bare": 24,
+        "Frontier flagged": 48,
+        "Half bare": 14,
+        "Half B flags": 14,
+        "Zero bare": 0,
+        "Vote bare": 1,
+        "Zero B flags": 0,
+        "Vote B flags": 1
+      },
+      "config": "c973ce4b25eaba542c2f01ddedc913ea85b89810ff57a5543e0c6caadc2e9572"
+    }
+  },
+  "cells": {
+    "d3X": {
+      "methods": {
+        "Global bare": {
+          "100": {
+            "errors": 1213,
+            "accepted": 10137,
+            "risk": 0.11966064910723094,
+            "ci95": [
+              0.11536980168670577,
+              0.12425009598165733
+            ],
+            "epsilon": 0.033050065849702215,
+            "epsilon_ci95": [
+              0.03173861216231231,
+              0.034465123248381364
+            ]
+          },
+          "90": {
+            "errors": 796,
+            "accepted": 9124,
+            "risk": 0.08724243752740027,
+            "ci95": [
+              0.0823086377588882,
+              0.09232147148481736
+            ],
+            "epsilon": 0.023403045297107596,
+            "epsilon_ci95": [
+              0.02198516297794442,
+              0.024876006129002627
+            ]
+          },
+          "pred_sha256": "810c1f1e1c9f0e7e8154428e24da30cddfb10c750afaea79da2f5bbbf867530a",
+          "bits": 16,
+          "compression": 1.0,
+          "global_bare_over_wire": 1.0,
+          "global_flagged_over_wire": 2.1875
+        },
+        "Global flagged": {
+          "100": {
+            "errors": 1072,
+            "accepted": 10137,
+            "risk": 0.10575120844431292,
+            "ci95": [
+              0.10060314972202745,
+              0.11118493909191583
+            ],
+            "epsilon": 0.02883817430210646,
+            "epsilon_ci95": [
+              0.027307553817271638,
+              0.030470079054286336
+            ]
+          },
+          "90": {
+            "errors": 644,
+            "accepted": 9124,
+            "risk": 0.07058307759754494,
+            "ci95": [
+              0.06643590888789638,
+              0.07460115978681223
+            ],
+            "epsilon": 0.018665166563692992,
+            "epsilon_ci95": [
+              0.017507208116723485,
+              0.019795109553925706
+            ]
+          },
+          "pred_sha256": "ffe6fe8bf552fb49f44856980c6b4d7a279b0365f636595cf6de6a0166ddb90c",
+          "bits": 35,
+          "compression": 1.0,
+          "global_bare_over_wire": 0.45714285714285713,
+          "global_flagged_over_wire": 1.0
+        },
+        "Global BP+OSD flagged": {
+          "100": {
+            "errors": 1082,
+            "accepted": 10137,
+            "risk": 0.10673769359771136,
+            "ci95": [
+              0.10150895583494976,
+              0.111721814861786
+            ],
+            "epsilon": 0.029133185294947316,
+            "epsilon_ci95": [
+              0.027575790995216166,
+              0.03063224475656374
+            ]
+          },
+          "90": {
+            "errors": 751,
+            "accepted": 9124,
+            "risk": 0.08231039017974573,
+            "ci95": [
+              0.07821581225896096,
+              0.0866746734935749
+            ],
+            "epsilon": 0.02198566435561479,
+            "epsilon_ci95": [
+              0.02081846228242248,
+              0.02323923537212003
+            ]
+          },
+          "pred_sha256": "e53ca6603941450a0ac4b37635a169938e5809bf064bd28460a78e59e0933d11",
+          "bits": 35,
+          "compression": 1.0,
+          "global_bare_over_wire": 0.45714285714285713,
+          "global_flagged_over_wire": 1.0
+        },
+        "Frontier bare": {
+          "100": {
+            "errors": 1467,
+            "accepted": 10137,
+            "risk": 0.14471737200355134,
+            "ci95": [
+              0.13920217955045852,
+              0.15049710728893642
+            ],
+            "epsilon": 0.040938367888632296,
+            "epsilon_ci95": [
+              0.03916709712620122,
+              0.04281686969025782
+            ]
+          },
+          "90": {
+            "errors": 1021,
+            "accepted": 9124,
+            "risk": 0.11190267426567295,
+            "ci95": [
+              0.10625689712998133,
+              0.11857257423025111
+            ],
+            "epsilon": 0.030686912007864574,
+            "epsilon_ci95": [
+              0.0289893325926928,
+              0.03271646091617925
+            ]
+          },
+          "pred_sha256": "5558ec26a0e024adc61378a62228e4a69deade9b7b2d5976f0ae5c717e1cf173",
+          "bits": 13,
+          "compression": 1.2307692307692308,
+          "global_bare_over_wire": 1.2307692307692308,
+          "global_flagged_over_wire": 2.6923076923076925
+        },
+        "Frontier flagged": {
+          "100": {
+            "errors": 1297,
+            "accepted": 10137,
+            "risk": 0.12794712439577785,
+            "ci95": [
+              0.12290904772985607,
+              0.13273142763150766
+            ],
+            "epsilon": 0.03561447989802257,
+            "epsilon_ci95": [
+              0.03405030550035217,
+              0.0371146403288906
+            ]
+          },
+          "90": {
+            "errors": 867,
+            "accepted": 9124,
+            "risk": 0.09502411223147743,
+            "ci95": [
+              0.08985773151540423,
+              0.09979123854506708
+            ],
+            "epsilon": 0.025665411277831587,
+            "epsilon_ci95": [
+              0.02415979324838327,
+              0.027067509321725348
+            ]
+          },
+          "pred_sha256": "121f02f6779dc1ceb887649be0e3ebd779bb5c36a9af24b45ac0b51428d7e06e",
+          "bits": 27,
+          "compression": 1.2962962962962963,
+          "global_bare_over_wire": 0.5925925925925926,
+          "global_flagged_over_wire": 1.2962962962962963
+        },
+        "Half bare": {
+          "100": {
+            "errors": 2041,
+            "accepted": 10137,
+            "risk": 0.2013416198086219,
+            "ci95": [
+              0.19505017625561916,
+              0.20713361297386534
+            ],
+            "epsilon": 0.060436948566232815,
+            "epsilon_ci95": [
+              0.058140089837273964,
+              0.06258377759059561
+            ]
+          },
+          "90": {
+            "errors": 1595,
+            "accepted": 9124,
+            "risk": 0.17481367821131083,
+            "ci95": [
+              0.168610883424408,
+              0.18049361457448693
+            ],
+            "epsilon": 0.05098528825532561,
+            "epsilon_ci95": [
+              0.04885924338139211,
+              0.05295896618612345
+            ]
+          },
+          "pred_sha256": "c6c74e7309c0ac691177e8a0336f84bdefeffb8b7c540218ee602c0fb99c4cdf",
+          "bits": 9,
+          "compression": 1.7777777777777777,
+          "global_bare_over_wire": 1.7777777777777777,
+          "global_flagged_over_wire": 3.888888888888889
+        },
+        "Half B flags": {
+          "100": {
+            "errors": 1985,
+            "accepted": 10137,
+            "risk": 0.1958173029495906,
+            "ci95": [
+              0.19003849330136094,
+              0.20122340158376723
+            ],
+            "epsilon": 0.058418236218976634,
+            "epsilon_ci95": [
+              0.056335740863125275,
+              0.0603934568584277
+            ]
+          },
+          "90": {
+            "errors": 1458,
+            "accepted": 9124,
+            "risk": 0.159798334064007,
+            "ci95": [
+              0.1524856284038244,
+              0.16678489612645195
+            ],
+            "epsilon": 0.045889428459381744,
+            "epsilon_ci95": [
+              0.04346855560936473,
+              0.04823906566605171
+            ]
+          },
+          "pred_sha256": "8f657bdb6a551cbd62891e882e901eb140315a385fce1175f56da3afff81f174",
+          "bits": 9,
+          "compression": 3.888888888888889,
+          "global_bare_over_wire": 1.7777777777777777,
+          "global_flagged_over_wire": 3.888888888888889
+        },
+        "Zero bare": {
+          "100": {
+            "errors": 1768,
+            "accepted": 10137,
+            "risk": 0.17441057512084443,
+            "ci95": [
+              0.16804823006100567,
+              0.18031092656407524
+            ],
+            "epsilon": 0.05084620249994045,
+            "epsilon_ci95": [
+              0.0486678713701259,
+              0.05289507737570381
+            ]
+          },
+          "90": {
+            "errors": 1326,
+            "accepted": 9124,
+            "risk": 0.1453309951775537,
+            "ci95": [
+              0.13833857947840086,
+              0.15215389692759854
+            ],
+            "epsilon": 0.04113671243358596,
+            "epsilon_ci95": [
+              0.038891583678501214,
+              0.04335964524504341
+            ]
+          },
+          "pred_sha256": "1e3328423ee7844587fb5806d240b4ac5b3f33b7021da573bb0880bcdaae78b6",
+          "bits": 0,
+          "compression": null,
+          "global_bare_over_wire": null,
+          "global_flagged_over_wire": null
+        },
+        "Vote bare": {
+          "100": {
+            "errors": 2049,
+            "accepted": 10137,
+            "risk": 0.20213080793134064,
+            "ci95": [
+              0.19539539539539538,
+              0.20949484856898246
+            ],
+            "epsilon": 0.06072761696879513,
+            "epsilon_ci95": [
+              0.058265195087862466,
+              0.06346812306743098
+            ]
+          },
+          "90": {
+            "errors": 1631,
+            "accepted": 9124,
+            "risk": 0.17875931608943446,
+            "ci95": [
+              0.17062042882352293,
+              0.18810761981345211
+            ],
+            "epsilon": 0.05235355620312484,
+            "epsilon_ci95": [
+              0.04954473416246447,
+              0.05564640880047381
+            ]
+          },
+          "pred_sha256": "edb484a2307443fe8325b601846947cff4bb07a2cda83687065f3801c36d0195",
+          "bits": 1,
+          "compression": 16.0,
+          "global_bare_over_wire": 16.0,
+          "global_flagged_over_wire": 35.0
+        },
+        "Zero B flags": {
+          "100": {
+            "errors": 1656,
+            "accepted": 10137,
+            "risk": 0.1633619414027819,
+            "ci95": [
+              0.15662647840329683,
+              0.16969688879182696
+            ],
+            "epsilon": 0.04708332888452655,
+            "epsilon_ci95": [
+              0.04483463906993903,
+              0.04922931025503623
+            ]
+          },
+          "90": {
+            "errors": 1161,
+            "accepted": 9124,
+            "risk": 0.12724682156948708,
+            "ci95": [
+              0.12142349190915269,
+              0.1340310792480183
+            ],
+            "epsilon": 0.03539610959679397,
+            "epsilon_ci95": [
+              0.033592077830823276,
+              0.03752468744375341
+            ]
+          },
+          "pred_sha256": "54d942d9739c904939ec55471703b2680beb7837cf7ee4860bb1a6c2114ec1c7",
+          "bits": 0,
+          "compression": null,
+          "global_bare_over_wire": null,
+          "global_flagged_over_wire": null
+        },
+        "Vote B flags": {
+          "100": {
+            "errors": 1963,
+            "accepted": 10137,
+            "risk": 0.19364703561211405,
+            "ci95": [
+              0.18721042014883793,
+              0.2005703569330004
+            ],
+            "epsilon": 0.05763269104242349,
+            "epsilon_ci95": [
+              0.05532719248242403,
+              0.060153438316422864
+            ]
+          },
+          "90": {
+            "errors": 1509,
+            "accepted": 9124,
+            "risk": 0.16538798772468216,
+            "ci95": [
+              0.15909072831400226,
+              0.17263521857248704
+            ],
+            "epsilon": 0.047766338764967456,
+            "epsilon_ci95": [
+              0.04565347949597771,
+              0.050235170078701215
+            ]
+          },
+          "pred_sha256": "f8bd97cc56d45249a5d353e98433bd7ad11c79a8d6cd6749a42cdbc0626099e5",
+          "bits": 1,
+          "compression": 35.0,
+          "global_bare_over_wire": 16.0,
+          "global_flagged_over_wire": 35.0
+        }
+      },
+      "paired": {
+        "Frontier flagged minus Frontier bare": {
+          "100": {
+            "difference": -0.016770247607773486,
+            "ci95": [
+              -0.021440289874402593,
+              -0.012653087669528195
+            ]
+          },
+          "90": {
+            "difference": -0.01687856203419552,
+            "ci95": [
+              -0.02055428066983517,
+              -0.01385527387631224
+            ]
+          }
+        },
+        "Frontier flagged minus Global flagged": {
+          "100": {
+            "difference": 0.02219591595146493,
+            "ci95": [
+              0.02013613651708833,
+              0.024150542855719895
+            ]
+          },
+          "90": {
+            "difference": 0.02444103463393249,
+            "ci95": [
+              0.021820293655421846,
+              0.027218819869738495
+            ]
+          }
+        },
+        "Global BP+OSD flagged minus Global flagged": {
+          "100": {
+            "difference": 0.000986485153398442,
+            "ci95": [
+              -0.0019794588746661016,
+              0.0040496433146683004
+            ]
+          },
+          "90": {
+            "difference": 0.011727312582200791,
+            "ci95": [
+              0.009142797683579848,
+              0.015292823528129293
+            ]
+          }
+        },
+        "Global BP+OSD flagged minus Global bare": {
+          "100": {
+            "difference": -0.01292295550951958,
+            "ci95": [
+              -0.015327052734874932,
+              -0.010301261157618601
+            ]
+          },
+          "90": {
+            "difference": -0.004932047347654539,
+            "ci95": [
+              -0.00920182453951125,
+              -0.0008013599510486065
+            ]
+          }
+        }
+      },
+      "block_sizes": [
+        1000,
+        1000,
+        622,
+        1000,
+        1000,
+        661,
+        1000,
+        1000,
+        424,
+        1000,
+        1000,
+        430
+      ],
+      "replicates": 2000,
+      "n": 10137,
+      "loss": {
+        "ancilla": {
+          "count": 8066,
+          "total": 324384,
+          "rate": 0.02486559139784946
+        },
+        "data": {
+          "count": 4059,
+          "total": 91233,
+          "rate": 0.0444904804182697
+        },
+        "any": {
+          "count": 7023,
+          "total": 10137,
+          "rate": 0.6928085232317254
+        }
+      },
+      "seam": {
+        "contacts": 12,
+        "frame": 1,
+        "flags": 14
+      },
+      "geometry": {
+        "axis": "x",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 13
+      }
+    },
+    "d3Z": {
+      "methods": {
+        "Global bare": {
+          "100": {
+            "errors": 1259,
+            "accepted": 10091,
+            "risk": 0.12476464175998414,
+            "ci95": [
+              0.12355915323743723,
+              0.12650891268533399
+            ],
+            "epsilon": 0.034624579118552885,
+            "epsilon_ci95": [
+              0.03425126000065927,
+              0.035166345542762316
+            ]
+          },
+          "90": {
+            "errors": 900,
+            "accepted": 9082,
+            "risk": 0.09909711517286941,
+            "ci95": [
+              0.09430488033231141,
+              0.10350241954088069
+            ],
+            "epsilon": 0.026862578649832655,
+            "epsilon_ci95": [
+              0.02545494838122666,
+              0.028167731765443994
+            ]
+          },
+          "pred_sha256": "046580d37629ed2d57d728a70c6899ae151393896757208e39720cad946c4b59",
+          "bits": 16,
+          "compression": 1.0,
+          "global_bare_over_wire": 1.0,
+          "global_flagged_over_wire": 2.1875
+        },
+        "Global flagged": {
+          "100": {
+            "errors": 1067,
+            "accepted": 10091,
+            "risk": 0.10573778614607075,
+            "ci95": [
+              0.10123349243995527,
+              0.11175093946061938
+            ],
+            "epsilon": 0.028834164147895056,
+            "epsilon_ci95": [
+              0.02749416942704109,
+              0.03064104677830942
+            ]
+          },
+          "90": {
+            "errors": 701,
+            "accepted": 9082,
+            "risk": 0.07718564192909051,
+            "ci95": [
+              0.0729333005745775,
+              0.08218677566680489
+            ],
+            "epsilon": 0.020526140323369677,
+            "epsilon_ci95": [
+              0.01932511574577063,
+              0.021950301402339688
+            ]
+          },
+          "pred_sha256": "9f26c6fd4dd481b68ec961350ff216e8f4220243dc090a7bf2e44621f61442a5",
+          "bits": 35,
+          "compression": 1.0,
+          "global_bare_over_wire": 0.45714285714285713,
+          "global_flagged_over_wire": 1.0
+        },
+        "Global BP+OSD flagged": {
+          "100": {
+            "errors": 1049,
+            "accepted": 10091,
+            "risk": 0.10395401843226637,
+            "ci95": [
+              0.10174701111711966,
+              0.10654937673459798
+            ],
+            "epsilon": 0.028302139898824383,
+            "epsilon_ci95": [
+              0.027646362393873802,
+              0.029076825810786185
+            ]
+          },
+          "90": {
+            "errors": 742,
+            "accepted": 9082,
+            "risk": 0.08170006606474345,
+            "ci95": [
+              0.0794129602995049,
+              0.08461957822931022
+            ],
+            "epsilon": 0.021811142446455396,
+            "epsilon_ci95": [
+              0.021158839447068856,
+              0.022647711483974212
+            ]
+          },
+          "pred_sha256": "55e75fc861869b614f01e2e690b0edc2fa599d2128c73b855f64e0b1b64578a5",
+          "bits": 35,
+          "compression": 1.0,
+          "global_bare_over_wire": 0.45714285714285713,
+          "global_flagged_over_wire": 1.0
+        },
+        "Frontier bare": {
+          "100": {
+            "errors": 1542,
+            "accepted": 10091,
+            "risk": 0.1528094341492419,
+            "ci95": [
+              0.148728406735939,
+              0.15780999730756573
+            ],
+            "epsilon": 0.04357493911330301,
+            "epsilon_ci95": [
+              0.04223955685346895,
+              0.04522735608130171
+            ]
+          },
+          "90": {
+            "errors": 1143,
+            "accepted": 9082,
+            "risk": 0.12585333626954415,
+            "ci95": [
+              0.1204845106656662,
+              0.13266966215094142
+            ],
+            "epsilon": 0.03496250292570303,
+            "epsilon_ci95": [
+              0.0333031391820627,
+              0.03709518009192447
+            ]
+          },
+          "pred_sha256": "f0513b9c0f11665704ac969b14312dbd4a29eb5941eadfab0f0758c243ba75bc",
+          "bits": 14,
+          "compression": 1.1428571428571428,
+          "global_bare_over_wire": 1.1428571428571428,
+          "global_flagged_over_wire": 2.5
+        },
+        "Frontier flagged": {
+          "100": {
+            "errors": 1365,
+            "accepted": 10091,
+            "risk": 0.1352690516301655,
+            "ci95": [
+              0.13041589606278928,
+              0.1412000853257799
+            ],
+            "epsilon": 0.03791629130500827,
+            "epsilon_ci95": [
+              0.03638676641647288,
+              0.039806387849506034
+            ]
+          },
+          "90": {
+            "errors": 982,
+            "accepted": 9082,
+            "risk": 0.10812596344417529,
+            "ci95": [
+              0.10224975004805462,
+              0.11487103007190717
+            ],
+            "epsilon": 0.029549292643796188,
+            "epsilon_ci95": [
+              0.027795503183361853,
+              0.03158688070621731
+            ]
+          },
+          "pred_sha256": "8cee6fcd09b0dff91df6d8636659f07067c0467a5164ffead98c0f9de8ccb50c",
+          "bits": 28,
+          "compression": 1.25,
+          "global_bare_over_wire": 0.5714285714285714,
+          "global_flagged_over_wire": 1.25
+        },
+        "Half bare": {
+          "100": {
+            "errors": 2090,
+            "accepted": 10091,
+            "risk": 0.20711525121395302,
+            "ci95": [
+              0.20072051517920028,
+              0.21410120343845912
+            ],
+            "epsilon": 0.06257692161191032,
+            "epsilon_ci95": [
+              0.06020859235166702,
+              0.06520896066834157
+            ]
+          },
+          "90": {
+            "errors": 1654,
+            "accepted": 9082,
+            "risk": 0.18211847610658446,
+            "ci95": [
+              0.17576471507191108,
+              0.19029223225666486
+            ],
+            "epsilon": 0.053528414245618924,
+            "epsilon_ci95": [
+              0.05131394497167307,
+              0.05642656623820177
+            ]
+          },
+          "pred_sha256": "086cffa1bca56c65be1836e495a55799717e961dcd21051f9335905f9486caee",
+          "bits": 6,
+          "compression": 2.6666666666666665,
+          "global_bare_over_wire": 2.6666666666666665,
+          "global_flagged_over_wire": 5.833333333333333
+        },
+        "Half B flags": {
+          "100": {
+            "errors": 2038,
+            "accepted": 10091,
+            "risk": 0.20196214448518482,
+            "ci95": [
+              0.19507339658373976,
+              0.21016800263533544
+            ],
+            "epsilon": 0.06066544750886328,
+            "epsilon_ci95": [
+              0.058148501405573184,
+              0.06372122434149173
+            ]
+          },
+          "90": {
+            "errors": 1564,
+            "accepted": 9082,
+            "risk": 0.1722087645892975,
+            "ci95": [
+              0.16448061553095186,
+              0.18120595001320242
+            ],
+            "epsilon": 0.0500887658322125,
+            "epsilon_ci95": [
+              0.04746006790728503,
+              0.05320834285678357
+            ]
+          },
+          "pred_sha256": "9879d37696855255a3ca16fb32b04d7e2de0f99bc59f8c0dcb7ec55625d27601",
+          "bits": 6,
+          "compression": 5.833333333333333,
+          "global_bare_over_wire": 2.6666666666666665,
+          "global_flagged_over_wire": 5.833333333333333
+        },
+        "Zero bare": {
+          "100": {
+            "errors": 1813,
+            "accepted": 10091,
+            "risk": 0.17966504806263006,
+            "ci95": [
+              0.17476242880226692,
+              0.18521472552035406
+            ],
+            "epsilon": 0.052669423017011205,
+            "epsilon_ci95": [
+              0.050967598105696586,
+              0.054619595605677605
+            ]
+          },
+          "90": {
+            "errors": 1433,
+            "accepted": 9082,
+            "risk": 0.15778462893635764,
+            "ci95": [
+              0.15197939564777968,
+              0.16493328668698648
+            ],
+            "epsilon": 0.04521892763479797,
+            "epsilon_ci95": [
+              0.043302386201805966,
+              0.04761278300173469
+            ]
+          },
+          "pred_sha256": "609b8b0cec86a5cb91ba72a3858072a638bc33f80518011bc766665fcd8238e9",
+          "bits": 0,
+          "compression": null,
+          "global_bare_over_wire": null,
+          "global_flagged_over_wire": null
+        },
+        "Vote bare": {
+          "100": {
+            "errors": 2179,
+            "accepted": 10091,
+            "risk": 0.21593499157665247,
+            "ci95": [
+              0.20948958590693845,
+              0.2226307349925413
+            ],
+            "epsilon": 0.06590784401732563,
+            "epsilon_ci95": [
+              0.06346614607655655,
+              0.06848878535714698
+            ]
+          },
+          "90": {
+            "errors": 1775,
+            "accepted": 9082,
+            "risk": 0.195441532702048,
+            "ci95": [
+              0.18830064618523976,
+              0.203264518910042
+            ],
+            "epsilon": 0.05828192301281329,
+            "epsilon_ci95": [
+              0.05571517601021153,
+              0.06114619021645378
+            ]
+          },
+          "pred_sha256": "17a872a3ded9a3e7ef46c3cf2b2ebbeaea7b3795bc4bfb6f174ed07447b2878d",
+          "bits": 1,
+          "compression": 16.0,
+          "global_bare_over_wire": 16.0,
+          "global_flagged_over_wire": 35.0
+        },
+        "Zero B flags": {
+          "100": {
+            "errors": 1710,
+            "accepted": 10091,
+            "risk": 0.1694579328114161,
+            "ci95": [
+              0.16286884067399002,
+              0.17745393755143796
+            ],
+            "epsilon": 0.0491478054653669,
+            "epsilon_ci95": [
+              0.04691756407854529,
+              0.05189948878115492
+            ]
+          },
+          "90": {
+            "errors": 1268,
+            "accepted": 9082,
+            "risk": 0.13961682448799823,
+            "ci95": [
+              0.1326621153338358,
+              0.1484848484848485
+            ],
+            "epsilon": 0.0392995566538361,
+            "epsilon_ci95": [
+              0.03709280251053616,
+              0.042160229092644094
+            ]
+          },
+          "pred_sha256": "a4f3021f2c13456a07a6e1cb4e1433bec13a1923a9c3ed9861929e6f9b4717c6",
+          "bits": 0,
+          "compression": null,
+          "global_bare_over_wire": null,
+          "global_flagged_over_wire": null
+        },
+        "Vote B flags": {
+          "100": {
+            "errors": 2082,
+            "accepted": 10091,
+            "risk": 0.2063224655633733,
+            "ci95": [
+              0.19909701439179597,
+              0.2145984981796579
+            ],
+            "epsilon": 0.06228121545799299,
+            "epsilon_ci95": [
+              0.05961336794975816,
+              0.0653981539059234
+            ]
+          },
+          "90": {
+            "errors": 1625,
+            "accepted": 9082,
+            "risk": 0.1789253468399031,
+            "ci95": [
+              0.170580461522822,
+              0.18833862250948652
+            ],
+            "epsilon": 0.05241140806316686,
+            "epsilon_ci95": [
+              0.0495310700925857,
+              0.05572870914338521
+            ]
+          },
+          "pred_sha256": "62c0d7bd982c085bc43155c2752f50d76f5d847df6d976aa00939806c40fd6bc",
+          "bits": 1,
+          "compression": 35.0,
+          "global_bare_over_wire": 16.0,
+          "global_flagged_over_wire": 35.0
+        }
+      },
+      "paired": {
+        "Frontier flagged minus Frontier bare": {
+          "100": {
+            "difference": -0.017540382519076386,
+            "ci95": [
+              -0.020533748246042503,
+              -0.013816019587268275
+            ]
+          },
+          "90": {
+            "difference": -0.01772737282536886,
+            "ci95": [
+              -0.02181771390380755,
+              -0.014059196617336164
+            ]
+          }
+        },
+        "Frontier flagged minus Global flagged": {
+          "100": {
+            "difference": 0.02953126548409475,
+            "ci95": [
+              0.025638312239195233,
+              0.03312306161621068
+            ]
+          },
+          "90": {
+            "difference": 0.030940321515084773,
+            "ci95": [
+              0.026772568489827613,
+              0.03508446358360333
+            ]
+          }
+        },
+        "Global BP+OSD flagged minus Global flagged": {
+          "100": {
+            "difference": -0.0017837677138043823,
+            "ci95": [
+              -0.006186962459231665,
+              0.001971326164874554
+            ]
+          },
+          "90": {
+            "difference": 0.004514424135652936,
+            "ci95": [
+              0.001890786630888033,
+              0.007340387550971959
+            ]
+          }
+        },
+        "Global BP+OSD flagged minus Global bare": {
+          "100": {
+            "difference": -0.02081062332771777,
+            "ci95": [
+              -0.023313724922629953,
+              -0.01839969805623702
+            ]
+          },
+          "90": {
+            "difference": -0.017397049108125964,
+            "ci95": [
+              -0.02068174418363214,
+              -0.013141992161099078
+            ]
+          }
+        }
+      },
+      "block_sizes": [
+        1000,
+        1000,
+        580,
+        1000,
+        1000,
+        726,
+        1000,
+        1000,
+        436,
+        1000,
+        1000,
+        349
+      ],
+      "replicates": 2000,
+      "n": 10091,
+      "loss": {
+        "ancilla": {
+          "count": 8215,
+          "total": 322912,
+          "rate": 0.025440367654345455
+        },
+        "data": {
+          "count": 4057,
+          "total": 90819,
+          "rate": 0.044671269227804754
+        },
+        "any": {
+          "count": 7037,
+          "total": 10091,
+          "rate": 0.6973540778911902
+        }
+      },
+      "seam": {
+        "contacts": 13,
+        "frame": 1,
+        "flags": 14
+      },
+      "geometry": {
+        "axis": "y",
+        "A": 5,
+        "S": 11,
+        "B": 16,
+        "bits": 14
+      }
+    },
+    "d5X": {
+      "methods": {
+        "Global bare": {
+          "100": {
+            "errors": 912,
+            "accepted": 9021,
+            "risk": 0.10109743930828068,
+            "ci95": [
+              0.09639922656055708,
+              0.1050881277020286
+            ],
+            "epsilon": 0.027453871612791354,
+            "epsilon_ci95": [
+              0.026068581260273557,
+              0.02864018924252723
+            ]
+          },
+          "90": {
+            "errors": 538,
+            "accepted": 8119,
+            "risk": 0.06626431826579628,
+            "ci95": [
+              0.06211111111111111,
+              0.07011111111111111
+            ],
+            "epsilon": 0.01745947644592375,
+            "epsilon_ci95": [
+              0.01630846760110564,
+              0.0185329638448269
+            ]
+          },
+          "pred_sha256": "ae30ababfd410cc7aa84bab388b79dd089d07f0949f9197ea24048b6aa675234",
+          "bits": 48,
+          "compression": 1.0,
+          "global_bare_over_wire": 1.0,
+          "global_flagged_over_wire": 2.2083333333333335
+        },
+        "Global flagged": {
+          "100": {
+            "errors": 692,
+            "accepted": 9021,
+            "risk": 0.0767098991242656,
+            "ci95": [
+              0.073,
+              0.0803
+            ],
+            "epsilon": 0.02039132344109772,
+            "epsilon_ci95": [
+              0.01934388483765399,
+              0.021411514533699664
+            ]
+          },
+          "90": {
+            "errors": 350,
+            "accepted": 8119,
+            "risk": 0.04310875723611282,
+            "ci95": [
+              0.03963919563735515,
+              0.047
+            ],
+            "epsilon": 0.011144268052375415,
+            "epsilon_ci95": [
+              0.010218825524874249,
+              0.012188478317889797
+            ]
+          },
+          "pred_sha256": "cc73399721f0c9ebb190200af1e75669312bea5b88ebfddc4d55dc474005ed89",
+          "bits": 106,
+          "compression": 1.0,
+          "global_bare_over_wire": 0.4528301886792453,
+          "global_flagged_over_wire": 1.0
+        },
+        "Global BP+OSD flagged": {
+          "100": {
+            "errors": 733,
+            "accepted": 9021,
+            "risk": 0.08125484979492295,
+            "ci95": [
+              0.07579818577468292,
+              0.0859106529209622
+            ],
+            "epsilon": 0.021683953484005078,
+            "epsilon_ci95": [
+              0.02013327766197343,
+              0.023019068116658204
+            ]
+          },
+          "90": {
+            "errors": 482,
+            "accepted": 8119,
+            "risk": 0.05936691710801823,
+            "ci95": [
+              0.05455555555555556,
+              0.06392412858726444
+            ],
+            "epsilon": 0.01555243368988795,
+            "epsilon_ci95": [
+              0.014235369288079707,
+              0.016809911055676953
+            ]
+          },
+          "pred_sha256": "a65209b61e3ab96b5de170f6a83a544f256c12c3df47f8582514ef67a33a2353",
+          "bits": 106,
+          "compression": 1.0,
+          "global_bare_over_wire": 0.4528301886792453,
+          "global_flagged_over_wire": 1.0
+        },
+        "Frontier bare": {
+          "100": {
+            "errors": 1185,
+            "accepted": 9021,
+            "risk": 0.13136015962753575,
+            "ci95": [
+              0.12559343614898572,
+              0.1364
+            ],
+            "epsilon": 0.03668317604076802,
+            "epsilon_ci95": [
+              0.03488176464711591,
+              0.03827491290457431
+            ]
+          },
+          "90": {
+            "errors": 777,
+            "accepted": 8119,
+            "risk": 0.09570144106417046,
+            "ci95": [
+              0.09102106170710679,
+              0.09988914890996428
+            ],
+            "epsilon": 0.02586386889278309,
+            "epsilon_ci95": [
+              0.024497571802497987,
+              0.027096437499943504
+            ]
+          },
+          "pred_sha256": "9c0b6096e4c96ea0439f224161250361f4f78beb7c59a5c7980c8b818e7848d4",
+          "bits": 24,
+          "compression": 2.0,
+          "global_bare_over_wire": 2.0,
+          "global_flagged_over_wire": 4.416666666666667
+        },
+        "Frontier flagged": {
+          "100": {
+            "errors": 984,
+            "accepted": 9021,
+            "risk": 0.10907881609577652,
+            "ci95": [
+              0.10309046391752577,
+              0.11564287490673962
+            ],
+            "epsilon": 0.02983553228070139,
+            "epsilon_ci95": [
+              0.02804522265085227,
+              0.03182174636705052
+            ]
+          },
+          "90": {
+            "errors": 604,
+            "accepted": 8119,
+            "risk": 0.07439339820174898,
+            "ci95": [
+              0.06888793775916574,
+              0.07959902862985684
+            ],
+            "epsilon": 0.01973648817751488,
+            "epsilon_ci95": [
+              0.018190846188713094,
+              0.021211808245392975
+            ]
+          },
+          "pred_sha256": "e747ab2f3e04b2b8f4e576de4b93ef00a4b1fe36a9fb962615572c252d05aacb",
+          "bits": 48,
+          "compression": 2.2083333333333335,
+          "global_bare_over_wire": 1.0,
+          "global_flagged_over_wire": 2.2083333333333335
+        },
+        "Half bare": {
+          "100": {
+            "errors": 1874,
+            "accepted": 9021,
+            "risk": 0.2077375013856557,
+            "ci95": [
+              0.20029750000000002,
+              0.214499513634852
+            ],
+            "epsilon": 0.06280943944470663,
+            "epsilon_ci95": [
+              0.06005326938134357,
+              0.06536047604530563
+            ]
+          },
+          "90": {
+            "errors": 1477,
+            "accepted": 8119,
+            "risk": 0.18191895553639612,
+            "ci95": [
+              0.17637640103461016,
+              0.1878324605520658
+            ],
+            "epsilon": 0.05345837297285165,
+            "epsilon_ci95": [
+              0.05152571197628493,
+              0.05554843624322512
+            ]
+          },
+          "pred_sha256": "a8e90905bfcaf74f642d2cdb416a6b812ea2fa288104e36fb74c1c5ed19ed5a5",
+          "bits": 11,
+          "compression": 4.363636363636363,
+          "global_bare_over_wire": 4.363636363636363,
+          "global_flagged_over_wire": 9.636363636363637
+        },
+        "Half B flags": {
+          "100": {
+            "errors": 1792,
+            "accepted": 9021,
+            "risk": 0.19864760004434098,
+            "ci95": [
+              0.1913,
+              0.20604327281770704
+            ],
+            "epsilon": 0.05944902484952548,
+            "epsilon_ci95": [
+              0.05678784673067467,
+              0.06217722013023457
+            ]
+          },
+          "90": {
+            "errors": 1400,
+            "accepted": 8119,
+            "risk": 0.17243502894445129,
+            "ci95": [
+              0.1655551073613335,
+              0.17989166666666664
+            ],
+            "epsilon": 0.050166425959791525,
+            "epsilon_ci95": [
+              0.04782281558096998,
+              0.052748559195288806
+            ]
+          },
+          "pred_sha256": "a3f0e6feb1c5289e872cc4b38ceac62f084bb7459da9a40fb010fdfae3bc9596",
+          "bits": 11,
+          "compression": 9.636363636363637,
+          "global_bare_over_wire": 4.363636363636363,
+          "global_flagged_over_wire": 9.636363636363637
+        },
+        "Zero bare": {
+          "100": {
+            "errors": 2112,
+            "accepted": 9021,
+            "risk": 0.23412038576654473,
+            "ci95": [
+              0.2246998837353892,
+              0.24409710675091453
+            ],
+            "epsilon": 0.07302862185204202,
+            "epsilon_ci95": [
+              0.06929580480065065,
+              0.07709160888028876
+            ]
+          },
+          "90": {
+            "errors": 1661,
+            "accepted": 8119,
+            "risk": 0.2045818450548097,
+            "ci95": [
+              0.195464682385302,
+              0.21418977159201325
+            ],
+            "epsilon": 0.061634064571157735,
+            "epsilon_ci95": [
+              0.05829031707023748,
+              0.06524263789467315
+            ]
+          },
+          "pred_sha256": "1d3f3e45cf29780943fb0a4365f91a223940bf82bae98e6b8757f8505797dbff",
+          "bits": 0,
+          "compression": null,
+          "global_bare_over_wire": null,
+          "global_flagged_over_wire": null
+        },
+        "Vote bare": {
+          "100": {
+            "errors": 2141,
+            "accepted": 9021,
+            "risk": 0.23733510697261945,
+            "ci95": [
+              0.22957543509588738,
+              0.24442966411706019
+            ],
+            "epsilon": 0.0743251312384677,
+            "epsilon_ci95": [
+              0.07121553912795964,
+              0.07722907302687784
+            ]
+          },
+          "90": {
+            "errors": 1692,
+            "accepted": 8119,
+            "risk": 0.20840004926715114,
+            "ci95": [
+              0.1995312286385498,
+              0.21766849267753524
+            ],
+            "epsilon": 0.06305742391927158,
+            "epsilon_ci95": [
+              0.05977232758444293,
+              0.06657162467115854
+            ]
+          },
+          "pred_sha256": "af8a37a6ef04487ad814555bb2a36ec562cf1aa8a07be37e1a793534e27656fa",
+          "bits": 1,
+          "compression": 48.0,
+          "global_bare_over_wire": 48.0,
+          "global_flagged_over_wire": 106.0
+        },
+        "Zero B flags": {
+          "100": {
+            "errors": 1988,
+            "accepted": 9021,
+            "risk": 0.22037468129919077,
+            "ci95": [
+              0.2129986891697151,
+              0.228674812998855
+            ],
+            "epsilon": 0.06761399745222016,
+            "epsilon_ci95": [
+              0.06479039326722093,
+              0.07085897813648892
+            ]
+          },
+          "90": {
+            "errors": 1536,
+            "accepted": 8119,
+            "risk": 0.18918586032762655,
+            "ci95": [
+              0.18007143736913414,
+              0.19877815720326805
+            ],
+            "epsilon": 0.056030950445616866,
+            "epsilon_ci95": [
+              0.05281136577940155,
+              0.05949674840383256
+            ]
+          },
+          "pred_sha256": "5e86e471fe356123b06cb1637831c7374003ad9ff2d0ddcb83cb56aad5cc01c4",
+          "bits": 0,
+          "compression": null,
+          "global_bare_over_wire": null,
+          "global_flagged_over_wire": null
+        },
+        "Vote B flags": {
+          "100": {
+            "errors": 2013,
+            "accepted": 9021,
+            "risk": 0.22314599268373794,
+            "ci95": [
+              0.21449946585062435,
+              0.23146092866644496
+            ],
+            "epsilon": 0.06868932535468528,
+            "epsilon_ci95": [
+              0.06536045785889821,
+              0.07196490969073095
+            ]
+          },
+          "90": {
+            "errors": 1568,
+            "accepted": 8119,
+            "risk": 0.19312723241778545,
+            "ci95": [
+              0.18319855032871257,
+              0.20261423820667568
+            ],
+            "epsilon": 0.057445164069504916,
+            "epsilon_ci95": [
+              0.0539081454169747,
+              0.06090595610246512
+            ]
+          },
+          "pred_sha256": "1dc1e4016fcb7152f21cd3919c0ff470188e8c5c0204672d5792dab6a2a59c30",
+          "bits": 1,
+          "compression": 106.0,
+          "global_bare_over_wire": 48.0,
+          "global_flagged_over_wire": 106.0
+        }
+      },
+      "paired": {
+        "Frontier flagged minus Frontier bare": {
+          "100": {
+            "difference": -0.02228134353175923,
+            "ci95": [
+              -0.028300414483930333,
+              -0.015397367570256153
+            ]
+          },
+          "90": {
+            "difference": -0.02130804286242148,
+            "ci95": [
+              -0.02707930367504835,
+              -0.016579165515335725
+            ]
+          }
+        },
+        "Frontier flagged minus Global flagged": {
+          "100": {
+            "difference": 0.032368916971510925,
+            "ci95": [
+              0.028489081033144875,
+              0.03643464132614272
+            ]
+          },
+          "90": {
+            "difference": 0.03128464096563616,
+            "ci95": [
+              0.02611218568665377,
+              0.03570891803442203
+            ]
+          }
+        },
+        "Global BP+OSD flagged minus Global flagged": {
+          "100": {
+            "difference": 0.004544950670657355,
+            "ci95": [
+              -0.0009940163844103804,
+              0.008979572663784506
+            ]
+          },
+          "90": {
+            "difference": 0.01625815987190541,
+            "ci95": [
+              0.011577780514841735,
+              0.02030947775628627
+            ]
+          }
+        },
+        "Global BP+OSD flagged minus Global bare": {
+          "100": {
+            "difference": -0.019842589513357725,
+            "ci95": [
+              -0.025999999999999995,
+              -0.013499999999999998
+            ]
+          },
+          "90": {
+            "difference": -0.006897401157778045,
+            "ci95": [
+              -0.012563358795175152,
+              -0.0014428732614902898
+            ]
+          }
+        }
+      },
+      "block_sizes": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        21
+      ],
+      "replicates": 2000,
+      "n": 9021,
+      "loss": {
+        "ancilla": {
+          "count": 20845,
+          "total": 866016,
+          "rate": 0.024069994087869046
+        },
+        "data": {
+          "count": 10054,
+          "total": 225525,
+          "rate": 0.04458042345637956
+        },
+        "any": {
+          "count": 8683,
+          "total": 9021,
+          "rate": 0.9625318700809223
+        }
+      },
+      "seam": {
+        "contacts": 23,
+        "frame": 1,
+        "flags": 24
+      },
+      "geometry": {
+        "axis": "x",
+        "A": 29,
+        "S": 19,
+        "B": 48,
+        "bits": 24
+      }
+    },
+    "d5Z": {
+      "methods": {
+        "Global bare": {
+          "100": {
+            "errors": 632,
+            "accepted": 5834,
+            "risk": 0.10833047651696949,
+            "ci95": [
+              0.09718889269797737,
+              0.11516666666666667
+            ],
+            "epsilon": 0.029610684919192855,
+            "epsilon_ci95": [
+              0.02630056947701026,
+              0.03167679859817889
+            ]
+          },
+          "90": {
+            "errors": 389,
+            "accepted": 5251,
+            "risk": 0.07408112740430395,
+            "ci95": [
+              0.06684441058845934,
+              0.0790325652256713
+            ],
+            "epsilon": 0.019648419158251513,
+            "epsilon_ci95": [
+              0.017620898807429425,
+              0.02105060556465382
+            ]
+          },
+          "pred_sha256": "f4ecb3f64a4aea00c5cf89a8401aa40220f33299304cb3d1c9fad42037fa67d2",
+          "bits": 48,
+          "compression": 1.0,
+          "global_bare_over_wire": 1.0,
+          "global_flagged_over_wire": 2.2083333333333335
+        },
+        "Global flagged": {
+          "100": {
+            "errors": 482,
+            "accepted": 5834,
+            "risk": 0.0826191292423723,
+            "ci95": [
+              0.07730545080562222,
+              0.08866974631470688
+            ],
+            "epsilon": 0.02207402100817854,
+            "epsilon_ci95": [
+              0.02056010991812588,
+              0.023815596742706138
+            ]
+          },
+          "90": {
+            "errors": 257,
+            "accepted": 5251,
+            "risk": 0.04894305846505428,
+            "ci95": [
+              0.0451309036374024,
+              0.053703703703703705
+            ],
+            "epsilon": 0.012712415810081671,
+            "epsilon_ci95": [
+              0.011686072478088916,
+              0.014003295970466324
+            ]
+          },
+          "pred_sha256": "a43ccf091db8491fc1a43c863d9716e1d66ff5821463da422b19fa0a8cdde604",
+          "bits": 106,
+          "compression": 1.0,
+          "global_bare_over_wire": 0.4528301886792453,
+          "global_flagged_over_wire": 1.0
+        },
+        "Global BP+OSD flagged": {
+          "100": {
+            "errors": 495,
+            "accepted": 5834,
+            "risk": 0.08484744600617072,
+            "ci95": [
+              0.07883333333333334,
+              0.09033333333333333
+            ],
+            "epsilon": 0.02271319097134149,
+            "epsilon_ci95": [
+              0.020993947343738904,
+              0.02429779959561647
+            ]
+          },
+          "90": {
+            "errors": 353,
+            "accepted": 5251,
+            "risk": 0.06722529042087222,
+            "ci95": [
+              0.06222222222222222,
+              0.07198628832603314
+            ],
+            "epsilon": 0.017726974482053605,
+            "epsilon_ci95": [
+              0.016339153820603344,
+              0.019058865202055127
+            ]
+          },
+          "pred_sha256": "d15b745b2b77e60b189db760ab11285bc5458db4bd67345a997513611e7f0888",
+          "bits": 106,
+          "compression": 1.0,
+          "global_bare_over_wire": 0.4528301886792453,
+          "global_flagged_over_wire": 1.0
+        },
+        "Frontier bare": {
+          "100": {
+            "errors": 849,
+            "accepted": 5834,
+            "risk": 0.1455262255742201,
+            "ci95": [
+              0.133,
+              0.15957833515085423
+            ],
+            "epsilon": 0.041199871716232794,
+            "epsilon_ci95": [
+              0.03719928705106887,
+              0.04581603110095848
+            ]
+          },
+          "90": {
+            "errors": 604,
+            "accepted": 5251,
+            "risk": 0.11502570938868786,
+            "ci95": [
+              0.10398019424871453,
+              0.1272222222222222
+            ],
+            "epsilon": 0.03163391997217585,
+            "epsilon_ci95": [
+              0.028309934058601036,
+              0.03538844455845665
+            ]
+          },
+          "pred_sha256": "33e8b3ebf25ba1b019660ffca6f57850f5ed95f6f98b0889dbe32ddd0cfd2b93",
+          "bits": 24,
+          "compression": 2.0,
+          "global_bare_over_wire": 2.0,
+          "global_flagged_over_wire": 4.416666666666667
+        },
+        "Frontier flagged": {
+          "100": {
+            "errors": 737,
+            "accepted": 5834,
+            "risk": 0.12632841960918753,
+            "ci95": [
+              0.118,
+              0.13493253373313344
+            ],
+            "epsilon": 0.03511019690969628,
+            "epsilon_ci95": [
+              0.03254119557535171,
+              0.03780974313170404
+            ]
+          },
+          "90": {
+            "errors": 492,
+            "accepted": 5251,
+            "risk": 0.09369643877356694,
+            "ci95": [
+              0.08481481481481482,
+              0.10150447533803085
+            ],
+            "epsilon": 0.025277123535952958,
+            "epsilon_ci95": [
+              0.022703812504312363,
+              0.027574463056784963
+            ]
+          },
+          "pred_sha256": "3aeb10e7efd1fdd1e2e47008c271c8161179f8360d5fd07a666c7d78565260f3",
+          "bits": 48,
+          "compression": 2.2083333333333335,
+          "global_bare_over_wire": 1.0,
+          "global_flagged_over_wire": 2.2083333333333335
+        },
+        "Half bare": {
+          "100": {
+            "errors": 1296,
+            "accepted": 5834,
+            "risk": 0.2221460404525197,
+            "ci95": [
+              0.21116666666666667,
+              0.23253352152434723
+            ],
+            "epsilon": 0.06830039551137976,
+            "epsilon_ci95": [
+              0.0640975285732988,
+              0.07239296345946002
+            ]
+          },
+          "90": {
+            "errors": 1011,
+            "accepted": 5251,
+            "risk": 0.19253475528470768,
+            "ci95": [
+              0.17939440106646354,
+              0.20294830371567044
+            ],
+            "epsilon": 0.05723170915952234,
+            "epsilon_ci95": [
+              0.05257496693550448,
+              0.06102932112745944
+            ]
+          },
+          "pred_sha256": "9e71a52eb0017d4b64c10125addfcb6bf8f6fb4209e3e11f062600f6f31a4366",
+          "bits": 14,
+          "compression": 3.4285714285714284,
+          "global_bare_over_wire": 3.4285714285714284,
+          "global_flagged_over_wire": 7.571428571428571
+        },
+        "Half B flags": {
+          "100": {
+            "errors": 1211,
+            "accepted": 5834,
+            "risk": 0.20757627699691464,
+            "ci95": [
+              0.19832916666666667,
+              0.21594918842625266
+            ],
+            "epsilon": 0.06274915869982098,
+            "epsilon_ci95": [
+              0.05933269046810302,
+              0.06591326782558346
+            ]
+          },
+          "90": {
+            "errors": 963,
+            "accepted": 5251,
+            "risk": 0.1833936393067987,
+            "ci95": [
+              0.17240116432848768,
+              0.19291563511712054
+            ],
+            "epsilon": 0.05397683805433307,
+            "epsilon_ci95": [
+              0.05015480013588249,
+              0.057368895323420224
+            ]
+          },
+          "pred_sha256": "211d984d453a3bfa08e4225db659183e433ddeddacaf9c13b14579f312d0fc19",
+          "bits": 14,
+          "compression": 7.571428571428571,
+          "global_bare_over_wire": 3.4285714285714284,
+          "global_flagged_over_wire": 7.571428571428571
+        },
+        "Zero bare": {
+          "100": {
+            "errors": 1337,
+            "accepted": 5834,
+            "risk": 0.22917380870757628,
+            "ci95": [
+              0.2205,
+              0.2380082280288427
+            ],
+            "epsilon": 0.07105642328875822,
+            "epsilon_ci95": [
+              0.0676624508266863,
+              0.07459810879716995
+            ]
+          },
+          "90": {
+            "errors": 1065,
+            "accepted": 5251,
+            "risk": 0.20281851075985527,
+            "ci95": [
+              0.19443915444677204,
+              0.2123429793663427
+            ],
+            "epsilon": 0.060981378320255256,
+            "epsilon_ci95": [
+              0.05791891950428291,
+              0.06454202590297436
+            ]
+          },
+          "pred_sha256": "04a38e6ac4252b097bb32123744e11e9047ab2afca746fbed912ae1d61cd59ad",
+          "bits": 0,
+          "compression": null,
+          "global_bare_over_wire": null,
+          "global_flagged_over_wire": null
+        },
+        "Vote bare": {
+          "100": {
+            "errors": 1478,
+            "accepted": 5834,
+            "risk": 0.25334247514569763,
+            "ci95": [
+              0.2435,
+              0.26426753907669936
+            ],
+            "epsilon": 0.08096423147904139,
+            "epsilon_ci95": [
+              0.0768451278849553,
+              0.08568338408791762
+            ]
+          },
+          "90": {
+            "errors": 1157,
+            "accepted": 5251,
+            "risk": 0.22033898305084745,
+            "ci95": [
+              0.20872168705079103,
+              0.23265386123088985
+            ],
+            "epsilon": 0.06760019801868972,
+            "epsilon_ci95": [
+              0.06317796184211036,
+              0.07244106929122893
+            ]
+          },
+          "pred_sha256": "72fb99497ff76fc6baeefcf6ec5dff44fa1791f66635f658d7691fff62181694",
+          "bits": 1,
+          "compression": 48.0,
+          "global_bare_over_wire": 48.0,
+          "global_flagged_over_wire": 106.0
+        },
+        "Zero B flags": {
+          "100": {
+            "errors": 1239,
+            "accepted": 5834,
+            "risk": 0.2123757284881728,
+            "ci95": [
+              0.19883333333333333,
+              0.22671136203246295
+            ],
+            "epsilon": 0.06455442041631942,
+            "epsilon_ci95": [
+              0.05951692201922789,
+              0.07008470390242834
+            ]
+          },
+          "90": {
+            "errors": 985,
+            "accepted": 5251,
+            "risk": 0.1875833174633403,
+            "ci95": [
+              0.1738888888888889,
+              0.20224719101123595
+            ],
+            "epsilon": 0.05545978279931137,
+            "epsilon_ci95": [
+              0.05066639268828116,
+              0.060770531246744405
+            ]
+          },
+          "pred_sha256": "b209ed5a0add3066c30295b7cf2f7d85e6112722ca35217b6cd40d07a3a08313",
+          "bits": 0,
+          "compression": null,
+          "global_bare_over_wire": null,
+          "global_flagged_over_wire": null
+        },
+        "Vote B flags": {
+          "100": {
+            "errors": 1402,
+            "accepted": 5834,
+            "risk": 0.2403153925265684,
+            "ci95": [
+              0.22833333333333333,
+              0.2522945718654434
+            ],
+            "epsilon": 0.07553776621665007,
+            "epsilon_ci95": [
+              0.07072401663288937,
+              0.08051987941989543
+            ]
+          },
+          "90": {
+            "errors": 1093,
+            "accepted": 5251,
+            "risk": 0.2081508284136355,
+            "ci95": [
+              0.19518518518518518,
+              0.22071986288326034
+            ],
+            "epsilon": 0.06296409372670907,
+            "epsilon_ci95": [
+              0.058189003572783844,
+              0.06774749826216295
+            ]
+          },
+          "pred_sha256": "3160c2fa3ed0d86875c73de7a03205354101d047d97c5b1d95f8410334557282",
+          "bits": 1,
+          "compression": 106.0,
+          "global_bare_over_wire": 48.0,
+          "global_flagged_over_wire": 106.0
+        }
+      },
+      "paired": {
+        "Frontier flagged minus Frontier bare": {
+          "100": {
+            "difference": -0.019197805965032566,
+            "ci95": [
+              -0.027337499999999987,
+              -0.010970174837161464
+            ]
+          },
+          "90": {
+            "difference": -0.021329270615120924,
+            "ci95": [
+              -0.028518518518518526,
+              -0.014087462176516675
+            ]
+          }
+        },
+        "Frontier flagged minus Global flagged": {
+          "100": {
+            "difference": 0.04370929036681523,
+            "ci95": [
+              0.03900000000000001,
+              0.048341566690190546
+            ]
+          },
+          "90": {
+            "difference": 0.04475338030851266,
+            "ci95": [
+              0.03906944444444444,
+              0.050185185185185194
+            ]
+          }
+        },
+        "Global BP+OSD flagged minus Global flagged": {
+          "100": {
+            "difference": 0.0022283167637984214,
+            "ci95": [
+              -0.002056907781967765,
+              0.0059993143640726665
+            ]
+          },
+          "90": {
+            "difference": 0.01828223195581794,
+            "ci95": [
+              0.013330794134450583,
+              0.02151971053132737
+            ]
+          }
+        },
+        "Global BP+OSD flagged minus Global bare": {
+          "100": {
+            "difference": -0.023483030510798766,
+            "ci95": [
+              -0.029333333333333336,
+              -0.01683333333333334
+            ]
+          },
+          "90": {
+            "difference": -0.006855836983431729,
+            "ci95": [
+              -0.011299548763198539,
+              -0.0024074074074074137
+            ]
+          }
+        }
+      },
+      "block_sizes": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        834
+      ],
+      "replicates": 2000,
+      "n": 5834,
+      "loss": {
+        "ancilla": {
+          "count": 13484,
+          "total": 560064,
+          "rate": 0.02407581990629642
+        },
+        "data": {
+          "count": 6399,
+          "total": 145850,
+          "rate": 0.04387384298937264
+        },
+        "any": {
+          "count": 5629,
+          "total": 5834,
+          "rate": 0.9648611587247172
+        }
+      },
+      "seam": {
+        "contacts": 23,
+        "frame": 1,
+        "flags": 24
+      },
+      "geometry": {
+        "axis": "y",
+        "A": 29,
+        "S": 19,
+        "B": 48,
+        "bits": 24
+      }
+    }
+  },
+  "suppression": {
+    "X": {
+      "Global bare": {
+        "100": 1.203839892450851,
+        "90": 1.34042079495296
+      },
+      "Global flagged": {
+        "100": 1.414237500837465,
+        "90": 1.6748669787886596
+      },
+      "Global BP+OSD flagged": {
+        "100": 1.3435366072168102,
+        "90": 1.4136478440611946
+      },
+      "Frontier bare": {
+        "100": 1.1159984577980722,
+        "90": 1.1864780221039275
+      },
+      "Frontier flagged": {
+        "100": 1.193693464656543,
+        "90": 1.3004041573653071
+      },
+      "Half bare": {
+        "100": 0.9622271604483527,
+        "90": 0.9537381222061889
+      },
+      "Half B flags": {
+        "100": 0.9826609665480985,
+        "90": 0.9147438268008607
+      },
+      "Zero bare": {
+        "100": 0.6962503359704123,
+        "90": 0.667434684371543
+      },
+      "Vote bare": {
+        "100": 0.817053612377141,
+        "90": 0.8302520615201436
+      },
+      "Zero B flags": {
+        "100": 0.6963547587583218,
+        "90": 0.6317242401795257
+      },
+      "Vote B flags": {
+        "100": 0.839034169353541,
+        "90": 0.83151192165059
+      }
+    },
+    "Z": {
+      "Global bare": {
+        "100": 1.1693271943233625,
+        "90": 1.367162336749697
+      },
+      "Global flagged": {
+        "100": 1.3062488314753278,
+        "90": 1.6146529998720838
+      },
+      "Global BP+OSD flagged": {
+        "100": 1.2460662147619321,
+        "90": 1.230392838244141
+      },
+      "Frontier bare": {
+        "100": 1.0576474464150927,
+        "90": 1.1052219565724035
+      },
+      "Frontier flagged": {
+        "100": 1.0799224909654963,
+        "90": 1.1690132621999771
+      },
+      "Half bare": {
+        "100": 0.9162014530572399,
+        "90": 0.93529295266054
+      },
+      "Half B flags": {
+        "100": 0.9667930019440462,
+        "90": 0.9279677661331914
+      },
+      "Zero bare": {
+        "100": 0.7412338051828735,
+        "90": 0.7415202620925064
+      },
+      "Vote bare": {
+        "100": 0.814036554331856,
+        "90": 0.8621560989614238
+      },
+      "Zero B flags": {
+        "100": 0.7613391174207225,
+        "90": 0.7086136055751749
+      },
+      "Vote B flags": {
+        "100": 0.8245043317717932,
+        "90": 0.8324015317468818
+      }
+    }
+  },
+  "suppression_ci95": {
+    "X": {
+      "Global bare": {
+        "100": [
+          1.133148444403121,
+          1.2879518493120463
+        ],
+        "90": [
+          1.2289467459300982,
+          1.4696457006851151
+        ]
+      },
+      "Global flagged": {
+        "100": [
+          1.3112407801025818,
+          1.5285153478235858
+        ],
+        "90": [
+          1.4927781960058923,
+          1.8605088073312612
+        ]
+      },
+      "Global BP+OSD flagged": {
+        "100": [
+          1.2391918732425287,
+          1.4639435555244649
+        ],
+        "90": [
+          1.2853152092115416,
+          1.569656394892345
+        ]
+      },
+      "Frontier bare": {
+        "100": [
+          1.0503804933462522,
+          1.1914855185841666
+        ],
+        "90": [
+          1.1025243171314785,
+          1.2902624773375548
+        ]
+      },
+      "Frontier flagged": {
+        "100": [
+          1.1074936860461162,
+          1.286624184324608
+        ],
+        "90": [
+          1.1875978204767776,
+          1.439587005939714
+        ]
+      },
+      "Half bare": {
+        "100": [
+          0.9091925757998018,
+          1.018924509458043
+        ],
+        "90": [
+          0.9006046217686363,
+          1.006276967302872
+        ]
+      },
+      "Half B flags": {
+        "100": [
+          0.9284298379065955,
+          1.0388780541228932
+        ],
+        "90": [
+          0.8480952620597099,
+          0.9818934742791959
+        ]
+      },
+      "Zero bare": {
+        "100": [
+          0.6490394383070527,
+          0.7449301508295166
+        ],
+        "90": [
+          0.6169230247935347,
+          0.7203632090007319
+        ]
+      },
+      "Vote bare": {
+        "100": [
+          0.7719061219930398,
+          0.8675694967531429
+        ],
+        "90": [
+          0.7653638285933303,
+          0.9007390482298148
+        ]
+      },
+      "Zero B flags": {
+        "100": [
+          0.648746110737963,
+          0.7442563459695029
+        ],
+        "90": [
+          0.5834283504676034,
+          0.6881547126235507
+        ]
+      },
+      "Vote B flags": {
+        "100": [
+          0.7855779496416563,
+          0.8935435263811286
+        ],
+        "90": [
+          0.7686181214366864,
+          0.8991166970647543
+        ]
+      }
+    },
+    "Z": {
+      "Global bare": {
+        "100": [
+          1.0899616695724577,
+          1.3162722725439877
+        ],
+        "90": [
+          1.2364728434726837,
+          1.5314562898340098
+        ]
+      },
+      "Global flagged": {
+        "100": [
+          1.1939922988987208,
+          1.4350863507465568
+        ],
+        "90": [
+          1.4433216092551029,
+          1.7928785639385347
+        ]
+      },
+      "Global BP+OSD flagged": {
+        "100": [
+          1.1590570416881585,
+          1.3557133705751998
+        ],
+        "90": [
+          1.1381191046981547,
+          1.342950825313844
+        ]
+      },
+      "Frontier bare": {
+        "100": [
+          0.9478558674708879,
+          1.179586772370246
+        ],
+        "90": [
+          0.9785074635183935,
+          1.245739333374944
+        ]
+      },
+      "Frontier flagged": {
+        "100": [
+          0.9897875812729864,
+          1.183216116743461
+        ],
+        "90": [
+          1.0522155932398343,
+          1.3252909778992767
+        ]
+      },
+      "Half bare": {
+        "100": [
+          0.8546836933293829,
+          0.9874611078107978
+        ],
+        "90": [
+          0.8655739505929602,
+          1.0297787208899214
+        ]
+      },
+      "Half B flags": {
+        "100": [
+          0.907248696225178,
+          1.037513955600897
+        ],
+        "90": [
+          0.8529996510367377,
+          1.0159665942673985
+        ]
+      },
+      "Zero bare": {
+        "100": [
+          0.6962056915718285,
+          0.7882447185377008
+        ],
+        "90": [
+          0.6898030191100295,
+          0.7994587963713333
+        ]
+      },
+      "Vote bare": {
+        "100": [
+          0.7600727053060468,
+          0.8716445815932791
+        ],
+        "90": [
+          0.7927445546424506,
+          0.9384520535596782
+        ]
+      },
+      "Zero B flags": {
+        "100": [
+          0.6901452428230427,
+          0.839120278060703
+        ],
+        "90": [
+          0.6364837258870725,
+          0.7977346129367948
+        ]
+      },
+      "Vote B flags": {
+        "100": [
+          0.762633832752982,
+          0.8966982981332217
+        ],
+        "90": [
+          0.7614493822822839,
+          0.9198350111771395
+        ]
+      }
+    }
+  },
+  "source_manifest_sha256": "92ac20470624771878ae7650d1c879625cc69d4778a81cc304932341c6a4688d",
+  "stim": "1.16.0",
+  "frozen_decoder_sha256": "c24a1c43417cf5ecb524086600ef529d44a4e7c0ddcc893452e57943b15daad9"
+}

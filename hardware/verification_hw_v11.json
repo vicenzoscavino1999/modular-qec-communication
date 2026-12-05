@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "neutral_matches": {
+    "d3_X_memory_ll.npz": 2622,
+    "d3_X_memory_lr.npz": 2661,
+    "d3_X_memory_ul.npz": 2424,
+    "d3_X_memory_ur.npz": 2430,
+    "d3_Z_memory_ll.npz": 2580,
+    "d3_Z_memory_lr.npz": 2726,
+    "d3_Z_memory_ul.npz": 2436,
+    "d3_Z_memory_ur.npz": 2349,
+    "d5_X_memory.npz": 9021,
+    "d5_Z_memory.npz": 5834
+  },
+  "neutral_total": 35083,
+  "concordance": 1.0,
+  "soft_full_replay": {
+    "d7_at_q6_7/Z/r10": 50000,
+    "d5_at_q4_7/Z/r10": 50000,
+    "d5_at_q4_7/X/r10": 50000,
+    "stim": 200000,
+    "stim_p005": 200000
+  },
+  "clean_local_frame_change": {
+    "d7_at_q6_7/Z/r10": {
+      "min_edges": 2,
+      "min_cost_edges": 2,
+      "min_cost_nats": 7.944
+    },
+    "d5_at_q4_7/Z/r10": {
+      "min_edges": 2,
+      "min_cost_edges": 2,
+      "min_cost_nats": 11.277
+    },
+    "d5_at_q4_7/X/r10": {
+      "min_edges": 2,
+      "min_cost_edges": 2,
+      "min_cost_nats": 7.751
+    },
+    "stim": {
+      "min_edges": 2,
+      "min_cost_edges": 2,
+      "min_cost_nats": 11.123
+    },
+    "stim_p005": {
+      "min_edges": 2,
+      "min_cost_edges": 2,
+      "min_cost_nats": 10.099
+    }
+  },
+  "Willow_d7_errors_100_90": {
+    "Global": [
+      1336,
+      252
+    ],
+    "Hard": [
+      3882,
+      2048
+    ]
+  },
+  "verified_source_members": 35,
+  "verified_public_dependencies": 5,
+  "sparse_wire_and_fallback_check": true,
+  "confidence_saturation_check": true,
+  "symmetric_d5_geometry": [
+    29,
+    19,
+    48,
+    24
+  ],
+  "paired_bootstrap_reps": 2000,
+  "clean_neutral_shots": 6711,
+  "versions": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "numpy": "2.5.5",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "scipy": "1.18.1",
+    "ldpc": "2.4.1"
+  },
+  "files": {
+    "sources.py": "fafc2771ab13a07bda6d59f97ffa21790ce86632065f606f9d651647e9d78ed4",
+    "stats_hw.py": "c063a149aec5ffb42cb9d0ae69589780a2c337412cff07fe3795b462869341a6",
+    "exp1_bluvstein_neutral_atoms.py": "ad90eabd1ccbe79baa433e690368281c7302ff26ce977295609b2f2b5f9511f4",
+    "exp2_soft_boundary_willow_stim.py": "6872e708a5c2b4f0bb831a5e4bab457f3914862f4b336d3f6658e1a6bff5e032",
+    "verify_hw_v11.py": "672d94676f1c459d09cbff13e172c15743a32e24b1a8574f6e8d68b0ed178b4f",
+    "results_bluvstein.json": "7beb830aff34399856a524bd223652fdb9a8fd9d5a67746824443be1f6f34c8a",
+    "results_soft_boundary.json": "7bb00a7f3b0077edf22f64fcbf62c1f821615c91933336e90e84d824b04f7998",
+    "summary_bluvstein.txt": "b18ca59fc5b55a67ea31e081c79d54b629f96530b00cce5dc32b6170eea78969",
+    "summary_soft_boundary.txt": "9a477799e50912930cb6d33729a4b2c6792c50d964cce660ecb70a15ffb48efc"
+  },
+  "seconds": 393.5537363000003
+}

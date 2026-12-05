@@ -1,0 +1,90 @@
+Willow y control simulado Stim. Hardware: Google Quantum AI, Zenodo 13273331. Se usa sin reajuste el DEM público de G3-20a, cuyo prior fue optimizado originalmente por Google mediante RL. No se entrenó ningún modelo. Stim usa 200.000 disparos por p (0,003 y 0,005), d=T=11, con ruido uniforme, semillas 11842026 y 11842027 respectivamente y lotes de 1.000. El segundo punto usa el circuito del control histórico de G3-19d (R90 de 0,838 % y 0,004 %).\n\nConf1/2/4 conserva la decisión dura. El techo se fijó a priori en 8 nats para Willow y 12 para Stim. Los códigos inferiores usan puntos medios; el superior representa infinito y deja intacta la brecha de B, incluso si B tiene brecha infinita. Los contactos libres permiten que un cambio de marco local se resuelva cerca de una esquina con pocas aristas. La brecha de A no mide por sí sola la distancia del parche. El efecto sobre la retención se evalúa disparo a disparo.\n\nS2-full transmite los contactos óptimos de A para cada marco y una penalización entera de 0 a 15 nats. S2-sparse añade al paquete duro el índice de un contacto y la misma penalización. Con P contactos, el código P indica dos o más cambios: B conserva decisión y brecha duras. P+1 indica cero cambios: B compara el mismo vector de contactos con el marco opuesto y la penalización. Los códigos 0 a P-1 cambian el contacto designado. Los paquetes sparse y full cuestan b_duro+ceil(log2(P+1))+4 y 2*b_duro+3 bits en estas tres geometrías. B minimiza el coste combinado por sector y la brecha ordena la retención. En un empate final se conserva la decisión dura. La simulación es un control independiente de los registros de hardware.\n\nBipartición virtual en software de los detectores de un procesador monolítico. Las mitades Bell son máscaras clásicas sintéticas. Cada comparación utiliza los mismos disparos. Los bits son bits lógicos del paquete de A a B, sin contar el relleno del último byte. Los intervalos son percentiles del 95 % de 2.000 remuestreos emparejados de bloques adyacentes de hasta 1.000 filas en el orden de los archivos. En cada réplica se reordena la confianza y se aceptan ceil(0,90 N) disparos con desempate público independiente; al 100 % entran todos. Son intervalos marginales por contraste, sin corrección por comparaciones múltiples.
+
+Cell | Method | bits | compression | R100 % [95% CI] | R90 % [95% CI] | equivalent epsilon100/90 %
+d7_at_q6_7/Z/r10 | Global | 240 | 1.0 | 2.6720 [2.5200, 2.8240] | 0.5600 [0.4844, 0.6400] | NA/NA
+d7_at_q6_7/Z/r10 | Hard | 100 | 2.4 | 7.7640 [7.5359, 7.9900] | 4.5511 [4.3622, 4.7334] | NA/NA
+d7_at_q6_7/Z/r10 | Conf1 | 101 | 2.376237623762376 | 7.7640 [7.5359, 7.9900] | 4.5022 [4.3356, 4.6867] | NA/NA
+d7_at_q6_7/Z/r10 | Conf2 | 102 | 2.3529411764705883 | 7.7640 [7.5359, 7.9900] | 4.7289 [4.5511, 4.9089] | NA/NA
+d7_at_q6_7/Z/r10 | Conf4 | 104 | 2.3076923076923075 | 7.7640 [7.5359, 7.9900] | 5.1911 [5.0133, 5.3889] | NA/NA
+d7_at_q6_7/Z/r10 | S2-sparse | 111 | 2.1621621621621623 | 6.2860 [6.0580, 6.5260] | 3.1689 [2.9733, 3.3756] | NA/NA
+d7_at_q6_7/Z/r10 | S2-full | 203 | 1.1822660098522169 | 6.2780 [6.0519, 6.5200] | 3.1600 [2.9711, 3.3667] | NA/NA
+d7_at_q6_7/Z/r10 | Global minus Hard | -5.0920 [-5.3081, -4.8639] pp / -3.9911 [-4.1489, -3.8156] pp
+d7_at_q6_7/Z/r10 | Conf1 minus Hard | 0.0000 [0.0000, 0.0000] pp / -0.0489 [-0.1111, 0.0244] pp
+d7_at_q6_7/Z/r10 | Conf2 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.1778 [0.0800, 0.2756] pp
+d7_at_q6_7/Z/r10 | Conf4 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.6400 [0.4978, 0.7867] pp
+d7_at_q6_7/Z/r10 | S2-sparse minus Hard | -1.4780 [-1.6341, -1.3280] pp / -1.3822 [-1.5222, -1.2444] pp
+d7_at_q6_7/Z/r10 | S2-full minus Hard | -1.4860 [-1.6480, -1.3340] pp / -1.3911 [-1.5312, -1.2489] pp
+d7_at_q6_7/Z/r10 | S2-sparse minus S2-full | 0.0080 [-0.0060, 0.0240] pp / 0.0089 [-0.0067, 0.0244] pp
+d7_at_q6_7/Z/r10 | S2-sparse minus Global | 3.6140 [3.3980, 3.8541] pp / 2.6089 [2.4311, 2.7934] pp
+d7_at_q6_7/Z/r10 | S2-full minus Global | 3.6060 [3.3899, 3.8480] pp / 2.6000 [2.4244, 2.7822] pp
+d5_at_q4_7/Z/r10 | Global | 120 | 1.0 | 4.1740 [3.9899, 4.3660] | 1.4933 [1.3489, 1.6512] | NA/NA
+d5_at_q4_7/Z/r10 | Hard | 70 | 1.7142857142857142 | 8.6840 [8.4278, 8.9581] | 5.7422 [5.5200, 5.9911] | NA/NA
+d5_at_q4_7/Z/r10 | Conf1 | 71 | 1.6901408450704225 | 8.6840 [8.4278, 8.9581] | 5.6800 [5.4667, 5.9067] | NA/NA
+d5_at_q4_7/Z/r10 | Conf2 | 72 | 1.6666666666666667 | 8.6840 [8.4278, 8.9581] | 5.9533 [5.7422, 6.1801] | NA/NA
+d5_at_q4_7/Z/r10 | Conf4 | 74 | 1.6216216216216217 | 8.6840 [8.4278, 8.9581] | 5.7800 [5.5177, 6.0467] | NA/NA
+d5_at_q4_7/Z/r10 | S2-sparse | 81 | 1.4814814814814814 | 8.0220 [7.7539, 8.3000] | 4.9911 [4.7444, 5.2444] | NA/NA
+d5_at_q4_7/Z/r10 | S2-full | 143 | 0.8391608391608392 | 8.0240 [7.7580, 8.3001] | 4.9911 [4.7467, 5.2444] | NA/NA
+d5_at_q4_7/Z/r10 | Global minus Hard | -4.5100 [-4.7121, -4.3099] pp / -4.2489 [-4.4222, -4.0822] pp
+d5_at_q4_7/Z/r10 | Conf1 minus Hard | 0.0000 [0.0000, 0.0000] pp / -0.0622 [-0.1444, 0.0111] pp
+d5_at_q4_7/Z/r10 | Conf2 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.2111 [0.0867, 0.3245] pp
+d5_at_q4_7/Z/r10 | Conf4 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.0378 [-0.0911, 0.1378] pp
+d5_at_q4_7/Z/r10 | S2-sparse minus Hard | -0.6620 [-0.7940, -0.5419] pp / -0.7511 [-0.8645, -0.6489] pp
+d5_at_q4_7/Z/r10 | S2-full minus Hard | -0.6600 [-0.7920, -0.5380] pp / -0.7511 [-0.8644, -0.6489] pp
+d5_at_q4_7/Z/r10 | S2-sparse minus S2-full | -0.0020 [-0.0060, 0.0000] pp / 0.0000 [-0.0044, 0.0000] pp
+d5_at_q4_7/Z/r10 | S2-sparse minus Global | 3.8480 [3.6460, 4.0580] pp / 3.4978 [3.3199, 3.6867] pp
+d5_at_q4_7/Z/r10 | S2-full minus Global | 3.8500 [3.6499, 4.0580] pp / 3.4978 [3.3200, 3.6889] pp
+d5_at_q4_7/X/r10 | Global | 120 | 1.0 | 5.0760 [4.8840, 5.2820] | 2.1311 [1.9911, 2.2778] | NA/NA
+d5_at_q4_7/X/r10 | Hard | 70 | 1.7142857142857142 | 9.9080 [9.6559, 10.1800] | 6.5756 [6.3578, 6.8133] | NA/NA
+d5_at_q4_7/X/r10 | Conf1 | 71 | 1.6901408450704225 | 9.9080 [9.6559, 10.1800] | 6.3978 [6.1822, 6.6111] | NA/NA
+d5_at_q4_7/X/r10 | Conf2 | 72 | 1.6666666666666667 | 9.9080 [9.6559, 10.1800] | 6.2867 [6.0622, 6.4956] | NA/NA
+d5_at_q4_7/X/r10 | Conf4 | 74 | 1.6216216216216217 | 9.9080 [9.6559, 10.1800] | 7.5533 [7.2955, 7.8489] | NA/NA
+d5_at_q4_7/X/r10 | S2-sparse | 81 | 1.4814814814814814 | 7.9880 [7.7539, 8.2380] | 4.6178 [4.4377, 4.8067] | NA/NA
+d5_at_q4_7/X/r10 | S2-full | 143 | 0.8391608391608392 | 7.9860 [7.7500, 8.2340] | 4.6089 [4.4311, 4.8000] | NA/NA
+d5_at_q4_7/X/r10 | Global minus Hard | -4.8320 [-5.0680, -4.5960] pp / -4.4444 [-4.6444, -4.2556] pp
+d5_at_q4_7/X/r10 | Conf1 minus Hard | 0.0000 [0.0000, 0.0000] pp / -0.1778 [-0.2511, -0.1178] pp
+d5_at_q4_7/X/r10 | Conf2 minus Hard | 0.0000 [0.0000, 0.0000] pp / -0.2889 [-0.4133, -0.1889] pp
+d5_at_q4_7/X/r10 | Conf4 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.9778 [0.8311, 1.1311] pp
+d5_at_q4_7/X/r10 | S2-sparse minus Hard | -1.9200 [-2.0960, -1.7420] pp / -1.9578 [-2.1222, -1.8044] pp
+d5_at_q4_7/X/r10 | S2-full minus Hard | -1.9220 [-2.0960, -1.7440] pp / -1.9667 [-2.1267, -1.8133] pp
+d5_at_q4_7/X/r10 | S2-sparse minus S2-full | 0.0020 [-0.0100, 0.0140] pp / 0.0089 [-0.0067, 0.0178] pp
+d5_at_q4_7/X/r10 | S2-sparse minus Global | 2.9120 [2.7360, 3.0901] pp / 2.4867 [2.3244, 2.6467] pp
+d5_at_q4_7/X/r10 | S2-full minus Global | 2.9100 [2.7359, 3.0860] pp / 2.4778 [2.3199, 2.6378] pp
+stim | Global | 660 | 1.0 | 0.0210 [0.0150, 0.0275] | 0.0000 [0.0000, 0.0000] | NA/NA
+stim | Hard | 176 | 3.75 | 0.4720 [0.4390, 0.5050] | 0.0183 [0.0117, 0.0244] | NA/NA
+stim | Conf1 | 177 | 3.7288135593220337 | 0.4720 [0.4390, 0.5050] | 0.1067 [0.0911, 0.1222] | NA/NA
+stim | Conf2 | 178 | 3.707865168539326 | 0.4720 [0.4390, 0.5050] | 0.0894 [0.0750, 0.1039] | NA/NA
+stim | Conf4 | 180 | 3.6666666666666665 | 0.4720 [0.4390, 0.5050] | 0.1694 [0.1500, 0.1894] | NA/NA
+stim | S2-sparse | 188 | 3.5106382978723403 | 0.4740 [0.4400, 0.5085] | 0.0156 [0.0100, 0.0217] | NA/NA
+stim | S2-full | 355 | 1.8591549295774648 | 0.4730 [0.4390, 0.5075] | 0.0156 [0.0100, 0.0217] | NA/NA
+stim | Global minus Hard | -0.4510 [-0.4830, -0.4195] pp / -0.0183 [-0.0244, -0.0117] pp
+stim | Conf1 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.0883 [0.0733, 0.1039] pp
+stim | Conf2 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.0711 [0.0583, 0.0844] pp
+stim | Conf4 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.1511 [0.1328, 0.1717] pp
+stim | S2-sparse minus Hard | 0.0020 [-0.0105, 0.0150] pp / -0.0028 [-0.0061, 0.0006] pp
+stim | S2-full minus Hard | 0.0010 [-0.0115, 0.0140] pp / -0.0028 [-0.0061, 0.0011] pp
+stim | S2-sparse minus S2-full | 0.0010 [0.0000, 0.0025] pp / 0.0000 [0.0000, 0.0000] pp
+stim | S2-sparse minus Global | 0.4530 [0.4195, 0.4870] pp / 0.0156 [0.0100, 0.0217] pp
+stim | S2-full minus Global | 0.4520 [0.4185, 0.4860] pp / 0.0156 [0.0100, 0.0217] pp
+stim_p005 | Global | 660 | 1.0 | 0.4645 [0.4390, 0.4925] | 0.0100 [0.0061, 0.0150] | NA/NA
+stim_p005 | Hard | 176 | 3.75 | 2.9875 [2.9175, 3.0635] | 0.8722 [0.8311, 0.9217] | NA/NA
+stim_p005 | Conf1 | 177 | 3.7288135593220337 | 2.9875 [2.9175, 3.0635] | 0.9333 [0.8889, 0.9833] | NA/NA
+stim_p005 | Conf2 | 178 | 3.707865168539326 | 2.9875 [2.9175, 3.0635] | 1.6311 [1.5722, 1.6945] | NA/NA
+stim_p005 | Conf4 | 180 | 3.6666666666666665 | 2.9875 [2.9175, 3.0635] | 1.6783 [1.6200, 1.7450] | NA/NA
+stim_p005 | S2-sparse | 188 | 3.5106382978723403 | 2.9710 [2.8995, 3.0495] | 0.8378 [0.7972, 0.8850] | NA/NA
+stim_p005 | S2-full | 355 | 1.8591549295774648 | 2.9715 [2.9025, 3.0490] | 0.8361 [0.7956, 0.8833] | NA/NA
+stim_p005 | Global minus Hard | -2.5230 [-2.5970, -2.4555] pp / -0.8622 [-0.9117, -0.8211] pp
+stim_p005 | Conf1 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.0611 [0.0356, 0.0811] pp
+stim_p005 | Conf2 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.7589 [0.7111, 0.8050] pp
+stim_p005 | Conf4 minus Hard | 0.0000 [0.0000, 0.0000] pp / 0.8061 [0.7617, 0.8506] pp
+stim_p005 | S2-sparse minus Hard | -0.0165 [-0.0430, 0.0120] pp / -0.0344 [-0.0561, -0.0139] pp
+stim_p005 | S2-full minus Hard | -0.0160 [-0.0435, 0.0125] pp / -0.0361 [-0.0578, -0.0150] pp
+stim_p005 | S2-sparse minus S2-full | -0.0005 [-0.0050, 0.0040] pp / 0.0017 [-0.0017, 0.0044] pp
+stim_p005 | S2-sparse minus Global | 2.5065 [2.4390, 2.5830] pp / 0.8278 [0.7878, 0.8745] pp
+stim_p005 | S2-full minus Global | 2.5070 [2.4395, 2.5830] pp / 0.8261 [0.7850, 0.8728] pp
+
+Contactos alternativos por disparo | cero | uno | dos o más (respaldo duro)
+d7_at_q6_7/Z/r10 | 198 | 49508 | 294
+d5_at_q4_7/Z/r10 | 1279 | 48712 | 9
+d5_at_q4_7/X/r10 | 245 | 49624 | 131
+stim | 51 | 199278 | 671
+stim_p005 | 336 | 197944 | 1720

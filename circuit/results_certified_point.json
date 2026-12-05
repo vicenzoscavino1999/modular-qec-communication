@@ -1,0 +1,1842 @@
+{
+  "local_rates": {
+    "data": 0.001,
+    "one": 0.001,
+    "two": 0.001,
+    "reset": 0.001,
+    "meas": 0.001,
+    "final": 0.001
+  },
+  "link_rate": 0.01,
+  "scenarios": [
+    "depolarizing",
+    "XI"
+  ],
+  "stim": "1.16.0",
+  "pymatching": "2.4.0",
+  "numpy": "2.5.5",
+  "python": "3.12.10",
+  "batch": 2048,
+  "global_traffic": "reference sends all raw Z-sector A data; no compression assumed",
+  "validation": [
+    {
+      "n": 3,
+      "scenario": "depolarizing",
+      "shard": 0,
+      "seed_stim": 74223000,
+      "seed_hidden": 74223001,
+      "shots": 500,
+      "errors": [
+        2,
+        0,
+        0
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 8,
+      "raw_alice_z_ancilla": 12
+    },
+    {
+      "n": 3,
+      "scenario": "XI",
+      "shard": 0,
+      "seed_stim": 74224000,
+      "seed_hidden": 74224001,
+      "shots": 500,
+      "errors": [
+        2,
+        1,
+        2
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 8,
+      "raw_alice_z_ancilla": 12
+    },
+    {
+      "n": 5,
+      "scenario": "depolarizing",
+      "shard": 0,
+      "seed_stim": 74243000,
+      "seed_hidden": 74243001,
+      "shots": 500,
+      "errors": [
+        0,
+        1,
+        1
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 23,
+      "raw_alice_z_ancilla": 60
+    },
+    {
+      "n": 5,
+      "scenario": "XI",
+      "shard": 0,
+      "seed_stim": 74244000,
+      "seed_hidden": 74244001,
+      "shots": 500,
+      "errors": [
+        2,
+        2,
+        0
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 23,
+      "raw_alice_z_ancilla": 60
+    },
+    {
+      "n": 7,
+      "scenario": "depolarizing",
+      "shard": 0,
+      "seed_stim": 74263000,
+      "seed_hidden": 74263001,
+      "shots": 500,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 46,
+      "raw_alice_z_ancilla": 168
+    },
+    {
+      "n": 7,
+      "scenario": "XI",
+      "shard": 0,
+      "seed_stim": 74264000,
+      "seed_hidden": 74264001,
+      "shots": 500,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 46,
+      "raw_alice_z_ancilla": 168
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 0,
+      "seed_stim": 74283000,
+      "seed_hidden": 74283001,
+      "shots": 500,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 77,
+      "raw_alice_z_ancilla": 360
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 0,
+      "seed_stim": 74284000,
+      "seed_hidden": 74284001,
+      "shots": 500,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 77,
+      "raw_alice_z_ancilla": 360
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 0,
+      "seed_stim": 74303000,
+      "seed_hidden": 74303001,
+      "shots": 500,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 116,
+      "raw_alice_z_ancilla": 660
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 0,
+      "seed_stim": 74304000,
+      "seed_hidden": 74304001,
+      "shots": 500,
+      "errors": [
+        0,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121,
+      "exact_packet_matches": 500,
+      "exact_decision_matches": 500,
+      "same_undecomposed_physical_z_graph": true,
+      "destructive_readout_flip_rate": 0.001,
+      "raw_alice_final": 116,
+      "raw_alice_z_ancilla": 660
+    }
+  ],
+  "production_shards": [
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 1,
+      "seed_stim": 74304002,
+      "seed_hidden": 74304003,
+      "shots": 50000,
+      "errors": [
+        9,
+        1,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 2,
+      "seed_stim": 74304004,
+      "seed_hidden": 74304005,
+      "shots": 50000,
+      "errors": [
+        8,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 3,
+      "seed_stim": 74304006,
+      "seed_hidden": 74304007,
+      "shots": 50000,
+      "errors": [
+        11,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 4,
+      "seed_stim": 74304008,
+      "seed_hidden": 74304009,
+      "shots": 50000,
+      "errors": [
+        7,
+        1,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 5,
+      "seed_stim": 74304010,
+      "seed_hidden": 74304011,
+      "shots": 50000,
+      "errors": [
+        7,
+        1,
+        1
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 6,
+      "seed_stim": 74304012,
+      "seed_hidden": 74304013,
+      "shots": 50000,
+      "errors": [
+        6,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 7,
+      "seed_stim": 74304014,
+      "seed_hidden": 74304015,
+      "shots": 50000,
+      "errors": [
+        7,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 8,
+      "seed_stim": 74304016,
+      "seed_hidden": 74304017,
+      "shots": 50000,
+      "errors": [
+        9,
+        2,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 9,
+      "seed_stim": 74304018,
+      "seed_hidden": 74304019,
+      "shots": 50000,
+      "errors": [
+        4,
+        1,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "XI",
+      "shard": 10,
+      "seed_stim": 74304020,
+      "seed_hidden": 74304021,
+      "shots": 50000,
+      "errors": [
+        14,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 1,
+      "seed_stim": 74303002,
+      "seed_hidden": 74303003,
+      "shots": 50000,
+      "errors": [
+        6,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 2,
+      "seed_stim": 74303004,
+      "seed_hidden": 74303005,
+      "shots": 50000,
+      "errors": [
+        6,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 3,
+      "seed_stim": 74303006,
+      "seed_hidden": 74303007,
+      "shots": 50000,
+      "errors": [
+        1,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 4,
+      "seed_stim": 74303008,
+      "seed_hidden": 74303009,
+      "shots": 50000,
+      "errors": [
+        4,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 5,
+      "seed_stim": 74303010,
+      "seed_hidden": 74303011,
+      "shots": 50000,
+      "errors": [
+        5,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 6,
+      "seed_stim": 74303012,
+      "seed_hidden": 74303013,
+      "shots": 50000,
+      "errors": [
+        3,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 7,
+      "seed_stim": 74303014,
+      "seed_hidden": 74303015,
+      "shots": 50000,
+      "errors": [
+        4,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 8,
+      "seed_stim": 74303016,
+      "seed_hidden": 74303017,
+      "shots": 50000,
+      "errors": [
+        3,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 9,
+      "seed_stim": 74303018,
+      "seed_hidden": 74303019,
+      "shots": 50000,
+      "errors": [
+        5,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 11,
+      "scenario": "depolarizing",
+      "shard": 10,
+      "seed_stim": 74303020,
+      "seed_hidden": 74303021,
+      "shots": 50000,
+      "errors": [
+        1,
+        0,
+        0
+      ],
+      "edges": 7041,
+      "raw": 776,
+      "packet": 121
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 1,
+      "seed_stim": 74284002,
+      "seed_hidden": 74284003,
+      "shots": 50000,
+      "errors": [
+        25,
+        2,
+        2
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 2,
+      "seed_stim": 74284004,
+      "seed_hidden": 74284005,
+      "shots": 50000,
+      "errors": [
+        28,
+        3,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 3,
+      "seed_stim": 74284006,
+      "seed_hidden": 74284007,
+      "shots": 50000,
+      "errors": [
+        28,
+        2,
+        1
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 4,
+      "seed_stim": 74284008,
+      "seed_hidden": 74284009,
+      "shots": 50000,
+      "errors": [
+        25,
+        2,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 5,
+      "seed_stim": 74284010,
+      "seed_hidden": 74284011,
+      "shots": 50000,
+      "errors": [
+        27,
+        5,
+        1
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 6,
+      "seed_stim": 74284012,
+      "seed_hidden": 74284013,
+      "shots": 50000,
+      "errors": [
+        31,
+        6,
+        1
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 7,
+      "seed_stim": 74284014,
+      "seed_hidden": 74284015,
+      "shots": 50000,
+      "errors": [
+        23,
+        5,
+        1
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 8,
+      "seed_stim": 74284016,
+      "seed_hidden": 74284017,
+      "shots": 50000,
+      "errors": [
+        38,
+        5,
+        1
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 9,
+      "seed_stim": 74284018,
+      "seed_hidden": 74284019,
+      "shots": 50000,
+      "errors": [
+        33,
+        3,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "XI",
+      "shard": 10,
+      "seed_stim": 74284020,
+      "seed_hidden": 74284021,
+      "shots": 50000,
+      "errors": [
+        24,
+        1,
+        1
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 1,
+      "seed_stim": 74283002,
+      "seed_hidden": 74283003,
+      "shots": 50000,
+      "errors": [
+        10,
+        0,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 2,
+      "seed_stim": 74283004,
+      "seed_hidden": 74283005,
+      "shots": 50000,
+      "errors": [
+        12,
+        0,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 3,
+      "seed_stim": 74283006,
+      "seed_hidden": 74283007,
+      "shots": 50000,
+      "errors": [
+        21,
+        1,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 4,
+      "seed_stim": 74283008,
+      "seed_hidden": 74283009,
+      "shots": 50000,
+      "errors": [
+        8,
+        0,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 5,
+      "seed_stim": 74283010,
+      "seed_hidden": 74283011,
+      "shots": 50000,
+      "errors": [
+        14,
+        1,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 6,
+      "seed_stim": 74283012,
+      "seed_hidden": 74283013,
+      "shots": 50000,
+      "errors": [
+        9,
+        0,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 7,
+      "seed_stim": 74283014,
+      "seed_hidden": 74283015,
+      "shots": 50000,
+      "errors": [
+        23,
+        3,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 8,
+      "seed_stim": 74283016,
+      "seed_hidden": 74283017,
+      "shots": 50000,
+      "errors": [
+        16,
+        1,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 9,
+      "seed_stim": 74283018,
+      "seed_hidden": 74283019,
+      "shots": 50000,
+      "errors": [
+        15,
+        0,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 9,
+      "scenario": "depolarizing",
+      "shard": 10,
+      "seed_stim": 74283020,
+      "seed_hidden": 74283021,
+      "shots": 50000,
+      "errors": [
+        17,
+        0,
+        0
+      ],
+      "edges": 3745,
+      "raw": 437,
+      "packet": 81
+    },
+    {
+      "n": 7,
+      "scenario": "XI",
+      "shard": 1,
+      "seed_stim": 74264002,
+      "seed_hidden": 74264003,
+      "shots": 50000,
+      "errors": [
+        84,
+        20,
+        9
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49
+    },
+    {
+      "n": 7,
+      "scenario": "XI",
+      "shard": 2,
+      "seed_stim": 74264004,
+      "seed_hidden": 74264005,
+      "shots": 50000,
+      "errors": [
+        102,
+        18,
+        6
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49
+    },
+    {
+      "n": 7,
+      "scenario": "XI",
+      "shard": 3,
+      "seed_stim": 74264006,
+      "seed_hidden": 74264007,
+      "shots": 50000,
+      "errors": [
+        93,
+        16,
+        3
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49
+    },
+    {
+      "n": 7,
+      "scenario": "XI",
+      "shard": 4,
+      "seed_stim": 74264008,
+      "seed_hidden": 74264009,
+      "shots": 50000,
+      "errors": [
+        80,
+        23,
+        10
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49
+    },
+    {
+      "n": 7,
+      "scenario": "depolarizing",
+      "shard": 1,
+      "seed_stim": 74263002,
+      "seed_hidden": 74263003,
+      "shots": 50000,
+      "errors": [
+        45,
+        3,
+        2
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49
+    },
+    {
+      "n": 7,
+      "scenario": "depolarizing",
+      "shard": 2,
+      "seed_stim": 74263004,
+      "seed_hidden": 74263005,
+      "shots": 50000,
+      "errors": [
+        56,
+        11,
+        3
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49
+    },
+    {
+      "n": 7,
+      "scenario": "depolarizing",
+      "shard": 3,
+      "seed_stim": 74263006,
+      "seed_hidden": 74263007,
+      "shots": 50000,
+      "errors": [
+        58,
+        5,
+        1
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49
+    },
+    {
+      "n": 7,
+      "scenario": "depolarizing",
+      "shard": 4,
+      "seed_stim": 74263008,
+      "seed_hidden": 74263009,
+      "shots": 50000,
+      "errors": [
+        53,
+        4,
+        2
+      ],
+      "edges": 1681,
+      "raw": 214,
+      "packet": 49
+    },
+    {
+      "n": 5,
+      "scenario": "XI",
+      "shard": 1,
+      "seed_stim": 74244002,
+      "seed_hidden": 74244003,
+      "shots": 50000,
+      "errors": [
+        272,
+        97,
+        45
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25
+    },
+    {
+      "n": 5,
+      "scenario": "XI",
+      "shard": 2,
+      "seed_stim": 74244004,
+      "seed_hidden": 74244005,
+      "shots": 50000,
+      "errors": [
+        243,
+        89,
+        37
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25
+    },
+    {
+      "n": 5,
+      "scenario": "XI",
+      "shard": 3,
+      "seed_stim": 74244006,
+      "seed_hidden": 74244007,
+      "shots": 50000,
+      "errors": [
+        259,
+        89,
+        44
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25
+    },
+    {
+      "n": 5,
+      "scenario": "XI",
+      "shard": 4,
+      "seed_stim": 74244008,
+      "seed_hidden": 74244009,
+      "shots": 50000,
+      "errors": [
+        249,
+        99,
+        45
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25
+    },
+    {
+      "n": 5,
+      "scenario": "depolarizing",
+      "shard": 1,
+      "seed_stim": 74243002,
+      "seed_hidden": 74243003,
+      "shots": 50000,
+      "errors": [
+        175,
+        29,
+        20
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25
+    },
+    {
+      "n": 5,
+      "scenario": "depolarizing",
+      "shard": 2,
+      "seed_stim": 74243004,
+      "seed_hidden": 74243005,
+      "shots": 50000,
+      "errors": [
+        161,
+        41,
+        21
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25
+    },
+    {
+      "n": 5,
+      "scenario": "depolarizing",
+      "shard": 3,
+      "seed_stim": 74243006,
+      "seed_hidden": 74243007,
+      "shots": 50000,
+      "errors": [
+        149,
+        30,
+        18
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25
+    },
+    {
+      "n": 5,
+      "scenario": "depolarizing",
+      "shard": 4,
+      "seed_stim": 74243008,
+      "seed_hidden": 74243009,
+      "shots": 50000,
+      "errors": [
+        172,
+        30,
+        18
+      ],
+      "edges": 561,
+      "raw": 83,
+      "packet": 25
+    },
+    {
+      "n": 3,
+      "scenario": "XI",
+      "shard": 1,
+      "seed_stim": 74224002,
+      "seed_hidden": 74224003,
+      "shots": 50000,
+      "errors": [
+        779,
+        371,
+        278
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9
+    },
+    {
+      "n": 3,
+      "scenario": "XI",
+      "shard": 2,
+      "seed_stim": 74224004,
+      "seed_hidden": 74224005,
+      "shots": 50000,
+      "errors": [
+        720,
+        395,
+        285
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9
+    },
+    {
+      "n": 3,
+      "scenario": "XI",
+      "shard": 3,
+      "seed_stim": 74224006,
+      "seed_hidden": 74224007,
+      "shots": 50000,
+      "errors": [
+        745,
+        359,
+        276
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9
+    },
+    {
+      "n": 3,
+      "scenario": "XI",
+      "shard": 4,
+      "seed_stim": 74224008,
+      "seed_hidden": 74224009,
+      "shots": 50000,
+      "errors": [
+        728,
+        405,
+        278
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9
+    },
+    {
+      "n": 3,
+      "scenario": "depolarizing",
+      "shard": 1,
+      "seed_stim": 74223002,
+      "seed_hidden": 74223003,
+      "shots": 50000,
+      "errors": [
+        596,
+        208,
+        146
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9
+    },
+    {
+      "n": 3,
+      "scenario": "depolarizing",
+      "shard": 2,
+      "seed_stim": 74223004,
+      "seed_hidden": 74223005,
+      "shots": 50000,
+      "errors": [
+        603,
+        210,
+        153
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9
+    },
+    {
+      "n": 3,
+      "scenario": "depolarizing",
+      "shard": 3,
+      "seed_stim": 74223006,
+      "seed_hidden": 74223007,
+      "shots": 50000,
+      "errors": [
+        565,
+        207,
+        137
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9
+    },
+    {
+      "n": 3,
+      "scenario": "depolarizing",
+      "shard": 4,
+      "seed_stim": 74223008,
+      "seed_hidden": 74223009,
+      "shots": 50000,
+      "errors": [
+        575,
+        199,
+        150
+      ],
+      "edges": 97,
+      "raw": 20,
+      "packet": 9
+    }
+  ],
+  "results": [
+    {
+      "n": 3,
+      "T": 3,
+      "scenario": "depolarizing",
+      "decoder": "Certified Strip",
+      "shots": 200000,
+      "errors": 2339,
+      "risk": 0.011695,
+      "wilson95": [
+        0.011233118863241248,
+        0.012175638811968962
+      ],
+      "packet_bits": 9,
+      "raw_alice_bits": 20,
+      "compression": 2.2222222222222223,
+      "previous_over_current": null,
+      "suppression_status": "first size",
+      "coverage": 1
+    },
+    {
+      "n": 3,
+      "T": 3,
+      "scenario": "depolarizing",
+      "decoder": "Global unit",
+      "shots": 200000,
+      "errors": 824,
+      "risk": 0.00412,
+      "wilson95": [
+        0.003848637842996683,
+        0.004410410817130159
+      ],
+      "packet_bits": 20,
+      "raw_alice_bits": 20,
+      "compression": 1.0,
+      "previous_over_current": null,
+      "suppression_status": "first size",
+      "coverage": 1
+    },
+    {
+      "n": 3,
+      "T": 3,
+      "scenario": "depolarizing",
+      "decoder": "Global DEM",
+      "shots": 200000,
+      "errors": 586,
+      "risk": 0.00293,
+      "wilson95": [
+        0.0027024764161909898,
+        0.0031766179564178044
+      ],
+      "packet_bits": 20,
+      "raw_alice_bits": 20,
+      "compression": 1.0,
+      "previous_over_current": null,
+      "suppression_status": "first size",
+      "coverage": 1
+    },
+    {
+      "n": 3,
+      "T": 3,
+      "scenario": "XI",
+      "decoder": "Certified Strip",
+      "shots": 200000,
+      "errors": 2972,
+      "risk": 0.01486,
+      "wilson95": [
+        0.014338978091805362,
+        0.01539965800356839
+      ],
+      "packet_bits": 9,
+      "raw_alice_bits": 20,
+      "compression": 2.2222222222222223,
+      "previous_over_current": null,
+      "suppression_status": "first size",
+      "coverage": 1
+    },
+    {
+      "n": 3,
+      "T": 3,
+      "scenario": "XI",
+      "decoder": "Global unit",
+      "shots": 200000,
+      "errors": 1530,
+      "risk": 0.00765,
+      "wilson95": [
+        0.007277490082950275,
+        0.008041422976284723
+      ],
+      "packet_bits": 20,
+      "raw_alice_bits": 20,
+      "compression": 1.0,
+      "previous_over_current": null,
+      "suppression_status": "first size",
+      "coverage": 1
+    },
+    {
+      "n": 3,
+      "T": 3,
+      "scenario": "XI",
+      "decoder": "Global DEM",
+      "shots": 200000,
+      "errors": 1117,
+      "risk": 0.005585,
+      "wilson95": [
+        0.005267752028822049,
+        0.005921240355013984
+      ],
+      "packet_bits": 20,
+      "raw_alice_bits": 20,
+      "compression": 1.0,
+      "previous_over_current": null,
+      "suppression_status": "first size",
+      "coverage": 1
+    },
+    {
+      "n": 5,
+      "T": 5,
+      "scenario": "depolarizing",
+      "decoder": "Certified Strip",
+      "shots": 200000,
+      "errors": 657,
+      "risk": 0.003285,
+      "wilson95": [
+        0.003043585189342215,
+        0.0035454955463496947
+      ],
+      "packet_bits": 25,
+      "raw_alice_bits": 83,
+      "compression": 3.32,
+      "previous_over_current": 3.5601217656012176,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 5,
+      "T": 5,
+      "scenario": "depolarizing",
+      "decoder": "Global unit",
+      "shots": 200000,
+      "errors": 130,
+      "risk": 0.00065,
+      "wilson95": [
+        0.0005474822214836996,
+        0.0007716997347039624
+      ],
+      "packet_bits": 83,
+      "raw_alice_bits": 83,
+      "compression": 1.0,
+      "previous_over_current": 6.338461538461539,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 5,
+      "T": 5,
+      "scenario": "depolarizing",
+      "decoder": "Global DEM",
+      "shots": 200000,
+      "errors": 77,
+      "risk": 0.000385,
+      "wilson95": [
+        0.0003080865090842206,
+        0.0004811056267737925
+      ],
+      "packet_bits": 83,
+      "raw_alice_bits": 83,
+      "compression": 1.0,
+      "previous_over_current": 7.6103896103896105,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 5,
+      "T": 5,
+      "scenario": "XI",
+      "decoder": "Certified Strip",
+      "shots": 200000,
+      "errors": 1023,
+      "risk": 0.005115,
+      "wilson95": [
+        0.004811725334213553,
+        0.005437285104132159
+      ],
+      "packet_bits": 25,
+      "raw_alice_bits": 83,
+      "compression": 3.32,
+      "previous_over_current": 2.9051808406647117,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 5,
+      "T": 5,
+      "scenario": "XI",
+      "decoder": "Global unit",
+      "shots": 200000,
+      "errors": 374,
+      "risk": 0.00187,
+      "wilson95": [
+        0.0016899855756715837,
+        0.002069149515618614
+      ],
+      "packet_bits": 83,
+      "raw_alice_bits": 83,
+      "compression": 1.0,
+      "previous_over_current": 4.090909090909091,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 5,
+      "T": 5,
+      "scenario": "XI",
+      "decoder": "Global DEM",
+      "shots": 200000,
+      "errors": 171,
+      "risk": 0.000855,
+      "wilson95": [
+        0.0007361355259139235,
+        0.0009930385554344106
+      ],
+      "packet_bits": 83,
+      "raw_alice_bits": 83,
+      "compression": 1.0,
+      "previous_over_current": 6.5321637426900585,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 7,
+      "T": 7,
+      "scenario": "depolarizing",
+      "decoder": "Certified Strip",
+      "shots": 200000,
+      "errors": 212,
+      "risk": 0.00106,
+      "wilson95": [
+        0.0009266509666697701,
+        0.001212515239839236
+      ],
+      "packet_bits": 49,
+      "raw_alice_bits": 214,
+      "compression": 4.36734693877551,
+      "previous_over_current": 3.0990566037735854,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 7,
+      "T": 7,
+      "scenario": "depolarizing",
+      "decoder": "Global unit",
+      "shots": 200000,
+      "errors": 23,
+      "risk": 0.000115,
+      "wilson95": [
+        7.663536529645042e-05,
+        0.00017256714230116544
+      ],
+      "packet_bits": 214,
+      "raw_alice_bits": 214,
+      "compression": 1.0,
+      "previous_over_current": 5.652173913043478,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 7,
+      "T": 7,
+      "scenario": "depolarizing",
+      "decoder": "Global DEM",
+      "shots": 200000,
+      "errors": 8,
+      "risk": 4e-05,
+      "wilson95": [
+        2.026912967451951e-05,
+        7.893625896187492e-05
+      ],
+      "packet_bits": 214,
+      "raw_alice_bits": 214,
+      "compression": 1.0,
+      "previous_over_current": 9.624999999999998,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 7,
+      "T": 7,
+      "scenario": "XI",
+      "decoder": "Certified Strip",
+      "shots": 200000,
+      "errors": 359,
+      "risk": 0.001795,
+      "wilson95": [
+        0.0016188107803703296,
+        0.0019903271919586465
+      ],
+      "packet_bits": 49,
+      "raw_alice_bits": 214,
+      "compression": 4.36734693877551,
+      "previous_over_current": 2.84958217270195,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 7,
+      "T": 7,
+      "scenario": "XI",
+      "decoder": "Global unit",
+      "shots": 200000,
+      "errors": 77,
+      "risk": 0.000385,
+      "wilson95": [
+        0.0003080865090842206,
+        0.0004811056267737925
+      ],
+      "packet_bits": 214,
+      "raw_alice_bits": 214,
+      "compression": 1.0,
+      "previous_over_current": 4.857142857142857,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 7,
+      "T": 7,
+      "scenario": "XI",
+      "decoder": "Global DEM",
+      "shots": 200000,
+      "errors": 28,
+      "risk": 0.00014,
+      "wilson95": [
+        9.686778655747637e-05,
+        0.00020233376069387997
+      ],
+      "packet_bits": 214,
+      "raw_alice_bits": 214,
+      "compression": 1.0,
+      "previous_over_current": 6.107142857142858,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 9,
+      "T": 9,
+      "scenario": "depolarizing",
+      "decoder": "Certified Strip",
+      "shots": 500000,
+      "errors": 145,
+      "risk": 0.00029,
+      "wilson95": [
+        0.0002464881470526108,
+        0.000341190255504011
+      ],
+      "packet_bits": 81,
+      "raw_alice_bits": 437,
+      "compression": 5.395061728395062,
+      "previous_over_current": 3.655172413793103,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 9,
+      "T": 9,
+      "scenario": "depolarizing",
+      "decoder": "Global unit",
+      "shots": 500000,
+      "errors": 6,
+      "risk": 1.2e-05,
+      "wilson95": [
+        5.499718871186251e-06,
+        2.6182955354825263e-05
+      ],
+      "packet_bits": 437,
+      "raw_alice_bits": 437,
+      "compression": 1.0,
+      "previous_over_current": 9.583333333333334,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 9,
+      "T": 9,
+      "scenario": "depolarizing",
+      "decoder": "Global DEM",
+      "shots": 500000,
+      "errors": 0,
+      "risk": 0.0,
+      "wilson95": [
+        0.0,
+        7.68285861461826e-06
+      ],
+      "packet_bits": 437,
+      "raw_alice_bits": 437,
+      "compression": 1.0,
+      "previous_over_current": null,
+      "suppression_status": "zero denominator",
+      "coverage": 1
+    },
+    {
+      "n": 9,
+      "T": 9,
+      "scenario": "XI",
+      "decoder": "Certified Strip",
+      "shots": 500000,
+      "errors": 282,
+      "risk": 0.000564,
+      "wilson95": [
+        0.0005019173595318614,
+        0.0006337568328182397
+      ],
+      "packet_bits": 81,
+      "raw_alice_bits": 437,
+      "compression": 5.395061728395062,
+      "previous_over_current": 3.182624113475177,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 9,
+      "T": 9,
+      "scenario": "XI",
+      "decoder": "Global unit",
+      "shots": 500000,
+      "errors": 34,
+      "risk": 6.8e-05,
+      "wilson95": [
+        4.866437939656749e-05,
+        9.501743434927917e-05
+      ],
+      "packet_bits": 437,
+      "raw_alice_bits": 437,
+      "compression": 1.0,
+      "previous_over_current": 5.661764705882352,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 9,
+      "T": 9,
+      "scenario": "XI",
+      "decoder": "Global DEM",
+      "shots": 500000,
+      "errors": 8,
+      "risk": 1.6e-05,
+      "wilson95": [
+        8.107619589297215e-06,
+        3.157499317384538e-05
+      ],
+      "packet_bits": 437,
+      "raw_alice_bits": 437,
+      "compression": 1.0,
+      "previous_over_current": 8.75,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 11,
+      "T": 11,
+      "scenario": "depolarizing",
+      "decoder": "Certified Strip",
+      "shots": 500000,
+      "errors": 38,
+      "risk": 7.6e-05,
+      "wilson95": [
+        5.537444044357914e-05,
+        0.00010430725037652969
+      ],
+      "packet_bits": 121,
+      "raw_alice_bits": 776,
+      "compression": 6.413223140495868,
+      "previous_over_current": 3.81578947368421,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 11,
+      "T": 11,
+      "scenario": "depolarizing",
+      "decoder": "Global unit",
+      "shots": 500000,
+      "errors": 0,
+      "risk": 0.0,
+      "wilson95": [
+        0.0,
+        7.68285861461826e-06
+      ],
+      "packet_bits": 776,
+      "raw_alice_bits": 776,
+      "compression": 1.0,
+      "previous_over_current": null,
+      "suppression_status": "zero denominator",
+      "coverage": 1
+    },
+    {
+      "n": 11,
+      "T": 11,
+      "scenario": "depolarizing",
+      "decoder": "Global DEM",
+      "shots": 500000,
+      "errors": 0,
+      "risk": 0.0,
+      "wilson95": [
+        0.0,
+        7.68285861461826e-06
+      ],
+      "packet_bits": 776,
+      "raw_alice_bits": 776,
+      "compression": 1.0,
+      "previous_over_current": null,
+      "suppression_status": "zero denominator",
+      "coverage": 1
+    },
+    {
+      "n": 11,
+      "T": 11,
+      "scenario": "XI",
+      "decoder": "Certified Strip",
+      "shots": 500000,
+      "errors": 82,
+      "risk": 0.000164,
+      "wilson95": [
+        0.00013213962205340784,
+        0.00020354071658358483
+      ],
+      "packet_bits": 121,
+      "raw_alice_bits": 776,
+      "compression": 6.413223140495868,
+      "previous_over_current": 3.439024390243903,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 11,
+      "T": 11,
+      "scenario": "XI",
+      "decoder": "Global unit",
+      "shots": 500000,
+      "errors": 6,
+      "risk": 1.2e-05,
+      "wilson95": [
+        5.499718871186251e-06,
+        2.6182955354825263e-05
+      ],
+      "packet_bits": 776,
+      "raw_alice_bits": 776,
+      "compression": 1.0,
+      "previous_over_current": 5.666666666666666,
+      "suppression_status": "defined",
+      "coverage": 1
+    },
+    {
+      "n": 11,
+      "T": 11,
+      "scenario": "XI",
+      "decoder": "Global DEM",
+      "shots": 500000,
+      "errors": 1,
+      "risk": 2e-06,
+      "wilson95": [
+        3.5304919711120304e-07,
+        1.13297786860726e-05
+      ],
+      "packet_bits": 776,
+      "raw_alice_bits": 776,
+      "compression": 1.0,
+      "previous_over_current": 8.0,
+      "suppression_status": "defined",
+      "coverage": 1
+    }
+  ],
+  "elapsed_seconds": 89.51999209999485
+}

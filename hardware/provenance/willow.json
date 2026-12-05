@@ -1,0 +1,100 @@
+{
+  "record": 13273331,
+  "url": "https://zenodo.org/api/records/13273331/files/google_105Q_surface_code_d3_d5_d7.zip/content",
+  "archive_checksum": "md5:21fa6ad35b395d838ebcdbc92e364a12",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "files": {
+    "d7_at_q6_7/Z/r10/circuit_ideal.stim": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r10/circuit_ideal.stim",
+      "bytes": 50412,
+      "compressed": 5579,
+      "sha256": "83c3b6123651c13a2b9294b8539cccb26fc6f5eb0752f38de70e61e4a1d6e070"
+    },
+    "d7_at_q6_7/Z/r10/obs_flips_actual.b8": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r10/obs_flips_actual.b8",
+      "bytes": 50000,
+      "compressed": 8005,
+      "sha256": "61f68c64bb62893d472ec712847f02826c236e3d944e2dcb56f95ec28bc1d461"
+    },
+    "d7_at_q6_7/Z/r10/metadata.json": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r10/metadata.json",
+      "bytes": 913,
+      "compressed": 292,
+      "sha256": "a8cf92b20c74fdb6b06f3c04f49a772a4e3e046f61cdd124c15930d7901a9db1"
+    },
+    "d7_at_q6_7/Z/r10/detection_events.b8": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r10/detection_events.b8",
+      "bytes": 3000000,
+      "compressed": 1343373,
+      "sha256": "93cbe7d6fbad6d9667aeb910ace29d8283dc5e74d94401c824ae9bb76f2cbf48"
+    },
+    "d7_at_q6_7/Z/r10/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d7_at_q6_7/Z/r10/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+      "bytes": 408989,
+      "compressed": 126646,
+      "sha256": "c4350c4d3cda0ebabbce9fa1dae64045c38dbadbb2c09a2066671bba9db97145"
+    },
+    "d5_at_q4_7/X/r10/metadata.json": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r10/metadata.json",
+      "bytes": 503,
+      "compressed": 198,
+      "sha256": "b4e283b5545c76861bb29bb1688d3b6d5fc583791b0f039ac9ffbbb013e2e29c"
+    },
+    "d5_at_q4_7/X/r10/obs_flips_actual.b8": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r10/obs_flips_actual.b8",
+      "bytes": 50000,
+      "compressed": 7962,
+      "sha256": "c3fbb9ace4140ba395d0d14685bc99bf0c66bf9bb8b5c3bc7ce45ae45892420f"
+    },
+    "d5_at_q4_7/X/r10/detection_events.b8": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r10/detection_events.b8",
+      "bytes": 1500000,
+      "compressed": 613324,
+      "sha256": "5fd12f039169eb3d1cb643130cfe968e57e328dc5677cc8b2b106262f51a8b9d"
+    },
+    "d5_at_q4_7/X/r10/circuit_ideal.stim": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r10/circuit_ideal.stim",
+      "bytes": 24364,
+      "compressed": 2645,
+      "sha256": "483d1c6d48dc5dfec6360d361edc52aee7ece2e24575001ad74a975b3721c9db"
+    },
+    "d5_at_q4_7/X/r10/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/X/r10/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+      "bytes": 182881,
+      "compressed": 33094,
+      "sha256": "aae371ad385cac173149a50aac91106cd27cd1f360c00772074f1c4d939d658b"
+    },
+    "d5_at_q4_7/Z/r10/metadata.json": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r10/metadata.json",
+      "bytes": 503,
+      "compressed": 197,
+      "sha256": "18929867e048f17c69c1d24de5313eb3429d92adf932a49783e6e60bed724a26"
+    },
+    "d5_at_q4_7/Z/r10/circuit_ideal.stim": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r10/circuit_ideal.stim",
+      "bytes": 24364,
+      "compressed": 2651,
+      "sha256": "1b02e31cd97c914a767e6e5299b3bfc21991ff2747cedff7de0cf16cff171ffc"
+    },
+    "d5_at_q4_7/Z/r10/obs_flips_actual.b8": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r10/obs_flips_actual.b8",
+      "bytes": 50000,
+      "compressed": 7807,
+      "sha256": "3b65151db05c6ab2d97621fece06d844665f4fd1a3d137106a9455f62171416f"
+    },
+    "d5_at_q4_7/Z/r10/detection_events.b8": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r10/detection_events.b8",
+      "bytes": 1500000,
+      "compressed": 622243,
+      "sha256": "19e5abc9b8c4509c98487f4f9f006fad6c6529e938c98d16eba1df32b9476ae1"
+    },
+    "d5_at_q4_7/Z/r10/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem": {
+      "member": "google_105Q_surface_code_d3_d5_d7/d5_at_q4_7/Z/r10/decoding_results/correlated_matching_decoder_with_rl_optimized_prior/error_model.dem",
+      "bytes": 182848,
+      "compressed": 33125,
+      "sha256": "55bf42017725265a9253d3deb521d3f4d31f0d44552e2c92f64929971f16a5ae"
+    }
+  }
+}
