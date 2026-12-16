@@ -1,0 +1,38 @@
+{
+  "figure": "3b",
+  "distance": 5,
+  "coverage": 0.9,
+  "unit": "percentage points",
+  "columns": [
+    "change",
+    "lower95",
+    "upper95"
+  ],
+  "source": "Supplementary_Software_1.zip / compare_quera_flags.py",
+  "rows": {
+    "X": {
+      "local_minus_bare": [
+        -2.2416553762778664,
+        -2.882128340928686,
+        -1.6301728934625768
+      ],
+      "flags_minus_local": [
+        0.11085109003571847,
+        -0.11085109003571847,
+        0.23487151146725643
+      ]
+    },
+    "Z": {
+      "local_minus_bare": [
+        -2.190059036374023,
+        -2.9999999999999987,
+        -1.2759474385831275
+      ],
+      "flags_minus_local": [
+        0.05713197486193061,
+        -0.23537999289454775,
+        0.3333333333333327
+      ]
+    }
+  }
+}

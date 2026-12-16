@@ -8,12 +8,12 @@
     "sha256": "26152e1bfc1492dbd87cd0f8956c644d56e7f311aaabeeeedbb5ef0d5c8367a6"
   },
   "README.md": {
-    "bytes": 9188,
-    "sha256": "4686a68c2c45a59ba3da2f00ca08ad16fb6934e267b7826a1e6f7a5c4a795b42"
+    "bytes": 4574,
+    "sha256": "49c765d7d9457322689a4816c9df51b2df79798f33f4390c3bdebcd0a0b9c61d"
   },
   "TECHNICAL_NOTES.md": {
-    "bytes": 7945,
-    "sha256": "adc168ff032f7b96bb5eb0b910a16ddc6e7cfca06e630b19b1276181799a0d86"
+    "bytes": 4444,
+    "sha256": "2b6c5a466d52390e7bc9caf4b2729cf44facb4a32ae228a171d3e4dcc401e5e5"
   },
   "data/circuit_2p1d.json.gz": {
     "bytes": 246991,

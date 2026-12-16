@@ -8,6 +8,11 @@ import re
 HERE = Path(__file__).resolve().parent
 HW = HERE.parent / "hardware"
 
+# Public labels shared by Extended Data Fig. 5 and Supplementary Tables 4 and 5.
+PACKET_LABELS = {"Global": "Global", "Hard": "Contacts", "Conf1": "1-bit score",
+                 "Conf2": "2-bit score", "Conf4": "4-bit score",
+                 "S2-sparse": "One alternative", "S2-full": "Full alternative"}
+
 def read_json(path):
     return json.loads(path.read_bytes())
 
@@ -16,7 +21,7 @@ def records():
                  ("results_bluvstein.json", "results_soft_boundary.json", "verification_hw_v11.json"))
 
 def num(value):
-    return f"{value:,}".replace(",", r"\,")
+    return f"{value:,}"
 
 
 def extension_data():
@@ -45,7 +50,7 @@ def extension_fields(previous_total, release):
     assert previous_total == 19_766_000 and production == 3_200_000
     fields = {"certShots": num(production), "totalSim": num(previous_total + production)}
     counts = [r" $n=T$ & Shots/link & \multicolumn{3}{c}{Depolarizing} & \multicolumn{3}{c}{$XI$} & Bits/raw\\",
-              r" & & Strip & Unit & DEM & Strip & Unit & DEM & \\ \midrule"]
+              r" & & Full strip & Unit & DEM & Full strip & Unit & DEM & \\ \midrule"]
     for n in (3, 5, 7, 9, 11):
         errors = []
         for scenario in ("depolarizing", "XI"):
@@ -55,7 +60,7 @@ def extension_fields(previous_total, release):
             for i, name in enumerate(("Certified Strip", "Global unit", "Global DEM")):
                 row, = [r for r in cell if r["decoder"] == name]
                 assert row["shots"] == shots and row["errors"] == sum(r["errors"][i] for r in batches)
-                errors.append(str(row["errors"]))
+                errors.append(num(row["errors"]))
                 if i == 0:
                     bits, raw = row["packet_bits"], row["raw_alice_bits"]
                     assert bits == (n-1)*(n+1)+1 and raw == batches[0]["raw"]
@@ -106,6 +111,8 @@ def submission_fields(fields, release):
     extra = sum(c["n"] for k,c in soft["cells"].items() if k.startswith("stim"))
     out["newStim"] = num(extra)
     out.update(extension_fields(integer("totalSim") + extra, release))
+    from duration_evidence import duration_fields
+    out.update(duration_fields(int(out["totalSim"].replace(",",""))))
     out["platforms"] = "two"
     out["processors"] = "four"
     out["replicatesNew"] = num(report["paired_bootstrap_reps"])
@@ -139,6 +146,9 @@ def submission_fields(fields, release):
             out["confWill"]=f'{100*m["Conf1"]["90"]["risk"]:.3f}'
             out["indexBits"]=str((m["Hard"]["bits"]).bit_length())
             out["penaltyBits"]=str(m["S2-sparse"]["bits"]-m["Hard"]["bits"]-int(out["indexBits"]))
+    for key in ("wSevenHardS","wSevenSoftS","wSevenGainS","kBefore","kAfter","izS","ivS","ifS"):
+        out[key+"Brief"] = format(float(out[key] if key in out else fields[key]), "#.2g").rstrip(".")
+    out["wSevenCISBrief"] = ", ".join(format(float(v), ".2g") for v in out["wSevenCIS"].split(","))
     historical=read_json(HERE/"orientation_control.json")
     note=(HW/"summary_bluvstein.txt").read_text("utf8")
     counts=re.search(r"Frontier tuvo ([\d.]+)/([\d.]+) errores sin banderas y ([\d.]+)/([\d.]+) con ellas",note)
@@ -157,16 +167,26 @@ def submission_fields(fields, release):
         for k in c3:
             val=atoms["suppression"][basis][k]["90"]
             lo,hi=atoms["suppression_ci95"][basis][k]["90"]
-            parts=[k]+[item for r in (c3[k],c5[k]) for item in (str(r["bits"]),f'{100*r["100"]["risk"]:.2f}',f'{100*r["90"]["risk"]:.2f}')]+[f"{val:.2f} [{lo:.2f}, {hi:.2f}]"]
+            label = {"Frontier bare": "Full strip, bare", "Frontier flagged": "Full strip, flagged"}.get(k, k)
+            parts=[label]+[item for r in (c3[k],c5[k]) for item in (str(r["bits"]),f'{100*r["100"]["risk"]:.2f}',f'{100*r["90"]["risk"]:.2f}')]+[f"{val:.2f} [{lo:.2f}, {hi:.2f}]"]
             rows.append(" & ".join(parts))
         out["atomTable"+basis]=table(rows,"lrrrrrrr")
     for k,prefix in (("d7_at_q6_7/Z/r10","softSeven"),("d5_at_q4_7/Z/r10","softFiveZ"),("d5_at_q4_7/X/r10","softFiveX"),("stim","softStimLow"),("stim_p005","softStimHigh")):
         rows=[r"Packet & Bits & $R_{100}$ (\%) & $R_{90}$ (\%)"]
         for name,m in soft["cells"][k]["methods"].items():
-            rows.append(" & ".join((name,str(m["bits"]),interval(m["100"]),interval(m["90"]))))
+            rows.append(" & ".join((PACKET_LABELS[name],str(m["bits"]),interval(m["100"]),interval(m["90"]))))
         out[prefix+"Table"]=table(rows,"lrrr")
     return out
 
 def journal_tables(tex):
+    # Typeset counts in the archived fields and original three tables with commas.
+    tex = re.sub(r"(?<=\d)\\,(?=\d{3}\b)", ",", tex)
+    for name in ("tablePlan", "tableCircuit", "tableHardware"):
+        start=tex.index(r"ev@"+name+r"\endcsname")
+        stop=tex.index(r"\end{evidencetable}",start)
+        part=re.sub(r"(?<=& )(\d)(\d{3})(?=[. ])",r"\1,\2",tex[start:stop])
+        if name in ("tablePlan", "tableCircuit"):
+            part=part.replace("\nFull &", "\nFull strip &").replace("\nHalf &", "\nHalf strip &").replace("\nQuarter &", "\nQuarter strip &")
+        tex=tex[:start]+part+tex[stop:]
     tex=re.sub(r"(\\begin\{ruledtabular\}\\begin\{tabular\}\{[lr]+\})\n",r"\1\\toprule\n",tex)
     return tex.replace(r"\hline",r"\midrule").replace(r"\end{tabular}\end{ruledtabular}",r"\bottomrule\end{tabular}\end{ruledtabular}")
