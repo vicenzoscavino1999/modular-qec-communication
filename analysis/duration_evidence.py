@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SOFTWARE = HERE / "Supplementary_Software_1.zip"
-SOFTWARE_SHA = "7ad2d03a7b799520ad5621f550d78e5b86fe6139b6a7c452699801871a9e22fd"
+SOFTWARE_SHA = "1a27cc77f7700868b15daac22251de02e6acc30c3a1ab433eb43376b08d2b383"
 
 def fmt(n):
     return f"{n:,}"

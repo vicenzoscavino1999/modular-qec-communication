@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this reproducibility package and the accompanying manuscript."
-title: "Communication and local access limits in modular surface codes"
+title: "Classical communication can remain bounded as modular surface codes grow"
 type: software
 authors:
   - family-names: "Scavino Alfaro"
@@ -8,7 +8,7 @@ authors:
 license:
   - MIT
   - CC-BY-4.0
-version: "1.2.0"
-date-released: "2026-12-16"
-doi: "10.5281/zenodo.25304459"
+version: "1.3.0"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25464516"
 repository-code: "https://github.com/vicenzoscavino1999/modular-qec-communication"

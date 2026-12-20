@@ -1,48 +1,53 @@
-# Communication and local access limits in modular surface codes
+# Classical communication can remain bounded as modular surface codes grow
 
-Vicenzo Scavino Alfaro · Code and derived data · v1.2.0
+Vicenzo Scavino Alfaro · Code and derived data · v1.3.0
 
 ## Start here
 
-The steps below regenerate the ten numerical figures and check the calculations against the supplied data. After installation they run offline, without TeX or access to quantum hardware.
+The same software reproduces the 13 data graphics in the article and the revised preprint. After installation the checks run offline without TeX or quantum hardware.
 
-1. Extract the full package to a writable folder. Open a terminal in the folder containing `analysis/`, `hardware/` and `reproduction/`. Run all commands on this page from that folder.
-2. Use **CPython 3.12.10** in a virtual environment. If you need one, run `python -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `. .venv/bin/activate` on Linux.
-3. Extract the [supplementary software](analysis/Supplementary_Software_1.zip) and install the dependencies. Leave the ZIP in `analysis/` because the plotting script reads it directly.
+1. Extract the full package to a writable folder and open a terminal beside `analysis/`, `hardware/` and `reproduction/`. Run all commands below from that folder.
+2. Use **CPython 3.12.10** in a virtual environment. If needed, run `python -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `. .venv/bin/activate` on Linux.
+3. Extract the [supplementary software](analysis/Supplementary_Software_1.zip) and install its dependencies.
 
 ```sh
 python -m zipfile -e analysis/Supplementary_Software_1.zip software
 python -m pip install -r reproduction/requirements.txt -r software/requirements.txt
 ```
 
-4. Generate the plots and run the quick checks.
+4. Generate the figures and check the calculations, including the duration trends on Willow.
 
 ```sh
-python -B analysis/generar_figuras_np.py --output figures
+python -B software/make_figures.py --output figures
 python -B software/verify.py
+python -B software/willow_trends.py
 ```
 
-Look for **ten PDFs** in `figures/` and **PASS QUICK** on the last line. Keep Python assertions enabled. To locate the local-access comparison, open `figures/extended_certified_circuit.pdf`.
+The first command writes 13 PDFs to `figures/`. The second ends with **PASS QUICK**. The third checks the 78 series and six fitted slopes in `willow_series.csv` and `willow_trends.csv`. Keep Python assertions enabled.
 
 ## Match figures to data
 
-The table uses the article and supplement numbering. The remaining figures are schematics drawn in TeX.
+The [supplementary software](analysis/Supplementary_Software_1.zip) uses article numbering. The table maps the same plots to the preprint. The other panels are diagrams drawn in TeX. Supplementary Notes 1–8 correspond to Appendices A–H of the preprint.
 
-| Figure | PDF in `figures/` | Inputs |
-| --- | --- | --- |
-| 2 | `extended_certified_circuit.pdf` | [Circuit results](circuit/results_certified_point.json), `software/memory/` and `software/long_duration/` |
-| 3 | `fig5_hardware.pdf` | [Willow, Kunlun and IBM](reproduction/data), [alternative messages](hardware/results_soft_boundary.json) and [paired loss contrasts](analysis/quera_loss_contrasts.json) |
-| Extended Data 1 | `fig3_comb_exact_dp.pdf` | [Forward](reproduction/data/comb_exact_dp.json.gz) and [reverse](feedback/results_comb_reverse_w200.json) communication |
-| Extended Data 3 | `fig2_erasures_3L2_scale.pdf` | [Flagged erasures](reproduction/data/erasures_3L2.json.gz) |
-| Extended Data 4 | `fig4_2p1d_stim_modular.pdf` | [Rotated memory](reproduction/data/circuit_2p1d.json.gz) |
-| Extended Data 5 | `extended_soft_loss.pdf` | [Boundary messages](hardware/results_soft_boundary.json) and [neutral-atom losses](hardware/results_bluvstein.json) |
-| Extended Data 6 | `fig5a_willow_virtual_bipartition.pdf` | [Willow](reproduction/data/hardware_willow.json.gz) |
-| Extended Data 7 | `fig5b_kunlun_ibm_virtual_bipartition.pdf` | [Kunlun and IBM](reproduction/data/hardware_kunlun_ibm.json.gz) |
-| Supplementary 1 | `supp_duration.pdf` | `software/memory/` and `software/long_duration/` |
-| Supplementary 3 | `fig1_area_law_2d_scale.pdf` | [Planar codes](reproduction/data/planar_2d.json.gz) |
+| Article | Preprint | PDF in `figures/` | Inputs in this package |
+| --- | --- | --- | --- |
+| 1c | 1c | `constant_message.pdf` | `software/memory/`, three rounds and nine bits |
+| 2 | 6 | `extended_certified_circuit.pdf` | [Circuit results](circuit/results_certified_point.json), `software/memory/`, `software/long_duration/` and `software/readout/forward_results.json` |
+| 3 | 8 | `fig5_hardware.pdf` | [Boundary messages](hardware/results_soft_boundary.json), [loss contrasts](analysis/quera_loss_contrasts.json) and `software/matched/` |
+| 4 | 9 | `timing_windows.pdf` | `software/willow_series.csv` and `software/readout/` |
+| Extended Data 1 | 5 | `fig3_comb_exact_dp.pdf` | [Forward](reproduction/data/comb_exact_dp.json.gz) and [reverse](feedback/results_comb_reverse_w200.json) communication |
+| Extended Data 3 | 4 | `fig2_erasures_3L2_scale.pdf` | [Flagged erasures](reproduction/data/erasures_3L2.json.gz) |
+| Extended Data 4 | 7 | `fig4_2p1d_stim_modular.pdf` | [Rotated memory](reproduction/data/circuit_2p1d.json.gz) |
+| Extended Data 5 | 17 | `extended_soft_loss.pdf` | [Boundary messages](hardware/results_soft_boundary.json) and [neutral-atom losses](hardware/results_bluvstein.json) |
+| Extended Data 6 | 18 | `fig5a_willow_virtual_bipartition.pdf` | [Willow](reproduction/data/hardware_willow.json.gz) |
+| Extended Data 7 | 19 | `fig5b_kunlun_ibm_virtual_bipartition.pdf` | [Kunlun and IBM](reproduction/data/hardware_kunlun_ibm.json.gz) |
+| Supplementary 1 | 15 | `supp_duration.pdf` | `software/memory/` and `software/long_duration/` |
+| Supplementary 3 | 3 | `fig1_area_law_2d_scale.pdf` | [Planar codes](reproduction/data/planar_2d.json.gz) |
+| Supplementary 4 | 16 | `supp_readout.pdf` | `software/readout/`, paired decisions and CPU times |
 
 ## Choose a deeper check
 
+- **Raw measurements and readout.** Run `python -B software/verify.py --extensions` to isolate the comparisons in Sections 6.15 and 6.16 (Appendices F 15 and F 16 in the preprint) and the equal-bit controls. The two-stage bound and the finite-window tests use different protocols.
 - **Proofs and duration experiments.** Open `software/README.txt` after step 3. It maps the programs to the supplement and separates the 500,000-block intermediate run from the 400,000-block replay at 96 and 128 rounds.
 - **Planar bounds and feedback.** The [planar scripts](planar) check Bell rows, alternating ownership and the critical rate. See [interactive protocols](feedback/verify_interactive.py) for the feedback checks.
 - **Baseline experiments.** The [baseline guide](reproduction/README.md) covers the original planar, erasure, comb, circuit and hardware studies. Its figure numbers refer to the [earlier manuscript](reproduction/manuscript/main.pdf).
@@ -64,7 +69,7 @@ For Fig. 3b, `software/README.txt` explains how to match the signs of the two lo
 
 ## Citation and reuse
 
-Cite [v1.2.0 on Zenodo](https://doi.org/10.5281/zenodo.25304459) using [CITATION.cff](CITATION.cff). The [v1.1.0 archive](https://doi.org/10.5281/zenodo.24852187) accompanies the [earlier preprint](https://arxiv.org/abs/2612.08578v1).
+Cite [software v1.3.0 on Zenodo](https://doi.org/10.5281/zenodo.25464516) using [CITATION.cff](CITATION.cff). For earlier versions, [software v1.2.0](https://doi.org/10.5281/zenodo.25304459) accompanies [preprint v2](https://arxiv.org/abs/2612.08578v2) and [software v1.1.0](https://doi.org/10.5281/zenodo.24852187) accompanies [preprint v1](https://arxiv.org/abs/2612.08578v1).
 
 [MIT covers the original software](LICENSE). The original figures and derived data are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party records retain their original licences. The neutral-atom predictions and statistics derive from the CC BY 4.0 measurements of Dolev Bluvstein, Alexandra A. Geim and colleagues, partitioned and decoded here.
 

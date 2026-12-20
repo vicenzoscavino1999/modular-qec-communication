@@ -1,6 +1,6 @@
 # Baseline experiments and manuscript (v1.0.0)
 
-This directory reproduces the [original paper](manuscript/main.pdf), *Classical Communication Area Laws and Rate–Exponent Trade-offs in Modular Quantum Error Correction*. Figure numbers here refer to that paper. For the current figures and the studies of duration and local access, start with the README at the top of the v1.2.0 package.
+This directory reproduces the [original paper](manuscript/main.pdf), *Classical Communication Area Laws and Rate–Exponent Trade-offs in Modular Quantum Error Correction*. Figure numbers here refer to that paper. For the current figures and the studies of duration and local access, start with the [package guide](../README.md).
 
 ## Check the saved results
 
