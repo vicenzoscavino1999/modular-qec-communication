@@ -1,6 +1,6 @@
-# Classical communication can remain bounded as modular surface codes grow
+# Local processing separates communication from data access in modular surface codes
 
-Vicenzo Scavino Alfaro · Code and derived data · v1.3.0
+Vicenzo Scavino Alfaro · Code and derived data · v1.3.1
 
 ## Start here
 
@@ -27,23 +27,23 @@ The first command writes 13 PDFs to `figures/`. The second ends with **PASS QUIC
 
 ## Match figures to data
 
-The [supplementary software](analysis/Supplementary_Software_1.zip) uses article numbering. The table maps the same plots to the preprint. The other panels are diagrams drawn in TeX. Supplementary Notes 1–8 correspond to Appendices A–H of the preprint.
+Find a plot by its number in the article or in version 3 of [arXiv:2612.08578](https://arxiv.org/abs/2612.08578). The PDF filenames are the same in both versions. The other panels are diagrams drawn in TeX. Supplementary Notes 1–8 correspond to Appendices A–H of the preprint.
 
-| Article | Preprint | PDF in `figures/` | Inputs in this package |
+| Article | arXiv v3 | PDF in `figures/` | Inputs in this package |
 | --- | --- | --- | --- |
 | 1c | 1c | `constant_message.pdf` | `software/memory/`, three rounds and nine bits |
 | 2 | 6 | `extended_certified_circuit.pdf` | [Circuit results](circuit/results_certified_point.json), `software/memory/`, `software/long_duration/` and `software/readout/forward_results.json` |
-| 3 | 8 | `fig5_hardware.pdf` | [Boundary messages](hardware/results_soft_boundary.json), [loss contrasts](analysis/quera_loss_contrasts.json) and `software/matched/` |
-| 4 | 9 | `timing_windows.pdf` | `software/willow_series.csv` and `software/readout/` |
+| 3 | 9 | `timing_windows.pdf` | `software/willow_series.csv` and `software/readout/` |
 | Extended Data 1 | 5 | `fig3_comb_exact_dp.pdf` | [Forward](reproduction/data/comb_exact_dp.json.gz) and [reverse](feedback/results_comb_reverse_w200.json) communication |
 | Extended Data 3 | 4 | `fig2_erasures_3L2_scale.pdf` | [Flagged erasures](reproduction/data/erasures_3L2.json.gz) |
 | Extended Data 4 | 7 | `fig4_2p1d_stim_modular.pdf` | [Rotated memory](reproduction/data/circuit_2p1d.json.gz) |
-| Extended Data 5 | 17 | `extended_soft_loss.pdf` | [Boundary messages](hardware/results_soft_boundary.json) and [neutral-atom losses](hardware/results_bluvstein.json) |
+| Extended Data 5 | 8 | `fig5_hardware.pdf` | [Boundary messages](hardware/results_soft_boundary.json), [loss contrasts](analysis/quera_loss_contrasts.json) and `software/matched/` |
 | Extended Data 6 | 18 | `fig5a_willow_virtual_bipartition.pdf` | [Willow](reproduction/data/hardware_willow.json.gz) |
 | Extended Data 7 | 19 | `fig5b_kunlun_ibm_virtual_bipartition.pdf` | [Kunlun and IBM](reproduction/data/hardware_kunlun_ibm.json.gz) |
 | Supplementary 1 | 15 | `supp_duration.pdf` | `software/memory/` and `software/long_duration/` |
 | Supplementary 3 | 3 | `fig1_area_law_2d_scale.pdf` | [Planar codes](reproduction/data/planar_2d.json.gz) |
-| Supplementary 4 | 16 | `supp_readout.pdf` | `software/readout/`, paired decisions and CPU times |
+| Supplementary 4 | 17 | `extended_soft_loss.pdf` | [Boundary messages](hardware/results_soft_boundary.json) and [neutral-atom losses](hardware/results_bluvstein.json) |
+| Supplementary 5 | 16 | `supp_readout.pdf` | `software/readout/`, paired decisions and CPU times |
 
 ## Choose a deeper check
 
@@ -65,11 +65,11 @@ python -B hardware/verify_hw_v11.py
 python -B software/compare_quera_flags.py hardware
 ```
 
-For Fig. 3b, `software/README.txt` explains how to match the signs of the two loss contrasts. The [baseline guide](reproduction/README.md) gives the separate Kunlun and IBM instructions.
+For Extended Data Fig. 5b, `software/README.txt` explains how to match the signs of the two loss contrasts. The [baseline guide](reproduction/README.md) gives the separate Kunlun and IBM instructions.
 
 ## Citation and reuse
 
-Cite [software v1.3.0 on Zenodo](https://doi.org/10.5281/zenodo.25464516) using [CITATION.cff](CITATION.cff). For earlier versions, [software v1.2.0](https://doi.org/10.5281/zenodo.25304459) accompanies [preprint v2](https://arxiv.org/abs/2612.08578v2) and [software v1.1.0](https://doi.org/10.5281/zenodo.24852187) accompanies [preprint v1](https://arxiv.org/abs/2612.08578v1).
+Cite [software v1.3.1 on Zenodo](https://doi.org/10.5281/zenodo.25474172) using [CITATION.cff](CITATION.cff). Version 1.3.1 updates the figure guide and citation metadata. The computations and data are unchanged from [v1.3.0](https://doi.org/10.5281/zenodo.25464516). For earlier versions, [software v1.2.0](https://doi.org/10.5281/zenodo.25304459) accompanies [preprint v2](https://arxiv.org/abs/2612.08578v2) and [software v1.1.0](https://doi.org/10.5281/zenodo.24852187) accompanies [preprint v1](https://arxiv.org/abs/2612.08578v1).
 
 [MIT covers the original software](LICENSE). The original figures and derived data are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party records retain their original licences. The neutral-atom predictions and statistics derive from the CC BY 4.0 measurements of Dolev Bluvstein, Alexandra A. Geim and colleagues, partitioned and decoded here.
 
