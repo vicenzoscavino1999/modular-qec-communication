@@ -1,0 +1,62 @@
+{
+  "created_local": "2026-12-29",
+  "stage": "A",
+  "sample": "new independent blocks, paired across all routes",
+  "model": "unrotated Clifford circuit, destructive readout, independent faults and fair hidden bit",
+  "circuit_sha256": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+  "n": 31,
+  "T": 31,
+  "W": 7,
+  "L": 7,
+  "local_rate": 0.001,
+  "bell_rate_X": 0.01,
+  "bell_rate_Z": 0.01,
+  "bell_model": "depolarizing",
+  "coverage": 1,
+  "primary_h": 1,
+  "all_h": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "comparison": "same W=L=7 single packet versus fixed prefix with h open planes",
+  "seeds_stim": [
+    291220265101,
+    291220265201,
+    291220265301,
+    291220265401
+  ],
+  "seeds_input": [
+    291220265102,
+    291220265202,
+    291220265302,
+    291220265402
+  ],
+  "blocks_per_seed": 50000,
+  "block_size": 1024,
+  "n_blocks": 200000,
+  "test_seeds_only": [
+    298480310,
+    298480311,
+    291220264991,
+    291220264992
+  ],
+  "interval": "two-sided Clopper-Pearson; Bonferroni over 9 proportions",
+  "family_alpha": 0.01,
+  "n_intervals": 9,
+  "quantities": [
+    "reference risk",
+    "4 compact window risks",
+    "4 disagreement probabilities versus reference"
+  ],
+  "target": 0.01,
+  "decision": "upper limit < target passes, lower limit > target fails, otherwise unresolved. Keep h=1 as primary and select smallest passing window if any.",
+  "checks": [
+    "raw and compact window must reconstruct identical packets and decisions",
+    "prefix before destructive readout",
+    "bit lengths per block",
+    "retain all blocks; no optional stopping",
+    "no pooling with existing data or repeated studies"
+  ]
+}

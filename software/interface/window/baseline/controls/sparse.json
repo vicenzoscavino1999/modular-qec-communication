@@ -1,0 +1,79 @@
+{
+  "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+  "readout_perturbations": 1024,
+  "schedules_tested": 8192,
+  "prefix_differences": 0,
+  "physical": 32,
+  "synthetic": 32,
+  "window_chain_tests": 256,
+  "alternative_path_ties": [
+    21,
+    27,
+    29,
+    31
+  ],
+  "alternative_packets": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "altered_physical_packets": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "residual_endpoints": [
+    77,
+    58,
+    62,
+    61
+  ],
+  "windows": [
+    {
+      "h": 1,
+      "early": 186,
+      "late": 7,
+      "total": 193,
+      "residual_slots": 70,
+      "early_frame": 1,
+      "raw_early": 257,
+      "raw_late": 96,
+      "raw_total": 353
+    },
+    {
+      "h": 2,
+      "early": 180,
+      "late": 13,
+      "total": 193,
+      "residual_slots": 90,
+      "early_frame": 1,
+      "raw_early": 367,
+      "raw_late": 96,
+      "raw_total": 463
+    },
+    {
+      "h": 3,
+      "early": 174,
+      "late": 19,
+      "total": 193,
+      "residual_slots": 90,
+      "early_frame": 1,
+      "raw_early": 457,
+      "raw_late": 96,
+      "raw_total": 553
+    },
+    {
+      "h": 4,
+      "early": 168,
+      "late": 25,
+      "total": 193,
+      "residual_slots": 90,
+      "early_frame": 1,
+      "raw_early": 547,
+      "raw_late": 96,
+      "raw_total": 643
+    }
+  ]
+}

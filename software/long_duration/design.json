@@ -1,0 +1,87 @@
+{
+  "n": 31,
+  "T": [
+    96,
+    128
+  ],
+  "independent_blocks_per_T": 200000,
+  "shards": 4,
+  "blocks_per_shard": 50000,
+  "stim_batch": 1024,
+  "seed": {
+    "96": [
+      1926209600,
+      1926209604,
+      1926209608,
+      1926209612
+    ],
+    "128": [
+      1926212800,
+      1926212804,
+      1926212808,
+      1926212812
+    ]
+  },
+  "seed_use": "Stim circuit with seed s, independent hidden bit with seed s+1. Six validation blocks per T use the next pair s+4, s+5 after the last shard.",
+  "local": 0.001,
+  "bell": 0.01,
+  "law": "depolarizing Bell link, unrotated Clifford memory, noisy destructive readout, fair hidden bit, full coverage",
+  "widths": [
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      14
+    ]
+  ],
+  "rule": "Wplus, W=L+5. Global reference uses detector-model weights. All predictions within each duration share the same shots.",
+  "endpoint": "Least tested L with conditional risk <=0.01 at full coverage. Do not assume monotonicity. This is not the minimum over protocols.",
+  "predictions": {
+    "linear": "Round 4.25 T up to the next available packet. L=6.",
+    "logarithmic": "L=3+ceil(log_4 T). L=7."
+  },
+  "packets": {
+    "96": [
+      486,
+      583
+    ],
+    "128": [
+      646,
+      775
+    ]
+  },
+  "FWER": 0.01,
+  "independent_of_previous_studies": true,
+  "simultaneous_intervals": "Clopper-Pearson, two sided, Bonferroni. Spend 0.006 across four primary cells L=6,7 and 0.003 across 14 secondary cells (six other L plus Global per T).",
+  "paired_tests": "Spend 0.001 on two two-sided exact McNemar tests, L=6 vs L=7 within each T. Secondary, not used to select a rule.",
+  "decision": "Pass if upper limit <=1%, exclude if lower limit >1%, else unresolved. A unique width requires all smaller tested widths excluded. Rule contradicted if its width is excluded or a smaller width passes. Joint confirmation requires both durations resolved in its favour. Allow neither or indeterminate.",
+  "scope": "Fixed finite predictions with no parameter fitting. No early stopping. No inference of a universal growth class from fixed n or from this decoder.",
+  "software": "114c7f480d679466a63bc0a62ff6edc887286239e54378497371c7bad39ffb7e",
+  "elapsed_excluded": true
+}

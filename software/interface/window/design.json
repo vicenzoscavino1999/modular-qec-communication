@@ -1,0 +1,89 @@
+{
+  "stage": "A+",
+  "date_local": "2026-12-29",
+  "source_A_sha256": "ad6330acfdad4816d28ca6f91a7edee0d752631a185014e2d5bd7046bfa18e12",
+  "circuit_sha256": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+  "model": "unrotated Clifford, uniform hidden bit, independent local noise, depolarizing Bell gates, final frame, no abstention",
+  "local": 0.001,
+  "link_X": 0.01,
+  "link_Z": 0.01,
+  "n": 31,
+  "T": 31,
+  "h": 1,
+  "coverage": 1,
+  "pairs_W_L": [
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      9,
+      8
+    ]
+  ],
+  "hypotheses": {
+    "A1": {
+      "W": 8,
+      "L": 6,
+      "target": 0.01
+    },
+    "A2": {
+      "W": 9,
+      "L": 7,
+      "target": 0.004
+    },
+    "A3": {
+      "W": 9,
+      "L": 8,
+      "target": 0.003
+    }
+  },
+  "comparator": [
+    7,
+    7
+  ],
+  "secondary": "Compare A2 with (7,7) on new records. At least a twofold reduction only if A2 upper limit is below half the control lower limit. Other grid points are secondary.",
+  "groups": [
+    291220268101,
+    291220268201,
+    291220268301,
+    291220268401
+  ],
+  "hidden_seed": "Stim seed plus one",
+  "blocks_per_group": 100000,
+  "batch": 1024,
+  "total_blocks": 400000,
+  "family_alpha": 0.01,
+  "intervals": 27,
+  "method": "Exact two-sided Clopper-Pearson with Bonferroni for 9 window risks, 9 matched single-packet risks and 9 disagreement probabilities. Independent family. No interim selection.",
+  "decision": "Pass if upper endpoint below target; fail if lower endpoint above; otherwise inconclusive. Fix h=1. Include all configurations, same blocks, no exclusions, no retuning.",
+  "controls": "Reproduce reference single-packet counts with old seed 298480310. Compare original (7,7) implementation and explicit edge paths, hold earlier bits fixed under final flips. Forwarding uses all necessary earlier state. Both placements must agree exactly."
+}

@@ -1,0 +1,35 @@
+{
+  "point": "C",
+  "date": "2026-12-30",
+  "question": "Transfer a finite full-width risk bound by comparing frame decisions without scoring the stored bit. Separate an exact deployment rule from inference for a fixed window.",
+  "circuit": "A+ unrotated Clifford (same archived circuit). n=T=31. Local depolarizing 0.001 and both Bell factories depolarizing 0.01. Uniform private input, frame decision, no rejection.",
+  "circuit_sha256": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+  "reference": "W=L=31, single-message unit-weight strip with free-edge rule, not global MWPM. Note 2 coefficient 83694/10^6, s=61/50, v=21/10, physical endpoints. Include 86 n term.",
+  "windows": [
+    [
+      9,
+      7
+    ],
+    [
+      7,
+      7
+    ]
+  ],
+  "h": 1,
+  "primary": 0,
+  "reference_width": 31,
+  "seeds": [
+    301220269111,
+    301220269211,
+    301220269311,
+    301220269411
+  ],
+  "seed_hidden": "Stim seed plus 1, independent NumPy stream",
+  "group_size": 25000,
+  "batch": 1024,
+  "calibration": "First/only fixed sample of 100000 new shots. Store decisions only. Full strip, both window routes, and narrow single-message diagnostic on same records. No hidden label or frame truth in scoring. Check matching prefix and wire consistency. No latency claims.",
+  "statistics": "Two fixed comparisons vs full strip. One-sided exact binomial confidence bounds with noncoverage 0.005 per route, Bonferroni family 0.01, separate from previous trials. Threshold 1% total. No retuning, no sequential testing.",
+  "fallback": "For each predetermined route separately, an optional rule uses its fixed 193-bit window on future blocks if <=380 paired disagreements out of 100000. Otherwise it uses the 961-bit reference. Ex ante guarantee averages over calibration and test, not conditional on passing. Observe both rules; do not select the better one after observing data.",
+  "k": 380,
+  "theory": "Use geometry to study which changes can affect the decision. Stop if deterministic control at seven columns would need a new independent theory. Do not confuse agreement, conditional confidence or a fallback guarantee with an unconditional fixed-window theorem."
+}

@@ -1,0 +1,33 @@
+{
+  "project": "B+",
+  "baseline": "75414d2e8a03fe615865ace71f87fa62c3a97490d67a3801e6f26812ea91f248",
+  "n": 31,
+  "T": 31,
+  "W": 9,
+  "L": 7,
+  "h": 1,
+  "local": 0.001,
+  "link": 0.01,
+  "coverage": 1,
+  "model": "A+ unrotated Clifford, iid depolarizing Bell gates. Hidden uniform logical input. Same unit-weight decoder and outputs.",
+  "sets": "Reconstruct B development blocks [0,3072) and separate timing blocks [3072,6144) of each of four source groups. First 72 of each range per group reserved for warm-up. Do not infer a new reliability result.",
+  "hypotheses": "Preserve all A2 decisions and 193-bit contact packets by exact lookup of at most 2 defects. Compare 186+7 with 187+126 including residual XOR at A. Both methods use the same last-plane function. Compare 285+126 and full 193 reference separately.",
+  "table": "120 sites. Full lookup for weights 0-2. Standard matching otherwise. Compare to same code with table disabled.",
+  "measures": "Two physical CPU cores, both assignments. Paired blocks. Measured computation and shared-memory transport with FIFO rate emulation. Each nonempty frame includes a 4-byte counter. CPU costs include converting local Z outcomes into detector inputs. No artificial early release.",
+  "schedule": "Local Z checks released at 1,2,...,31 us from block start. Last ancilla and final destructive data released together at 31 us. No future outcome access. One new block per 31 us. Run an unloaded control. Compare with no early availability at all. No arrival before its declared instant.",
+  "rates": [
+    10,
+    1000
+  ],
+  "cpu": [
+    4,
+    6
+  ],
+  "seed": 301220260711,
+  "primary": "At 1 Gbit/s and 10 Mbit/s check sustained processing of 12000 blocks with 31 us spacing. For a positive result require exact agreement, no lost data, load below period for each resource with margin in both assignments, and no persistent accumulation at the end. Report p50, p99, tail backlog and any stalls; throughput is distinct from 31 us decision deadline.",
+  "controls": "At 10 Mbit/s the folded and raw frames require 38.4 and 48 us per block respectively. Report finite backlog instead of stable latency for overloaded runs. No universal bandwidth cutoff claims. Test both CPU directions and paired quantile uncertainty. Split development and held-out runs. No hardware claims.",
+  "cadence": "Three continuous streams per CPU assignment for each method and capacity, each of 12000 released blocks. Report the mean work of each CPU and link, fraction on time (31 us), all quantiles, end backlog. Check recovery in each run by a completion before the next release in its last 1200 blocks. Require mean service below the period in every stream of the method and observed recovery in each for a sustained-rate claim limited to those finite streams. A per-shot real-time guarantee is not claimed.",
+  "controls_added": "Paired isolated trials with no inherited queue, simultaneous-release fallback, native control with and without table, both CPU assignments. Use same seeds across methods per condition. Report ranges over runs for sustained workloads. Development revealed rare long interruptions, so do not drop any timings or timeouts. Same normal system priority.",
+  "date_local": "2026-12-29",
+  "heldout_replay": "A+ [3072,6144) x four groups, 288 warm-up and 12000 distinct timed trajectories. Repetitions do not enlarge the sample."
+}

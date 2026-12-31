@@ -1,0 +1,14 @@
+{
+  "Z": {
+    "bits": 193,
+    "checks": 22968,
+    "matrix_sha256": "42c6ad63981c63c9409cd2d81ac79ed8f3df6788273d4164150335ed9501e74f",
+    "per_trillion": 7243022774
+  },
+  "X": {
+    "steps": 512,
+    "walks_up_per_trillion": 1762799279,
+    "pending_up_per_trillion": 1
+  },
+  "Z_base_sha256": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08"
+}

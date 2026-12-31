@@ -1,0 +1,37 @@
+{
+  "n": 21,
+  "shots": 64,
+  "seed": 616023100,
+  "matched_across_all_edges": false,
+  "age": [
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "counts": {
+    "cases": 64,
+    "cut_flips": 7,
+    "contact_flips": 5,
+    "bits": 28224,
+    "exact_contact_frame_mismatch": 0
+  },
+  "time_s": 32.62352799996734
+}

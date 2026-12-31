@@ -1,0 +1,164 @@
+{
+  "archived_circuits": 180,
+  "stim": "1.16.0",
+  "trials": [
+    {
+      "n": 3,
+      "T": 1,
+      "prefixes": 9,
+      "seam_groups": 2,
+      "physical_alternatives": 453,
+      "unique_signatures": 23,
+      "longest_Z_route": 3,
+      "crossing_pairs": 1
+    },
+    {
+      "n": 3,
+      "T": 3,
+      "prefixes": 27,
+      "seam_groups": 6,
+      "physical_alternatives": 1307,
+      "unique_signatures": 219,
+      "longest_Z_route": 3,
+      "crossing_pairs": 3
+    },
+    {
+      "n": 3,
+      "T": 10,
+      "prefixes": 90,
+      "seam_groups": 20,
+      "physical_alternatives": 4296,
+      "unique_signatures": 1003,
+      "longest_Z_route": 3,
+      "crossing_pairs": 10
+    },
+    {
+      "n": 5,
+      "T": 1,
+      "prefixes": 25,
+      "seam_groups": 3,
+      "physical_alternatives": 1469,
+      "unique_signatures": 77,
+      "longest_Z_route": 3,
+      "crossing_pairs": 2
+    },
+    {
+      "n": 5,
+      "T": 5,
+      "prefixes": 125,
+      "seam_groups": 15,
+      "physical_alternatives": 7049,
+      "unique_signatures": 1677,
+      "longest_Z_route": 3,
+      "crossing_pairs": 10
+    },
+    {
+      "n": 5,
+      "T": 10,
+      "prefixes": 250,
+      "seam_groups": 30,
+      "physical_alternatives": 14024,
+      "unique_signatures": 3717,
+      "longest_Z_route": 3,
+      "crossing_pairs": 20
+    },
+    {
+      "n": 7,
+      "T": 1,
+      "prefixes": 49,
+      "seam_groups": 4,
+      "physical_alternatives": 3053,
+      "unique_signatures": 163,
+      "longest_Z_route": 3,
+      "crossing_pairs": 3
+    },
+    {
+      "n": 7,
+      "T": 7,
+      "prefixes": 343,
+      "seam_groups": 28,
+      "physical_alternatives": 20495,
+      "unique_signatures": 5471,
+      "longest_Z_route": 3,
+      "crossing_pairs": 21
+    },
+    {
+      "n": 7,
+      "T": 10,
+      "prefixes": 490,
+      "seam_groups": 40,
+      "physical_alternatives": 29216,
+      "unique_signatures": 8135,
+      "longest_Z_route": 3,
+      "crossing_pairs": 30
+    },
+    {
+      "n": 9,
+      "T": 1,
+      "prefixes": 81,
+      "seam_groups": 5,
+      "physical_alternatives": 5205,
+      "unique_signatures": 281,
+      "longest_Z_route": 3,
+      "crossing_pairs": 4
+    },
+    {
+      "n": 9,
+      "T": 9,
+      "prefixes": 729,
+      "seam_groups": 45,
+      "physical_alternatives": 44909,
+      "unique_signatures": 12705,
+      "longest_Z_route": 3,
+      "crossing_pairs": 36
+    },
+    {
+      "n": 9,
+      "T": 10,
+      "prefixes": 810,
+      "seam_groups": 50,
+      "physical_alternatives": 49872,
+      "unique_signatures": 14257,
+      "longest_Z_route": 3,
+      "crossing_pairs": 40
+    },
+    {
+      "n": 11,
+      "T": 1,
+      "prefixes": 121,
+      "seam_groups": 6,
+      "physical_alternatives": 7925,
+      "unique_signatures": 431,
+      "longest_Z_route": 3,
+      "crossing_pairs": 5
+    },
+    {
+      "n": 11,
+      "T": 11,
+      "prefixes": 1331,
+      "seam_groups": 66,
+      "physical_alternatives": 83555,
+      "unique_signatures": 24483,
+      "longest_Z_route": 3,
+      "crossing_pairs": 55
+    },
+    {
+      "n": 11,
+      "T": 10,
+      "prefixes": 1210,
+      "seam_groups": 60,
+      "physical_alternatives": 75992,
+      "unique_signatures": 22083,
+      "longest_Z_route": 3,
+      "crossing_pairs": 50
+    }
+  ],
+  "pair_rate_at_one_per_thousand": "1/8982010",
+  "jump": "ExplainedError {\n    dem_error_terms: D2[coords 4,4,0] D8[coords 0,4,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: X16[coords 2,4]\n        Circuit location stack trace:\n            (after 3 TICKs)\n            at instruction #31 (DEPOLARIZE2) in the circuit\n            at targets #3 to #4 of the instruction\n            resolving to DEPOLARIZE2(0.001) 16[coords 2,4] 15[coords 1,5]\n    }\n}",
+  "totals": {
+    "physical_alternatives": 348820,
+    "prefixes": 5690,
+    "seam_groups": 380,
+    "unique_signatures": 94725
+  }
+}

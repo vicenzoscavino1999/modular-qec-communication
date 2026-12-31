@@ -1,0 +1,26 @@
+[
+  {
+    "W": 9,
+    "L": 7,
+    "actual_flips": 28,
+    "blocks": 100000,
+    "certified_by_first_gap": 1691,
+    "certified_by_gap_sum": 1916,
+    "changed_packets": 2037,
+    "different_tied_tail_chains": 2,
+    "flips_with_tie": 3,
+    "packet_changes_frame_only": 9
+  },
+  {
+    "W": 7,
+    "L": 7,
+    "actual_flips": 50,
+    "blocks": 100000,
+    "certified_by_first_gap": 1866,
+    "certified_by_gap_sum": 2154,
+    "changed_packets": 2369,
+    "different_tied_tail_chains": 7,
+    "flips_with_tie": 7,
+    "packet_changes_frame_only": 28
+  }
+]

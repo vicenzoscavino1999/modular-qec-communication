@@ -1,0 +1,73 @@
+{
+  "n": 200000,
+  "sha256": "b93c7a2dc4d64f99e46a8e0e110f2fbc0004766124e3d540316bfaa3af4319ee",
+  "q_upper": 0.037982,
+  "joint_confidence": 0.99,
+  "family_noncoverage": 0.01,
+  "reference_bits": 641,
+  "alignment_bits": 1,
+  "frame_bits": 193,
+  "routes": [
+    {
+      "W": 9,
+      "L": 7,
+      "disagreements": 578,
+      "by_group": [
+        135,
+        150,
+        128,
+        165
+      ],
+      "observed_disagreement": 0.00289,
+      "upper_d": 0.00321377,
+      "upper_risk": 0.00321377,
+      "target": 0.004,
+      "max_disagreements": 727,
+      "success": true,
+      "old_rule_updated_ceiling": 0.0056324,
+      "covariance_tolerance_if_other_assumptions_hold": 0.000393115
+    },
+    {
+      "W": 7,
+      "L": 7,
+      "disagreements": 1520,
+      "by_group": [
+        375,
+        390,
+        352,
+        403
+      ],
+      "observed_disagreement": 0.0076,
+      "upper_d": 0.00811458,
+      "upper_risk": 0.00811458,
+      "target": 0.01,
+      "max_disagreements": 1885,
+      "success": true,
+      "old_rule_updated_ceiling": 0.0098,
+      "covariance_tolerance_if_other_assumptions_hold": 0.00094271
+    }
+  ],
+  "secondary": {
+    "post_hoc": true,
+    "joint_confidence": 0.99,
+    "tail": 0.0025,
+    "intervals_d9_d7": [
+      [
+        0.00256443,
+        0.00324363
+      ],
+      [
+        0.00706614,
+        0.00816154
+      ]
+    ],
+    "counts_00_01_10_11": [
+      198420,
+      1002,
+      60,
+      518
+    ],
+    "risk_ratio_ceiling_rounded": 0.45904,
+    "min_risk_reduction_absolute": 0.00382251
+  }
+}

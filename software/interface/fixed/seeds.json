@@ -1,0 +1,134 @@
+{
+  "development_01": {
+    "seeds": [
+      291220268101,
+      291220268201,
+      291220268301,
+      291220268401
+    ],
+    "skip": 3,
+    "samples_sha256": "3a16f941ad164b85b1a79dc8dde0bd117613b0d34c54fb7c3f39c1c9348a0006",
+    "detectors_sha256": "07991ded8c83f2987fd00966c2c3a1a6681d765f65e14c5b4312f0d79fd2ac9c"
+  },
+  "development_02": {
+    "seeds": [
+      301220265801,
+      301220265901,
+      301220266001,
+      301220266101
+    ],
+    "skip": 0,
+    "samples_sha256": "f23ed22393625ff8391b6b2825ebb8e275c3c710d1b5d16b9a777e56208f9762",
+    "detectors_sha256": "c9efa8a637b5a737b6551cb436e23bdd7959dab36e22201dc997babb95bc7f17"
+  },
+  "development_03": {
+    "seeds": [
+      301220268301,
+      301220268401,
+      301220268501,
+      301220268601
+    ],
+    "skip": 0,
+    "samples_sha256": "4c25745855c579ac8f75dc73a9867c12f0d05c80d91a629bf95e8bd6f185704b",
+    "detectors_sha256": "6ac8b9029dfefce5f76d021ecbdf0d39edc279ccb8f7859ebf68c2bc0463a14a"
+  },
+  "development_04": {
+    "seeds": [
+      301220269701,
+      301220269711,
+      301220269721,
+      301220269731
+    ],
+    "skip": 0,
+    "samples_sha256": "0ab54c98d9e60b86743e5418408b13c4fced72177ec10810800d9ced94348670",
+    "detectors_sha256": "e2c2dd1508f5d10d6c262fc48daa52b29b2d18439e2ab9476d82babd2353734b"
+  },
+  "development_05": {
+    "seeds": [
+      301220269741,
+      301220269751,
+      301220269761,
+      301220269771
+    ],
+    "skip": 0,
+    "samples_sha256": "44c3f24b899bcdc691240a76d16d180ceb2d9afa281a0992f437477669c3da34",
+    "detectors_sha256": "fee7a90c26b926fc2dc528dac26cf350bd8593415abf8132d19af75033faf40b"
+  },
+  "development_06": {
+    "seeds": [
+      301220269781,
+      301220269791,
+      301220269801,
+      301220269811
+    ],
+    "skip": 0,
+    "samples_sha256": "887b332a430f71e084e20ad55d150816f1ebc0102f3d2c2e7095b7989055eec2",
+    "detectors_sha256": "058836c7a918adf25cc67dfb8a5ff4098ed49c8da6013ab3069d3045fe56657d"
+  },
+  "confirmation_01": {
+    "seeds": [
+      301220277001,
+      301220277011,
+      301220277021,
+      301220277031
+    ],
+    "skip": 0,
+    "samples_sha256": "90eebe20afc403d63d557b72aad976fdc2feec6073146abe8256b733d018d9c3",
+    "detectors_sha256": "22a61f5c03f31a053438ef7e0e9c5689e56a453d94950e8774e87e7f09de3b6e"
+  },
+  "confirmation_02": {
+    "seeds": [
+      301220277041,
+      301220277051,
+      301220277061,
+      301220277071
+    ],
+    "skip": 0,
+    "samples_sha256": "3a6f0dcda83c9088eef14d1de15614c375ac57109114534fe32b3cc0a5d96dc2",
+    "detectors_sha256": "a6902b8d88b91b7da83eb0c00d350b02e8f2dc6368992005a75d05e7e9b3d408"
+  },
+  "confirmation_03": {
+    "seeds": [
+      301220277081,
+      301220277091,
+      301220277101,
+      301220277111
+    ],
+    "skip": 0,
+    "samples_sha256": "65d940e85fb16d259fc073527b25efed5c0b8918394b16f5ab2af6f2a058d852",
+    "detectors_sha256": "ca92640464f63d94b9a325c277c6be4a10245cde2053be7d3280a7d4cfc47c9f"
+  },
+  "confirmation_04": {
+    "seeds": [
+      301220277121,
+      301220277131,
+      301220277141,
+      301220277151
+    ],
+    "skip": 0,
+    "samples_sha256": "036f545969c3bdb1997d7c094620465406e2a127b4c78489a2c4012d36692e6d",
+    "detectors_sha256": "d4252db116e760971b23690947f9b5479aae8cbf7d0cb61def84f888876562bb"
+  },
+  "confirmation_05": {
+    "seeds": [
+      301220277161,
+      301220277171,
+      301220277181,
+      301220277191
+    ],
+    "skip": 0,
+    "samples_sha256": "262cc6204c4ab5c7b9a08b9fc6f14d972915a1a4eb28524ce6bd8518c47fc51a",
+    "detectors_sha256": "8789587eeb7a375f65f11cbbf8bf089e69311144b0fef490b9550a3b0ad634f7"
+  },
+  "confirmation_06": {
+    "seeds": [
+      301220277201,
+      301220277211,
+      301220277221,
+      301220277231
+    ],
+    "skip": 0,
+    "samples_sha256": "425d52547300ec702e10f46bc9c07a06bc04c5d9f28b955074fe6795cf20825c",
+    "detectors_sha256": "ca6ebafc6176f6e4313abdee2e76b44d067c5413ce2aec2b7a8579840390c812"
+  }
+}

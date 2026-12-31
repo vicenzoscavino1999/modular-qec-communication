@@ -1,0 +1,50 @@
+{
+  "sha256": "dddaf6f16a8c8e872cdb65ddd1a51bddfeeed78e2a5452e57e421e1456cb4f49",
+  "M": 100000,
+  "k": 380,
+  "confidence": 0.99,
+  "reference": 0.005632367341275838,
+  "reference29": 0.00940095066900752,
+  "available": 0.004367632658724162,
+  "rule_bound": 0.009442329241656834,
+  "routes": [
+    {
+      "W": 9,
+      "L": 7,
+      "differences": 293,
+      "by_group": [
+        68,
+        65,
+        84,
+        76
+      ],
+      "estimate": 0.00293,
+      "upper_disagreement": 0.00339963,
+      "upper_risk": 0.009031997341275839,
+      "below_target": true,
+      "use_window": true,
+      "narrow_single_vs_wide": 267,
+      "window_vs_narrow_single": 28,
+      "both": 1
+    },
+    {
+      "W": 7,
+      "L": 7,
+      "differences": 796,
+      "by_group": [
+        191,
+        196,
+        209,
+        200
+      ],
+      "estimate": 0.00796,
+      "upper_disagreement": 0.00871266,
+      "upper_risk": 0.014345027341275839,
+      "below_target": false,
+      "use_window": false,
+      "narrow_single_vs_wide": 750,
+      "window_vs_narrow_single": 50,
+      "both": 2
+    }
+  ]
+}

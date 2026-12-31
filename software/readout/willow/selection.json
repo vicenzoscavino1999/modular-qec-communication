@@ -1,0 +1,183 @@
+{
+  "utc": "2026-12-20T05:58:54.560041+00:00",
+  "design": "d170b5167f538fe20b90710624745c407d7c30d93f371420c8d0c63e0252a222",
+  "code": {
+    "willow.py": "231ee038000f3bf91b389da7c42f172f56e5d1757b856e6f7c2ff2a298c9c8f0",
+    "frontier_2p1d.py": "c24a1c43417cf5ecb524086600ef529d44a4e7c0ddcc893452e57943b15daad9",
+    "protocol.py": "fd3698cdcc8a8a44dd38698d1e011e9bcdc0df380231c58d1a0e3b065f7731ee",
+    "DESIGN.md": "d170b5167f538fe20b90710624745c407d7c30d93f371420c8d0c63e0252a222",
+    "fetch.py": "9f8a955cf4adbcd7562415dd451bc160e15014fffcea5d1173f161f94dacf83f",
+    "reference_hashes.json": "db5191edeeecfd614b817e7a994343693745d9ed52a63f5f414822f81cc4c9b9"
+  },
+  "reference": {
+    "basis": "Z",
+    "distance": 7,
+    "rounds": 10,
+    "accepted": 50000,
+    "total": 50000,
+    "errors": 3882,
+    "rate": 0.07764,
+    "bits": 100,
+    "decision_sha": "4d8a67ae2b50bf23ce9bdc0d2d35f8210727cb7564d3bd917f477a6f4349e537",
+    "repair": 0,
+    "model_sha": "c4350c4d3cda0ebabbce9fa1dae64045c38dbadbb2c09a2066671bba9db97145"
+  },
+  "results": [
+    {
+      "basis": "X",
+      "T": 10,
+      "N": 100000,
+      "seed": 616401701,
+      "mask_seed": 616401711,
+      "dem": "d3d3fc781a4ef4f554814b5ca01b329af4e3b9a74491c1ee15015c4ef1a470a8",
+      "bits": [
+        {
+          "h": 1,
+          "early": 93,
+          "late": 7,
+          "total": 100,
+          "raw_final": 12
+        },
+        {
+          "h": 2,
+          "early": 83,
+          "late": 17,
+          "total": 100,
+          "raw_final": 12
+        },
+        {
+          "h": 3,
+          "early": 73,
+          "late": 27,
+          "total": 100,
+          "raw_final": 12
+        },
+        {
+          "h": 4,
+          "early": 63,
+          "late": 37,
+          "total": 100,
+          "raw_final": 12
+        }
+      ],
+      "errors_ref": 8223,
+      "errors": [
+        8792,
+        8341,
+        8249,
+        8224
+      ],
+      "changed": [
+        991,
+        316,
+        96,
+        35
+      ],
+      "upper": [
+        0.010962107486368583,
+        0.0037749665813766597,
+        0.0013192549297767885,
+        0.0005853379620428317
+      ],
+      "repair_ref": 0,
+      "repair": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "basis": "Z",
+      "T": 10,
+      "N": 100000,
+      "seed": 616401702,
+      "mask_seed": 616401712,
+      "dem": "c4350c4d3cda0ebabbce9fa1dae64045c38dbadbb2c09a2066671bba9db97145",
+      "bits": [
+        {
+          "h": 1,
+          "early": 96,
+          "late": 4,
+          "total": 100,
+          "raw_final": 12
+        },
+        {
+          "h": 2,
+          "early": 86,
+          "late": 14,
+          "total": 100,
+          "raw_final": 12
+        },
+        {
+          "h": 3,
+          "early": 76,
+          "late": 24,
+          "total": 100,
+          "raw_final": 12
+        },
+        {
+          "h": 4,
+          "early": 66,
+          "late": 34,
+          "total": 100,
+          "raw_final": 12
+        }
+      ],
+      "errors_ref": 8064,
+      "errors": [
+        9078,
+        8455,
+        8154,
+        8084
+      ],
+      "changed": [
+        2108,
+        785,
+        204,
+        62
+      ],
+      "upper": [
+        0.022586209710625214,
+        0.008792090844056985,
+        0.002543001401480499,
+        0.0009177147849585602
+      ],
+      "repair_ref": 0,
+      "repair": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "eligible": [
+    4
+  ],
+  "h": 4,
+  "selection_success": true,
+  "tolerance": 0.001,
+  "test_rounds": [
+    13,
+    30,
+    50,
+    70,
+    90,
+    110,
+    130,
+    150,
+    170,
+    190,
+    210,
+    230,
+    250
+  ],
+  "test_bases": [
+    "X",
+    "Z"
+  ],
+  "rule": "smallest h with both upper limits <= 0.001, else minimum worst upper limit for diagnosis",
+  "interval": "two-sided Clopper-Pearson, Bonferroni 99% family across 8 simulated proportions",
+  "measured_test": "200000 paired bootstrap replicates, adjacent 1000-shot blocks, Bonferroni 99% nominal across 26 conditions"
+}

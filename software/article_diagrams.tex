@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\usepackage[margin=1.04in]{geometry}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{empty}
+\begin{document}
+\centering
+% Figure 1. Panel c comes from make_figures.py.
+\vspace*{\fill}
+\definecolor{readblue}{HTML}{0072B2}
+\definecolor{sendorange}{HTML}{C04F00}
+\definecolor{deepteal}{HTML}{00755E}
+\definecolor{ink}{HTML}{22303A}
+\definecolor{muted}{HTML}{5A6872}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,text=ink,
+   head/.style={anchor=west,font=\sffamily\bfseries\footnotesize,inner sep=0pt},
+   letter/.style={anchor=west,font=\sffamily\bfseries\small,inner sep=0pt},
+   dim/.style={{Stealth[length=3.4pt]}-{Stealth[length=3.4pt]},line width=.55pt},
+   smallnote/.style={font=\sffamily\scriptsize,inner sep=1.3pt},
+   axis/.style={-{Stealth[length=3.5pt]},ink,line width=.55pt}]
+% A plane of the n=9 detector graph. Four interior columns on each
+% side and two seam contributions are read by each module.
+\node[letter] at (0,0) {a};
+\node[head] at (.42,0) {One detector plane, $n=9$};
+\begin{scope}[shift={(.08,-2.05)},x=.395cm,y=.295cm]
+  \fill[muted!5] (0,-4.5) rectangle (9,4.5);
+  \fill[readblue!11] (0,-4.5) rectangle (5,4.5);
+  \draw[muted!50] (0,-4.5) rectangle (9,4.5);
+  \draw[readblue,densely dashed] (5,-4.5)--(5,4.5);
+  \draw[muted!50] (0,0)--(9,0);
+  \draw[sendorange,line width=1pt] (0,0)--(3,0);
+  \foreach \i in {1,...,8}{
+    \foreach \j in {-4,-3,-2,-1,1,2,3,4}{
+      \ifnum\i<5 \fill[readblue] (\i,\j) circle (1.6pt);
+      \else \fill[muted!38] (\i,\j) circle (1.05pt);\fi
+    }
+    \ifnum\i<3 \fill[sendorange] (\i-.16,-.21) rectangle (\i+.16,.21);
+    \else \fill[muted!50] (\i-.105,-.14) rectangle (\i+.105,.14);\fi
+  }
+  \draw[dim,readblue] (0,5.45)--node[smallnote,fill=white,text=readblue] {$W=5$}(5,5.45);
+  \draw[dim,sendorange] (0,-5.43)--node[smallnote,fill=white,text=sendorange] {$L=3$}(3,-5.43);
+  \node[anchor=west,font=\sffamily\bfseries\footnotesize] at (9.03,2.25) {A};
+  \node[anchor=west,font=\sffamily\bfseries\footnotesize] at (9.03,-2.25) {B};
+  \node[anchor=west,smallnote,text=sendorange] at (9.12,0) {Seam};
+\end{scope}
+\node[font=\sffamily\bfseries\footnotesize,text=readblue] at (2.19,-4.13) {72 values per module};
+% Contact columns 1 and 2, from the initial plane to final readout.
+\begin{scope}[shift={(4.95,0)}]
+  \node[letter] at (0,0) {b};
+  \node[head] at (.43,0) {What A sends, $T=3$};
+  \node[smallnote] at (.55,-.60) {Plane};
+  \node[smallnote] at (1.89,-.60) {Contacts};
+  \node[smallnote] at (3.84,-.60) {A's bit};
+  \foreach \t in {0,...,3}{
+    \node[smallnote] at (.55,{-1.17-.59*\t}) {$\t$};
+    \foreach \x in {1.57,2.21}{
+     \fill[sendorange,rounded corners=.6pt] (\x-.21,{-1.36-.59*\t}) rectangle (\x+.21,{-.98-.59*\t});
+    }
+  }
+  \node at (3.01,-2.055) {$+$};
+  \fill[ink,rounded corners=.6pt] (3.63,-2.245) rectangle (4.05,-1.865);
+  \node[smallnote,text=muted] at (2.21,-3.58) {8 contacts + 1 frame bit};
+  \node[font=\sffamily\bfseries\footnotesize,text=sendorange] at (2.21,-4.13) {9 bits sent};
+\end{scope}
+\node[letter] at (9.72,0) {c};
+\node[head] at (10.15,0) {Nine bits, three rounds};
+\node[anchor=north west,inner sep=0pt] at (9.63,-.36) {\includegraphics[width=6.39cm]{figures/constant_message}};
+\node[letter] at (0,-5.11) {d};
+\node[head] at (.42,-5.11) {How the minimum costs scale with distance};
+\begin{scope}[shift={(.1,-5.43)}]
+\fill[muted!9] (0,0) rectangle (16.02,-.69);
+\foreach \y in {-.69,-1.39,-2.09,-2.79} \draw[muted!45] (0,\y)--(16.02,\y);
+\node[head] at (.16,-.345) {Stage and error target};
+\node[font=\sffamily\bfseries\footnotesize,text=readblue] at (7.44,-.345) {Values per module};
+\node[font=\sffamily\bfseries\footnotesize] at (10.93,-.345) {Bits, raw parities};
+\node[font=\sffamily\bfseries\footnotesize,text=sendorange] at (14.33,-.345) {Bits, local decoding};
+\node[anchor=west,inner sep=0pt] at (.16,-1.04) {Whole block, fixed $T$ and target};
+\node[anchor=west,inner sep=0pt] at (.16,-1.74) {Whole block, $T=n$, error $\le e^{-\kappa n}$};
+\node[anchor=west,inner sep=0pt] at (.16,-2.44) {After readout, $T=n$, error $\le e^{-\kappa n}$};
+\foreach \x/\col in {7.44/readblue,10.93/ink}{
+\node[font=\small,text=\col] at (\x,-1.04) {$\Theta(n\ln n)$};
+\node[font=\small,text=\col] at (\x,-1.74) {$\Theta(n^3)$};
+\node[font=\small,text=\col] at (\x,-2.44) {$\Theta(n^2)$};}
+\node[font=\small,text=sendorange] at (14.33,-1.04) {$\Theta(1)$};
+\node[font=\small,text=sendorange] at (14.33,-1.74) {$\Theta(n^2)$};
+\node[font=\small,text=sendorange] at (14.33,-2.44) {$\Theta(n)$};
+\end{scope}
+\end{tikzpicture}
+\par\vspace*{\fill}
+\newpage
+% Figure 4. The curves show asymptotic orders, not measured delays.
+\vspace*{\fill}
+\resizebox{.885\linewidth}{!}{%
+% Schematic of the scaling laws in Supplementary Note 6.
+% Each lane is a separate implementation of the same decision.
+\definecolor{delayink}{HTML}{22303A}
+\definecolor{delayguide}{HTML}{92A1AC}
+\definecolor{delaylocal}{HTML}{BF5000}
+\definecolor{delayraw}{HTML}{006DA8}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,text=delayink,
+  panel/.style={font=\sffamily\bfseries\small,anchor=west,inner sep=0pt},
+  head/.style={font=\sffamily\bfseries\footnotesize,inner sep=0pt},
+  phase/.style={font=\sffamily\footnotesize,rounded corners=2pt,
+                inner sep=0pt,minimum height=.68cm,minimum width=3.10cm},
+  linkarrow/.style={-{Stealth[length=4.3pt,width=3.9pt]},line width=.8pt},
+  guide/.style={delayguide,dash pattern=on 1.4pt off 1.8pt,line width=.48pt},
+  tick/.style={font=\small,inner sep=1pt},
+  plotlabel/.style={font=\sffamily\bfseries\footnotesize,inner sep=1pt},
+  axis/.style={line width=.6pt,delayink,-{Stealth[length=4pt]}}]
+\path[use as bounding box] (0,.22) rectangle (16.07,-10.70);
+\node[panel] at (0,0) {a};
+\node[panel] at (.46,0) {Two routes to the same decision};
+\node[head] at (3.76,-.68) {Module A};
+\node[head] at (12.14,-.68) {Module B};
+\draw[delayguide!70,line width=.5pt] (.25,-.98)--(7.74,-.98) (8.14,-.98)--(15.95,-.98);
+\draw[guide] (7.94,-.52)--(7.94,-3.72);
+\foreach \yy/\col in {-1.70/delaylocal,-3.04/delayraw}{
+ \node[anchor=west,inner sep=0pt] at (.30,\yy) {Final data};
+ \node[phase,fill=delayink!7,minimum width=2.6cm] at (13.39,\yy) {Use B's data};
+ \draw[linkarrow,delayink] (14.69,\yy)--(15.32,\yy);
+ \node[inner sep=0pt,font=\small] at (15.65,\yy) {$\hat{\Lambda}$};
+}
+\node[phase,fill=delaylocal!10,text=delaylocal,font=\sffamily\bfseries\footnotesize] at (4.28,-1.70) {Compute summary};
+\draw[linkarrow,delayink] (2.06,-1.70)--(2.72,-1.70);
+\draw[linkarrow,delaylocal] (5.83,-1.70)--(12.07,-1.70);
+\node[fill=white,inner sep=2pt,text=delaylocal] at (6.91,-1.70) {$\Theta(n)$ bits};
+\draw[linkarrow,delayraw,dash pattern=on 4pt off 2.1pt] (2.06,-3.04)--(8.40,-3.04);
+\node[fill=white,inner sep=2pt,text=delayraw] at (6.91,-3.04) {$\Theta(n^2)$ bits};
+\node[phase,fill=delayraw!9,text=delayraw,font=\sffamily\bfseries\footnotesize] at (9.98,-3.04) {Compute summary};
+\draw[linkarrow,delayink] (11.53,-3.04)--(12.07,-3.04);
+\node[panel] at (0,-4.13) {b};
+\node[panel] at (.46,-4.13) {Decision time after readout};
+% Log axes. One horizontal unit denotes log n and one vertical unit
+% also denotes log n, up to independent aspect ratios. The log log n
+% offset is illustrative; no finite prefactors or distances are fitted.
+\begin{scope}[shift={(0,-9.46)}]
+\def\xfirst{6.21}
+\def\xmid{7.66}
+\def\xsecond{12.01}
+\def\floorY{.55}
+\def\linearY{2.23}
+\def\quadY{4.47}
+\draw[axis] (1.86,0)--(16.00,0);
+\draw[axis] (1.86,0)--(1.86,4.82);
+\node[rotate=90,head] at (.25,2.37) {Delay (cycles)};
+\foreach \y/\lab in {\floorY/{\log n},\linearY/n,\quadY/{n^2}}{
+  \draw[delayink] (1.76,\y)--(1.86,\y);
+  \node[tick,anchor=east] at (1.64,\y) {$\lab$};}
+\draw[guide] (1.86,\floorY)--(\xfirst,\floorY)--(\xfirst,0);
+\draw[guide] (1.86,\linearY)--(\xmid,\linearY)--(\xmid,0);
+\draw[guide] (\xsecond,0)--(\xsecond,\floorY);
+\foreach \x/\lab in {1.86/1,\xfirst/{n/\log n},\xmid/n,\xsecond/{n^2/\log n}}{
+  \draw[delayink] (\x,0)--(\x,-.10);
+  \node[tick,anchor=north] at (\x,-.20) {$\lab$};}
+\node[head] at (8.84,-.94) {Classical link capacity, $u$ (bits per cycle)};
+\draw[delayraw,line width=1.42pt,dash pattern=on 5pt off 2.2pt]
+  (1.86,\quadY)--(\xsecond,\floorY);
+\draw[delaylocal,line width=1.52pt] (1.86,\linearY)--(\xfirst,\floorY)--(\xsecond,\floorY);
+\draw[delayink,line width=1.52pt] (\xsecond,\floorY)--(15.86,\floorY);
+\node[plotlabel,text=delayraw] at (6.18,3.64) {Raw parities only};
+\node[plotlabel,text=delaylocal] at (4.32,2.55) {Local processing};
+\node[plotlabel,align=center] at (14.04,1.16) {Both protocols};
+\fill[delaylocal] (\xfirst,\floorY) circle (2.5pt);
+\fill[delayraw] (\xsecond,\floorY) ++(-2.3pt,-2.3pt) rectangle ++(4.6pt,4.6pt);
+\draw[delayink,thin,{Stealth[length=3.6pt]}-{Stealth[length=3.6pt]}] (\xmid,.68)--(\xmid,2.10);
+\fill[delaylocal] (\xmid,\floorY) circle (2.5pt);
+\fill[delayraw] (\xmid,\linearY) ++(-2.3pt,-2.3pt) rectangle ++(4.6pt,4.6pt);
+\node[head,anchor=west] at (10.10,4.25) {At $u=n$ bits per cycle};
+\node[text=delayraw,anchor=west,inner sep=0pt] at (10.10,3.82) {Raw parities};
+\node[text=delaylocal,anchor=west,inner sep=0pt] at (10.10,3.38) {Local processing};
+\node[anchor=west,inner sep=0pt] at (12.92,3.82) {$\Theta(n)$ cycles};
+\node[anchor=west,inner sep=0pt] at (12.92,3.38) {$\Theta(\log n)$ cycles};
+\end{scope}
+\end{tikzpicture}
+}
+\par\vspace*{\fill}
+\end{document}

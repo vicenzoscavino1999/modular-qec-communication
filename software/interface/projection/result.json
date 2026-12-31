@@ -1,0 +1,29 @@
+{
+  "n": 31,
+  "T": 31,
+  "active_stars": [
+    9,
+    22
+  ],
+  "syndrome_bits": 448,
+  "frame_bits": 1,
+  "compressed_bits": 192,
+  "wire_bits": 193,
+  "labels": 70679,
+  "rows": 81648,
+  "slack": 44,
+  "units": "10^-12 in probability, rounded upwards",
+  "upper": {
+    "central": 4391567570,
+    "long_returns": 1446891786,
+    "rough_to_rough": 18411,
+    "rough_to_omitted": 21,
+    "left_to_right_omitted": 1,
+    "compression": 222577080
+  },
+  "total_upper": 6061054867,
+  "loose_geometry_upper": 9085118684,
+  "relaxed_rows": 43344,
+  "relaxed_slack": 44,
+  "full_orientation_upper": 7507946652
+}

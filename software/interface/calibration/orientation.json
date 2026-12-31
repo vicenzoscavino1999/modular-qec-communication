@@ -1,0 +1,18 @@
+{
+  "circuits": 40,
+  "cuts": 320,
+  "groups": 16160,
+  "half": [
+    53,
+    0
+  ],
+  "seam": [
+    68,
+    8
+  ],
+  "rows": 79920,
+  "slack": 183,
+  "A_including_left_cut": 0.07673995470005222,
+  "risk": 0.037981936665498525,
+  "upper_millionths": 37982
+}

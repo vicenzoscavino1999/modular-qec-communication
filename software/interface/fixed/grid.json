@@ -1,0 +1,17 @@
+{
+  "states": 22968,
+  "nonnegative": 22968,
+  "equalities": 0,
+  "jumps": 340,
+  "numerator_per_trillion": [
+    1446891786,
+    18411,
+    61,
+    59,
+    5795942597
+  ],
+  "upper": 7242852914,
+  "claimed": 7243022774,
+  "both_orientations": 8689914560,
+  "table_hash": "4ed3f7c420946ed82844cbb8f0f6d45f18a932c46908295a78bc8c781c67e8b6"
+}

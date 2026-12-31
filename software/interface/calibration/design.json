@@ -1,0 +1,44 @@
+{
+  "stage": "C+",
+  "date": "2026-12-30",
+  "prior": "A2 and control from C, unchanged. Calibration on the same block with a spatially disjoint auxiliary. No logical labels.",
+  "model": "Unrotated Clifford n=T=31, fair hidden bit, local 0.001, both Bell factories depolarizing 0.01, full coverage, independent locations and iid blocks.",
+  "circuit_sha256": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+  "left": [
+    [
+      9,
+      7
+    ],
+    [
+      7,
+      7
+    ]
+  ],
+  "h": 1,
+  "reference": [
+    10,
+    31
+  ],
+  "orientation": "Prior to calibration, require analytical U_G < 1/2 from width-21 left-cut certificate on the 31 by 31 memory. If this check fails stop the primary trial. No full reference in the comparison. Independent errors proved via disjoint supports and cancellation of seam shares.",
+  "seeds": [
+    301220278111,
+    301220278211,
+    301220278311,
+    301220278411
+  ],
+  "hidden_seed": "Stim seed plus one",
+  "group_size": 50000,
+  "batch": 1024,
+  "confidence": "Familywise 0.01 noncoverage split equally for two one-sided exact binomial upper limits. No independence between the two tests is assumed. Integer comparison at the thresholds. No monitoring of results until fixed sample size.",
+  "denominator": 200000,
+  "targets": [
+    0.004,
+    0.01
+  ],
+  "max_disagreements": [
+    727,
+    1885
+  ],
+  "blind": "Score only the disagreement of the corrected logical bits. Align frames by the XOR of the two measured vertical parities. Store the two disagreement indicators and no true input or error flags. Test the same records with independent gauge shifts. No threshold adjustment after observing results.",
+  "exclusion": "193 bits per operational frame decision. Additional bits, work and measurements for off-line checking are charged separately. No sequential retries or postselection. No real-device inference."
+}

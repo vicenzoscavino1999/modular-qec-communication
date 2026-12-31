@@ -1,0 +1,33 @@
+{
+  "n": 5,
+  "shots": 2048,
+  "seed": 616021500,
+  "age": [
+    25,
+    0,
+    0,
+    0,
+    0
+  ],
+  "counts": {
+    "cases": 2048,
+    "cut_flips": 35,
+    "cut_nonzero": 35,
+    "contact_flips": 25,
+    "contact_nonzero": 25,
+    "mismatch_literal": 0,
+    "exposed_bits": 51200,
+    "literal_vs_pymatching_packet": 12,
+    "literal_vs_pymatching_frame": 0,
+    "updates_differ": 4,
+    "pymatching_changes": 23,
+    "pymatching_cut": 34,
+    "errors_exact_A": 8,
+    "errors_unit_A": 8,
+    "sum_late_projection": 12413,
+    "capped_overflow": 25
+  },
+  "first": 89,
+  "last": 44,
+  "elapsed_s": 0.9709303000709042
+}

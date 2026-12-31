@@ -1,0 +1,68 @@
+{
+  "question": "How many bits does a single lossless message need to let B reconstruct A's 3072 inputs and reproduce the original direct-strip decision?",
+  "fixed_locally_before_confirmation": "2026-12-30",
+  "source": "../A_plus/design.json",
+  "design_sha256": "b41e1f89412dabb955607a04541573672c52f8d737d8a14fa96f4938290ffcfb",
+  "circuit_sha256": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+  "groups": [
+    291220268101,
+    291220268201,
+    291220268301,
+    291220268401
+  ],
+  "samples": "Zero-based half-open ranges in each of the four archived A+ groups. Hidden seed = group seed + 1. Replay batch 1024. No new physical samples or reliability inference.",
+  "training": [
+    0,
+    3072
+  ],
+  "exploration": [
+    3072,
+    6144
+  ],
+  "confirmation": [
+    6144,
+    100000
+  ],
+  "training_sha256": "010f0c8797ff9cc692b4af6ee1b7cb220895b314f6a8ffefbb3f5dc1ae5a640b",
+  "exploration_sha256": "00e1d9f8ee32338dd8dc79cb93dfa15bcd64d22a623fa79ff6f2347c18b8438b",
+  "setting": "n=T=31, W=L=7, unrotated, local 0.001, both Bell links depolarizing 0.01, all blocks. A+ single reference, not windowed, not the centred projection.",
+  "protocol": "One packet per block. Method fixed beforehand. Preserve A's 192 seam contributions verbatim. Code the 2880 interior bits in x,y,t order. No free record, defect list, shared mask or model updates. Decoder ignores B's data until matching.",
+  "coordinates": "12 bits for k then 12 bits per active position, zero-based, increasing.",
+  "enumerative": "12 bits for k then ceil(log2 binom(2880,k)) bits for the colexicographic rank.",
+  "arithmetic": "32-bit binary arithmetic E1/E2/E3 with final follow bits, code all 2880 bits, no count. Context for cell v uses v-delta for the six displacements below. Trit 0 = absent or zero, 1 = one with no earlier active neighbour, 2 = one with at least one earlier active neighbour. First displacement is least significant. Split on first/interior/last along x, y, t. Fit on training A only. No tuning on lengths.",
+  "deltas": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ],
+  "probability": "For each of 729 contexts pool across boundary types with (ones+0.5)/(count+1), then use it as 64 pseudocounts for each of 27 boundary types. Quantize probability of one to nearest multiple of 1/65536 (ties up), clipped to [1,65535] in these units. Public table, report transmission once and amortized.",
+  "criteria": "Every lossless packet must recover all A bits. B must reproduce the full 193-bit direct packet and archived decision on every block. Any discrepancy invalidates the comparison. No exclusions or fallback. Repeat the two earlier exploratory means separately.",
+  "outputs": "Descriptive on fixed archived blocks. Report bit mean, median, nearest-rank p95 and p99, maximum observed, fraction >193, mean/193, per-group means. Also report 32-bit sequence plus byte padding, the same for all. Distinguish observed maxima from hard limits. No latency or optimality inference. No threshold for a positive finding. Stop after these three codecs."
+}

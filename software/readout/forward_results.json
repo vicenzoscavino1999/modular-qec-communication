@@ -1,0 +1,142 @@
+{
+  "n": 31,
+  "T": 31,
+  "W": 7,
+  "L": 7,
+  "interior": 2880,
+  "shares": 192,
+  "bits": [
+    3072,
+    193
+  ],
+  "bytes_aligned": [
+    384,
+    25
+  ],
+  "ratio": 15.917098445595855,
+  "fraction_saved": 0.9371744791666666,
+  "readout_example": {
+    "defects": [
+      [],
+      [
+        [
+          3,
+          25,
+          31
+        ]
+      ],
+      [
+        [
+          4,
+          25,
+          31
+        ]
+      ],
+      [
+        [
+          3,
+          25,
+          31
+        ],
+        [
+          4,
+          25,
+          31
+        ]
+      ]
+    ],
+    "frame": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "decision": [
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "stim": "1.16.0",
+    "pymatching": "2.4.0",
+    "scipy": "1.18.1"
+  },
+  "samples": {
+    "width": {
+      "seed": 298480310,
+      "seed_hidden": 298480311,
+      "blocks": 50000,
+      "errors_dense": 382,
+      "errors_contacts": 382,
+      "risk": 0.00764,
+      "archived_simultaneous_CP": [
+        0.005996400569710146,
+        0.009563845186226771
+      ],
+      "scalar_checks": 4,
+      "packet_mismatches": 0,
+      "decision_mismatches": 0,
+      "error_pairs_00_01_10_11": [
+        49618,
+        0,
+        0,
+        382
+      ],
+      "original_histogram": [
+        49605,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        256,
+        0,
+        126,
+        0
+      ],
+      "sha256_truth_dense_contacts": "63cf6fb563c14cbcf167dc94d754d15356b9e121ff09cab82a96a0f619efc017"
+    },
+    "paired": {
+      "seed": 923767310,
+      "seed_hidden": 923767311,
+      "blocks": 50000,
+      "errors_dense": 357,
+      "errors_contacts": 357,
+      "risk": 0.00714,
+      "archived_simultaneous_CP": [
+        0.005612655283381581,
+        0.008926717395556784
+      ],
+      "scalar_checks": 4,
+      "packet_mismatches": 0,
+      "decision_mismatches": 0,
+      "error_pairs_00_01_10_11": [
+        49643,
+        0,
+        0,
+        357
+      ],
+      "original_histogram": [
+        49636,
+        0,
+        7,
+        0,
+        249,
+        0,
+        108,
+        0
+      ],
+      "sha256_truth_dense_contacts": "718ab03f0d508241adc543191f003f9336e15f6c21fd1b68a883e75e17cfedc4"
+    }
+  }
+}

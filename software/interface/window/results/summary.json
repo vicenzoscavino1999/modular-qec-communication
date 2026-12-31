@@ -1,0 +1,597 @@
+{
+  "sample": 400000,
+  "per_tail": 0.00018518518518518518,
+  "design": "b41e1f89412dabb955607a04541573672c52f8d737d8a14fa96f4938290ffcfb",
+  "paired_groups": [
+    {
+      "blocks": 100000,
+      "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+      "design": "b41e1f89412dabb955607a04541573672c52f8d737d8a14fa96f4938290ffcfb",
+      "hidden": 291220268102,
+      "numpy": "2.5.5",
+      "observations": "5b8a0df55dedce9c12a9f13f5dcd8499fc241faba7f400994562160bfb8b4d1b",
+      "pairs": [
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "pymatching": "2.4.0",
+      "python": "3.12.10",
+      "scipy": "1.18.1",
+      "seed": 291220268101,
+      "stim": "1.16.0",
+      "window_errors": [
+        2192,
+        956,
+        764,
+        732,
+        799,
+        360,
+        302,
+        402,
+        205
+      ]
+    },
+    {
+      "blocks": 100000,
+      "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+      "design": "b41e1f89412dabb955607a04541573672c52f8d737d8a14fa96f4938290ffcfb",
+      "hidden": 291220268202,
+      "numpy": "2.5.5",
+      "observations": "970b182932cc6e4c00e88ada636c0d8825b209721cf61c4778aae8ecd7084808",
+      "pairs": [
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "pymatching": "2.4.0",
+      "python": "3.12.10",
+      "scipy": "1.18.1",
+      "seed": 291220268201,
+      "stim": "1.16.0",
+      "window_errors": [
+        2150,
+        900,
+        743,
+        702,
+        791,
+        385,
+        299,
+        436,
+        175
+      ]
+    },
+    {
+      "blocks": 100000,
+      "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+      "design": "b41e1f89412dabb955607a04541573672c52f8d737d8a14fa96f4938290ffcfb",
+      "hidden": 291220268302,
+      "numpy": "2.5.5",
+      "observations": "800ccbf42e2a01ae0eb9b6cdf817fd01ed9a332bf42548b79aa02463c48a5cc8",
+      "pairs": [
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "pymatching": "2.4.0",
+      "python": "3.12.10",
+      "scipy": "1.18.1",
+      "seed": 291220268301,
+      "stim": "1.16.0",
+      "window_errors": [
+        2253,
+        963,
+        740,
+        714,
+        845,
+        369,
+        314,
+        402,
+        179
+      ]
+    },
+    {
+      "blocks": 100000,
+      "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+      "design": "b41e1f89412dabb955607a04541573672c52f8d737d8a14fa96f4938290ffcfb",
+      "hidden": 291220268402,
+      "numpy": "2.5.5",
+      "observations": "7ed6d861606a902cc8863a2ed74d7b76205be4ec4cddac51085ec8760a1b4700",
+      "pairs": [
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "pymatching": "2.4.0",
+      "python": "3.12.10",
+      "scipy": "1.18.1",
+      "seed": 291220268401,
+      "stim": "1.16.0",
+      "window_errors": [
+        2276,
+        962,
+        789,
+        754,
+        847,
+        420,
+        344,
+        428,
+        207
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "task": "",
+      "W": 6,
+      "L": 6,
+      "queries": 2560,
+      "early": 155,
+      "late": 6,
+      "total": 161,
+      "late_queries": 80,
+      "residual_slots": 56,
+      "raw_early": 212,
+      "raw_late": 80,
+      "raw_total": 292,
+      "window_count": 8871,
+      "window_p": 0.0221775,
+      "window_lo": 0.02135774921863941,
+      "window_hi": 0.023018281906254347,
+      "single_count": 8529,
+      "single_p": 0.0213225,
+      "single_lo": 0.020518549090275725,
+      "single_hi": 0.02214752053986391,
+      "disagreement_count": 398,
+      "disagreement_p": 0.000995,
+      "disagreement_lo": 0.000827152131233366,
+      "disagreement_hi": 0.0011849779653012268,
+      "changed_packets": 8064,
+      "residual_blocks": 93937,
+      "raw_mismatches": 0,
+      "single_lost": 370,
+      "single_rescued": 28,
+      "control_lost": 7673,
+      "control_rescued": 2084,
+      "equal_width_lost": 0,
+      "equal_width_rescued": 0,
+      "target": null,
+      "status": "secondary"
+    },
+    {
+      "task": "",
+      "W": 7,
+      "L": 6,
+      "queries": 3040,
+      "early": 155,
+      "late": 6,
+      "total": 161,
+      "late_queries": 95,
+      "residual_slots": 70,
+      "raw_early": 226,
+      "raw_late": 95,
+      "raw_total": 321,
+      "window_count": 3781,
+      "window_p": 0.0094525,
+      "window_lo": 0.008917285759770958,
+      "window_hi": 0.010009329399651743,
+      "single_count": 3608,
+      "single_p": 0.00902,
+      "single_lo": 0.008497286150354486,
+      "single_hi": 0.009564349699249587,
+      "disagreement_count": 189,
+      "disagreement_p": 0.0004725,
+      "disagreement_lo": 0.0003597717794030048,
+      "disagreement_hi": 0.0006074720474753245,
+      "changed_packets": 6854,
+      "residual_blocks": 110875,
+      "raw_mismatches": 0,
+      "single_lost": 181,
+      "single_rescued": 8,
+      "control_lost": 1927,
+      "control_rescued": 1428,
+      "equal_width_lost": 950,
+      "equal_width_rescued": 6040,
+      "target": null,
+      "status": "secondary"
+    },
+    {
+      "task": "A1",
+      "W": 8,
+      "L": 6,
+      "queries": 3520,
+      "early": 155,
+      "late": 6,
+      "total": 161,
+      "late_queries": 110,
+      "residual_slots": 84,
+      "raw_early": 240,
+      "raw_late": 110,
+      "raw_total": 350,
+      "window_count": 3036,
+      "window_p": 0.00759,
+      "window_lo": 0.007110970986041702,
+      "window_hi": 0.008090734249820148,
+      "single_count": 2920,
+      "single_p": 0.0073,
+      "single_lo": 0.006830331340288406,
+      "single_hi": 0.0077913881934424485,
+      "disagreement_count": 130,
+      "disagreement_p": 0.000325,
+      "disagreement_lo": 0.00023311813044088776,
+      "disagreement_hi": 0.0004391901045125565,
+      "changed_packets": 6620,
+      "residual_blocks": 127195,
+      "raw_mismatches": 0,
+      "single_lost": 123,
+      "single_rescued": 7,
+      "control_lost": 2000,
+      "control_rescued": 2246,
+      "equal_width_lost": 445,
+      "equal_width_rescued": 6280,
+      "target": 0.01,
+      "status": "below"
+    },
+    {
+      "task": "",
+      "W": 9,
+      "L": 6,
+      "queries": 4000,
+      "early": 155,
+      "late": 6,
+      "total": 161,
+      "late_queries": 125,
+      "residual_slots": 98,
+      "raw_early": 254,
+      "raw_late": 125,
+      "raw_total": 379,
+      "window_count": 2902,
+      "window_p": 0.007255,
+      "window_lo": 0.0067868007223116315,
+      "window_hi": 0.007744921038259079,
+      "single_count": 2818,
+      "single_p": 0.007045,
+      "single_lo": 0.006583720184399848,
+      "single_hi": 0.007528011999085989,
+      "disagreement_count": 94,
+      "disagreement_p": 0.000235,
+      "disagreement_lo": 0.0001582748270593244,
+      "disagreement_hi": 0.00033409528860463034,
+      "changed_packets": 6576,
+      "residual_blocks": 142268,
+      "raw_mismatches": 0,
+      "single_lost": 89,
+      "single_rescued": 5,
+      "control_lost": 1952,
+      "control_rescued": 2332,
+      "equal_width_lost": 394,
+      "equal_width_rescued": 6363,
+      "target": null,
+      "status": "secondary"
+    },
+    {
+      "task": "",
+      "W": 7,
+      "L": 7,
+      "queries": 3072,
+      "early": 186,
+      "late": 7,
+      "total": 193,
+      "late_queries": 96,
+      "residual_slots": 70,
+      "raw_early": 257,
+      "raw_late": 96,
+      "raw_total": 353,
+      "window_count": 3282,
+      "window_p": 0.008205,
+      "window_lo": 0.0077067077183406,
+      "window_hi": 0.008724967469767753,
+      "single_count": 3107,
+      "single_p": 0.0077675,
+      "single_lo": 0.007282831796975436,
+      "single_hi": 0.008273864730293744,
+      "disagreement_count": 189,
+      "disagreement_p": 0.0004725,
+      "disagreement_lo": 0.0003597717794030048,
+      "disagreement_hi": 0.0006074720474753245,
+      "changed_packets": 9323,
+      "residual_blocks": 110875,
+      "raw_mismatches": 0,
+      "single_lost": 182,
+      "single_rescued": 7,
+      "control_lost": 0,
+      "control_rescued": 0,
+      "equal_width_lost": 0,
+      "equal_width_rescued": 0,
+      "target": null,
+      "status": "secondary"
+    },
+    {
+      "task": "",
+      "W": 8,
+      "L": 7,
+      "queries": 3552,
+      "early": 186,
+      "late": 7,
+      "total": 193,
+      "late_queries": 111,
+      "residual_slots": 84,
+      "raw_early": 271,
+      "raw_late": 111,
+      "raw_total": 382,
+      "window_count": 1534,
+      "window_p": 0.003835,
+      "window_lo": 0.0034966679977838882,
+      "window_hi": 0.004195234159443044,
+      "single_count": 1427,
+      "single_p": 0.0035675,
+      "single_lo": 0.00324148157144078,
+      "single_hi": 0.003915436369895022,
+      "disagreement_count": 113,
+      "disagreement_p": 0.0002825,
+      "disagreement_lo": 0.0001974727623824509,
+      "disagreement_hi": 0.0003898614553690294,
+      "changed_packets": 8208,
+      "residual_blocks": 127195,
+      "raw_mismatches": 0,
+      "single_lost": 110,
+      "single_rescued": 3,
+      "control_lost": 305,
+      "control_rescued": 2053,
+      "equal_width_lost": 305,
+      "equal_width_rescued": 2053,
+      "target": null,
+      "status": "secondary"
+    },
+    {
+      "task": "A2",
+      "W": 9,
+      "L": 7,
+      "queries": 4032,
+      "early": 186,
+      "late": 7,
+      "total": 193,
+      "late_queries": 126,
+      "residual_slots": 98,
+      "raw_early": 285,
+      "raw_late": 126,
+      "raw_total": 411,
+      "window_count": 1259,
+      "window_p": 0.0031475,
+      "window_lo": 0.002841797139155804,
+      "window_hi": 0.003475146574091897,
+      "single_count": 1185,
+      "single_p": 0.0029625,
+      "single_lo": 0.0026661786701113704,
+      "single_hi": 0.0032807768693053144,
+      "disagreement_count": 78,
+      "disagreement_p": 0.000195,
+      "disagreement_lo": 0.0001259416657652187,
+      "disagreement_hi": 0.000286467043870985,
+      "changed_packets": 8002,
+      "residual_blocks": 142268,
+      "raw_mismatches": 0,
+      "single_lost": 76,
+      "single_rescued": 2,
+      "control_lost": 147,
+      "control_rescued": 2170,
+      "equal_width_lost": 147,
+      "equal_width_rescued": 2170,
+      "target": 0.004,
+      "status": "below"
+    },
+    {
+      "task": "",
+      "W": 8,
+      "L": 8,
+      "queries": 3584,
+      "early": 217,
+      "late": 8,
+      "total": 225,
+      "late_queries": 112,
+      "residual_slots": 84,
+      "raw_early": 302,
+      "raw_late": 112,
+      "raw_total": 414,
+      "window_count": 1668,
+      "window_p": 0.00417,
+      "window_lo": 0.0038168444465971328,
+      "window_hi": 0.004545038492540722,
+      "single_count": 1573,
+      "single_p": 0.0039325,
+      "single_lo": 0.0035897883590555522,
+      "single_hi": 0.004297108146695204,
+      "disagreement_count": 103,
+      "disagreement_p": 0.0002575,
+      "disagreement_lo": 0.00017674724827067119,
+      "disagreement_hi": 0.0003606047773561707,
+      "changed_packets": 10689,
+      "residual_blocks": 127195,
+      "raw_mismatches": 0,
+      "single_lost": 99,
+      "single_rescued": 4,
+      "control_lost": 1075,
+      "control_rescued": 2689,
+      "equal_width_lost": 0,
+      "equal_width_rescued": 0,
+      "target": null,
+      "status": "secondary"
+    },
+    {
+      "task": "A3",
+      "W": 9,
+      "L": 8,
+      "queries": 4064,
+      "early": 217,
+      "late": 8,
+      "total": 225,
+      "late_queries": 127,
+      "residual_slots": 98,
+      "raw_early": 316,
+      "raw_late": 127,
+      "raw_total": 443,
+      "window_count": 766,
+      "window_p": 0.001915,
+      "window_lo": 0.001678527242116661,
+      "window_hi": 0.0021735043121422757,
+      "single_count": 707,
+      "single_p": 0.0017675,
+      "single_lo": 0.0015406786768958865,
+      "single_hi": 0.0020163655650090036,
+      "disagreement_count": 63,
+      "disagreement_p": 0.0001575,
+      "disagreement_lo": 9.63784878389407e-05,
+      "disagreement_hi": 0.0002410773169542528,
+      "changed_packets": 9635,
+      "residual_blocks": 142268,
+      "raw_mismatches": 0,
+      "single_lost": 61,
+      "single_rescued": 2,
+      "control_lost": 294,
+      "control_rescued": 2810,
+      "equal_width_lost": 159,
+      "equal_width_rescued": 1061,
+      "target": 0.003,
+      "status": "below"
+    }
+  ],
+  "A2_vs_control": {
+    "relative_risk": 0.38360755636806826,
+    "lower": 0.3257086228691061,
+    "upper": 0.45092492165255776,
+    "halved": true,
+    "more_queries": 0.3125
+  }
+}

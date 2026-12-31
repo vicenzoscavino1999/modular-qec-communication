@@ -1,0 +1,60 @@
+{
+  "sha256_counts": "69e2ed8dbf9562a06922fe788c7602ed67c097a19c12c56cb23c07ba20bd41cc",
+  "thresholds": {
+    "L=6 or 7": [
+      1859,
+      2144
+    ],
+    "secondary": [
+      1836,
+      2168
+    ]
+  },
+  "comparisons": {
+    "96": {
+      "only6": 2951,
+      "only7": 535,
+      "log10p": -401.7250536191667,
+      "log10p_adj": -401.42402362350276,
+      "significant": true,
+      "both": 1283,
+      "gain_pp": 1.208
+    },
+    "128": {
+      "only6": 3903,
+      "only7": 715,
+      "log10p": -527.1665614390703,
+      "log10p_adj": -526.8655314434062,
+      "significant": true,
+      "both": 1629,
+      "gain_pp": 1.594
+    }
+  },
+  "grid": {
+    "96": {
+      "possible": 7,
+      "passing": 7,
+      "linear": "excluida",
+      "logarithmic": "resuelta"
+    },
+    "128": {
+      "possible": 8,
+      "passing": 8,
+      "linear": "excluida",
+      "logarithmic": "excluida"
+    }
+  },
+  "additional_affine": {
+    "96": {
+      "affine_upper": 479,
+      "necessary_over": 486,
+      "excluded": true
+    },
+    "128": {
+      "affine_upper": 643,
+      "necessary_over": 646,
+      "excluded": true
+    }
+  },
+  "affine_union_bound": 0.009714285714285713
+}

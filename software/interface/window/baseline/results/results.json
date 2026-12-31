@@ -1,0 +1,435 @@
+{
+  "alpha_tail": 0.0005555555555555556,
+  "design": "739c396d22879e16df2fbda6263eda39d327614d0d265fb821136ee725569ff6",
+  "rows": [
+    {
+      "h": 0,
+      "early": 0,
+      "late": 193,
+      "total": 193,
+      "blocks": 200000,
+      "errors": 1585,
+      "risk": 0.007925,
+      "risk_lo": 0.007294217123142231,
+      "risk_hi": 0.008592502003035924,
+      "status": "below"
+    },
+    {
+      "early": 186,
+      "early_frame": 1,
+      "h": 1,
+      "late": 7,
+      "raw_early": 257,
+      "raw_late": 96,
+      "raw_total": 353,
+      "residual_slots": 70,
+      "total": 193,
+      "blocks": 200000,
+      "errors": 1674,
+      "risk": 0.00837,
+      "risk_lo": 0.0077214477744787366,
+      "risk_hi": 0.009055232908198391,
+      "status": "below",
+      "changed_packets": 4646,
+      "with_residual": 55181,
+      "changed_decisions": 103,
+      "disagreement": 0.000515,
+      "disagreement_lo": 0.00036542758340649156,
+      "disagreement_hi": 0.0007023946451009851,
+      "lost": 96,
+      "rescued": 7,
+      "net_errors": 89,
+      "raw_mismatches": 0
+    },
+    {
+      "early": 180,
+      "early_frame": 1,
+      "h": 2,
+      "late": 13,
+      "raw_early": 367,
+      "raw_late": 96,
+      "raw_total": 463,
+      "residual_slots": 90,
+      "total": 193,
+      "blocks": 200000,
+      "errors": 1624,
+      "risk": 0.00812,
+      "risk_lo": 0.007481369289360066,
+      "risk_hi": 0.008795332937044419,
+      "status": "below",
+      "changed_packets": 208,
+      "with_residual": 59965,
+      "changed_decisions": 47,
+      "disagreement": 0.000235,
+      "disagreement_lo": 0.00013899047975451855,
+      "disagreement_hi": 0.000369176128833058,
+      "lost": 43,
+      "rescued": 4,
+      "net_errors": 39,
+      "raw_mismatches": 0
+    },
+    {
+      "early": 174,
+      "early_frame": 1,
+      "h": 3,
+      "late": 19,
+      "raw_early": 457,
+      "raw_late": 96,
+      "raw_total": 553,
+      "residual_slots": 90,
+      "total": 193,
+      "blocks": 200000,
+      "errors": 1606,
+      "risk": 0.00803,
+      "risk_lo": 0.007394979242362677,
+      "risk_hi": 0.008701730773155893,
+      "status": "below",
+      "changed_packets": 46,
+      "with_residual": 59747,
+      "changed_decisions": 25,
+      "disagreement": 0.000125,
+      "disagreement_lo": 5.909793228736276e-05,
+      "disagreement_hi": 0.0002294138534363396,
+      "lost": 23,
+      "rescued": 2,
+      "net_errors": 21,
+      "raw_mismatches": 0
+    },
+    {
+      "early": 168,
+      "early_frame": 1,
+      "h": 4,
+      "late": 25,
+      "raw_early": 547,
+      "raw_late": 96,
+      "raw_total": 643,
+      "residual_slots": 90,
+      "total": 193,
+      "blocks": 200000,
+      "errors": 1588,
+      "risk": 0.00794,
+      "risk_lo": 0.007308609960190891,
+      "risk_hi": 0.008608107862895502,
+      "status": "below",
+      "changed_packets": 23,
+      "with_residual": 59535,
+      "changed_decisions": 7,
+      "disagreement": 3.5e-05,
+      "disagreement_lo": 6.8647517840442875e-06,
+      "disagreement_hi": 0.0001024928869315811,
+      "lost": 5,
+      "rescued": 2,
+      "net_errors": 3,
+      "raw_mismatches": 0
+    }
+  ],
+  "shortest_passing_h": 1,
+  "batches": [
+    {
+      "seed": 291220265101,
+      "reference_errors": 388,
+      "window_errors": [
+        413,
+        398,
+        392,
+        389
+      ],
+      "disagreements": [
+        31,
+        12,
+        6,
+        3
+      ]
+    },
+    {
+      "seed": 291220265201,
+      "reference_errors": 398,
+      "window_errors": [
+        416,
+        407,
+        404,
+        399
+      ],
+      "disagreements": [
+        26,
+        15,
+        8,
+        3
+      ]
+    },
+    {
+      "seed": 291220265301,
+      "reference_errors": 397,
+      "window_errors": [
+        420,
+        409,
+        402,
+        398
+      ],
+      "disagreements": [
+        23,
+        12,
+        5,
+        1
+      ]
+    },
+    {
+      "seed": 291220265401,
+      "reference_errors": 402,
+      "window_errors": [
+        425,
+        410,
+        408,
+        402
+      ],
+      "disagreements": [
+        23,
+        8,
+        6,
+        0
+      ]
+    }
+  ],
+  "meta": [
+    {
+      "batch": 1024,
+      "bits": [
+        {
+          "early": 186,
+          "early_frame": 1,
+          "h": 1,
+          "late": 7,
+          "raw_early": 257,
+          "raw_late": 96,
+          "raw_total": 353,
+          "residual_slots": 70,
+          "total": 193
+        },
+        {
+          "early": 180,
+          "early_frame": 1,
+          "h": 2,
+          "late": 13,
+          "raw_early": 367,
+          "raw_late": 96,
+          "raw_total": 463,
+          "residual_slots": 90,
+          "total": 193
+        },
+        {
+          "early": 174,
+          "early_frame": 1,
+          "h": 3,
+          "late": 19,
+          "raw_early": 457,
+          "raw_late": 96,
+          "raw_total": 553,
+          "residual_slots": 90,
+          "total": 193
+        },
+        {
+          "early": 168,
+          "early_frame": 1,
+          "h": 4,
+          "late": 25,
+          "raw_early": 547,
+          "raw_late": 96,
+          "raw_total": 643,
+          "residual_slots": 90,
+          "total": 193
+        }
+      ],
+      "blocks": 50000,
+      "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+      "input_seed": 291220265102,
+      "numpy": "2.5.5",
+      "observations_and_truth": "c896c1554f7beb773285fe5af1650e79713d98ad6bc268f09aae2c8656b3ff91",
+      "protocol": "739c396d22879e16df2fbda6263eda39d327614d0d265fb821136ee725569ff6",
+      "pymatching": "2.4.0",
+      "python": "3.12.10",
+      "scipy": "1.18.1",
+      "seed": 291220265101,
+      "stim": "1.16.0"
+    },
+    {
+      "batch": 1024,
+      "bits": [
+        {
+          "early": 186,
+          "early_frame": 1,
+          "h": 1,
+          "late": 7,
+          "raw_early": 257,
+          "raw_late": 96,
+          "raw_total": 353,
+          "residual_slots": 70,
+          "total": 193
+        },
+        {
+          "early": 180,
+          "early_frame": 1,
+          "h": 2,
+          "late": 13,
+          "raw_early": 367,
+          "raw_late": 96,
+          "raw_total": 463,
+          "residual_slots": 90,
+          "total": 193
+        },
+        {
+          "early": 174,
+          "early_frame": 1,
+          "h": 3,
+          "late": 19,
+          "raw_early": 457,
+          "raw_late": 96,
+          "raw_total": 553,
+          "residual_slots": 90,
+          "total": 193
+        },
+        {
+          "early": 168,
+          "early_frame": 1,
+          "h": 4,
+          "late": 25,
+          "raw_early": 547,
+          "raw_late": 96,
+          "raw_total": 643,
+          "residual_slots": 90,
+          "total": 193
+        }
+      ],
+      "blocks": 50000,
+      "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+      "input_seed": 291220265202,
+      "numpy": "2.5.5",
+      "observations_and_truth": "56c46ade8cec00c88437745eec6b45d25b1b3d04e432ad7c2d20c991159792e5",
+      "protocol": "739c396d22879e16df2fbda6263eda39d327614d0d265fb821136ee725569ff6",
+      "pymatching": "2.4.0",
+      "python": "3.12.10",
+      "scipy": "1.18.1",
+      "seed": 291220265201,
+      "stim": "1.16.0"
+    },
+    {
+      "batch": 1024,
+      "bits": [
+        {
+          "early": 186,
+          "early_frame": 1,
+          "h": 1,
+          "late": 7,
+          "raw_early": 257,
+          "raw_late": 96,
+          "raw_total": 353,
+          "residual_slots": 70,
+          "total": 193
+        },
+        {
+          "early": 180,
+          "early_frame": 1,
+          "h": 2,
+          "late": 13,
+          "raw_early": 367,
+          "raw_late": 96,
+          "raw_total": 463,
+          "residual_slots": 90,
+          "total": 193
+        },
+        {
+          "early": 174,
+          "early_frame": 1,
+          "h": 3,
+          "late": 19,
+          "raw_early": 457,
+          "raw_late": 96,
+          "raw_total": 553,
+          "residual_slots": 90,
+          "total": 193
+        },
+        {
+          "early": 168,
+          "early_frame": 1,
+          "h": 4,
+          "late": 25,
+          "raw_early": 547,
+          "raw_late": 96,
+          "raw_total": 643,
+          "residual_slots": 90,
+          "total": 193
+        }
+      ],
+      "blocks": 50000,
+      "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+      "input_seed": 291220265302,
+      "numpy": "2.5.5",
+      "observations_and_truth": "6360ddffe02b42dd36b9937fd9541c7b210d7a1f16dfb96199786ae4a92ba351",
+      "protocol": "739c396d22879e16df2fbda6263eda39d327614d0d265fb821136ee725569ff6",
+      "pymatching": "2.4.0",
+      "python": "3.12.10",
+      "scipy": "1.18.1",
+      "seed": 291220265301,
+      "stim": "1.16.0"
+    },
+    {
+      "batch": 1024,
+      "bits": [
+        {
+          "early": 186,
+          "early_frame": 1,
+          "h": 1,
+          "late": 7,
+          "raw_early": 257,
+          "raw_late": 96,
+          "raw_total": 353,
+          "residual_slots": 70,
+          "total": 193
+        },
+        {
+          "early": 180,
+          "early_frame": 1,
+          "h": 2,
+          "late": 13,
+          "raw_early": 367,
+          "raw_late": 96,
+          "raw_total": 463,
+          "residual_slots": 90,
+          "total": 193
+        },
+        {
+          "early": 174,
+          "early_frame": 1,
+          "h": 3,
+          "late": 19,
+          "raw_early": 457,
+          "raw_late": 96,
+          "raw_total": 553,
+          "residual_slots": 90,
+          "total": 193
+        },
+        {
+          "early": 168,
+          "early_frame": 1,
+          "h": 4,
+          "late": 25,
+          "raw_early": 547,
+          "raw_late": 96,
+          "raw_total": 643,
+          "residual_slots": 90,
+          "total": 193
+        }
+      ],
+      "blocks": 50000,
+      "circuit": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+      "input_seed": 291220265402,
+      "numpy": "2.5.5",
+      "observations_and_truth": "f310d7dba5f15ff5dde76c6fcd0d6656fd7265653d7a34d6a3feca0822db7628",
+      "protocol": "739c396d22879e16df2fbda6263eda39d327614d0d265fb821136ee725569ff6",
+      "pymatching": "2.4.0",
+      "python": "3.12.10",
+      "scipy": "1.18.1",
+      "seed": 291220265401,
+      "stim": "1.16.0"
+    }
+  ]
+}

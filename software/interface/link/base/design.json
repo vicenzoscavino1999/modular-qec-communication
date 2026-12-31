@@ -1,0 +1,49 @@
+{
+  "task": "B",
+  "description": "Decision time after final detector availability. Two dedicated local CPUs, shared memory and a paced FIFO. A+ simulated records, repeated for every condition, no new reliability claims.",
+  "source_Aplus": "b9ed42b95168f8b02b25f2dcd589812281a52b1a8f623d9aeb5af85f7013eae2",
+  "n": 31,
+  "T": 31,
+  "h": 1,
+  "L": 7,
+  "Ws": [
+    7,
+    9
+  ],
+  "primary": "A2 (W=9), compact vs raw at identical decisions, retaining W=7 as control. Compare to the single packet separately because it can change the decision.",
+  "cases": [
+    "compact",
+    "raw",
+    "single",
+    "rawFirst"
+  ],
+  "modes": [
+    "ready",
+    "charged"
+  ],
+  "rates_Mbps": [
+    1,
+    5,
+    10,
+    25,
+    100,
+    1000,
+    0
+  ],
+  "rate0": "Local IPC without artificial pacing",
+  "header_bytes": 4,
+  "cpu": [
+    4,
+    6
+  ],
+  "protocol": "CRC-free, fixed known lengths, 32-bit sequence tag for every frame, little-endian packed bits, no return messages in timing. Distinct slots for prefix and suffix. No data from a later frame released before the earlier transmission completes. rawFirst only when charged.",
+  "sample": "First 3072 blocks per A+ group, sampled with original 1024-block batches. In each group the first 72 are warm-up only. 3000 timed blocks per group, randomly permuted. Separate calibration subset for dry run limited to warm-up records.",
+  "groups": 100,
+  "group_size": 120,
+  "seed": 291220269111,
+  "bootstrap_seed": 291220269112,
+  "replicates": 4000,
+  "times": "Monotonic nanoseconds. Timed from common start to final decision at B. Ready excludes precomputation and its transfer completed before start. Charged includes all packet production, transport, intrablock queues and decoding. Full lower matching on B in parallel. No exclusion of outliers.",
+  "analysis": "p50 and p99 by nearest rank. Paired resampling of entire groups of consecutive timed blocks, 95% percentile intervals by capacity and statistic, descriptive. Report all rates, no interpolation claims. Pair differences of quantiles, not quantiles of paired differences.",
+  "extra": "FIFO stream simulation with measured service times, under illustrative 31 and 100 microsecond spacing, an initially empty pipeline and no overlapping blocks per CPU. No added communication between blocks."
+}

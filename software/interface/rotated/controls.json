@@ -1,0 +1,581 @@
+{
+  "stim": "1.16.0",
+  "python": "3.12.10",
+  "ties": [
+    {
+      "n": 3,
+      "T": 2,
+      "W": 3,
+      "L": 2,
+      "graph_edges": 141,
+      "error_chains": 10012,
+      "choices": 65618,
+      "wrong_frame_witnesses": 19806,
+      "equality_examples": 0,
+      "example": null
+    },
+    {
+      "n": 3,
+      "T": 2,
+      "W": 3,
+      "L": 3,
+      "graph_edges": 141,
+      "error_chains": 10012,
+      "choices": 58009,
+      "wrong_frame_witnesses": 12410,
+      "equality_examples": 1544,
+      "example": {
+        "E": [
+          [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              3,
+              0
+            ]
+          ]
+        ],
+        "A": [
+          [
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ]
+          ]
+        ],
+        "B": [],
+        "S": [
+          [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ]
+          ]
+        ],
+        "path": [
+          [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "T": 1,
+      "W": 5,
+      "L": 3,
+      "graph_edges": 222,
+      "error_chains": 24754,
+      "choices": 61954,
+      "wrong_frame_witnesses": 3723,
+      "equality_examples": 1096,
+      "example": {
+        "E": [
+          [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              1,
+              4,
+              0
+            ]
+          ]
+        ],
+        "A": [
+          [
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ]
+          ]
+        ],
+        "B": [],
+        "S": [
+          [
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              3,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ]
+          ]
+        ],
+        "path": [
+          [
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              3,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              1,
+              4,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "T": 1,
+      "W": 5,
+      "L": 5,
+      "graph_edges": 222,
+      "error_chains": 24754,
+      "choices": 68851,
+      "wrong_frame_witnesses": 1962,
+      "equality_examples": 0,
+      "example": null
+    }
+  ],
+  "archived_circuits": 180,
+  "ordered_layout_checks": 10,
+  "affine": {
+    "leaves": 307,
+    "likelihoods": 25480,
+    "tail_bounds": 24560
+  },
+  "totals": {
+    "alternatives": 777790,
+    "prefixes": 12470,
+    "patterns": 54600,
+    "edge_width_tests": 949074
+  },
+  "circuits": [
+    {
+      "n": 3,
+      "T": 1,
+      "alternatives": 453,
+      "prefixes": 9,
+      "patterns": 8,
+      "max_path": 3,
+      "jumps": 1,
+      "edge_width_tests": 290
+    },
+    {
+      "n": 3,
+      "T": 2,
+      "alternatives": 880,
+      "prefixes": 18,
+      "patterns": 8,
+      "max_path": 3,
+      "jumps": 2,
+      "edge_width_tests": 498
+    },
+    {
+      "n": 3,
+      "T": 4,
+      "alternatives": 1734,
+      "prefixes": 36,
+      "patterns": 8,
+      "max_path": 3,
+      "jumps": 4,
+      "edge_width_tests": 914
+    },
+    {
+      "n": 3,
+      "T": 3,
+      "alternatives": 1307,
+      "prefixes": 27,
+      "patterns": 8,
+      "max_path": 3,
+      "jumps": 3,
+      "edge_width_tests": 706
+    },
+    {
+      "n": 3,
+      "T": 10,
+      "alternatives": 4296,
+      "prefixes": 90,
+      "patterns": 8,
+      "max_path": 3,
+      "jumps": 10,
+      "edge_width_tests": 2162
+    },
+    {
+      "n": 5,
+      "T": 1,
+      "alternatives": 1469,
+      "prefixes": 25,
+      "patterns": 32,
+      "max_path": 3,
+      "jumps": 2,
+      "edge_width_tests": 1252
+    },
+    {
+      "n": 5,
+      "T": 2,
+      "alternatives": 2864,
+      "prefixes": 50,
+      "patterns": 32,
+      "max_path": 3,
+      "jumps": 4,
+      "edge_width_tests": 2164
+    },
+    {
+      "n": 5,
+      "T": 4,
+      "alternatives": 5654,
+      "prefixes": 100,
+      "patterns": 32,
+      "max_path": 3,
+      "jumps": 8,
+      "edge_width_tests": 3988
+    },
+    {
+      "n": 5,
+      "T": 5,
+      "alternatives": 7049,
+      "prefixes": 125,
+      "patterns": 32,
+      "max_path": 3,
+      "jumps": 10,
+      "edge_width_tests": 4900
+    },
+    {
+      "n": 5,
+      "T": 10,
+      "alternatives": 14024,
+      "prefixes": 250,
+      "patterns": 32,
+      "max_path": 3,
+      "jumps": 20,
+      "edge_width_tests": 9460
+    },
+    {
+      "n": 7,
+      "T": 1,
+      "alternatives": 3053,
+      "prefixes": 49,
+      "patterns": 128,
+      "max_path": 3,
+      "jumps": 3,
+      "edge_width_tests": 3270
+    },
+    {
+      "n": 7,
+      "T": 2,
+      "alternatives": 5960,
+      "prefixes": 98,
+      "patterns": 128,
+      "max_path": 3,
+      "jumps": 6,
+      "edge_width_tests": 5670
+    },
+    {
+      "n": 7,
+      "T": 4,
+      "alternatives": 11774,
+      "prefixes": 196,
+      "patterns": 128,
+      "max_path": 3,
+      "jumps": 12,
+      "edge_width_tests": 10470
+    },
+    {
+      "n": 7,
+      "T": 7,
+      "alternatives": 20495,
+      "prefixes": 343,
+      "patterns": 128,
+      "max_path": 3,
+      "jumps": 21,
+      "edge_width_tests": 17670
+    },
+    {
+      "n": 7,
+      "T": 10,
+      "alternatives": 29216,
+      "prefixes": 490,
+      "patterns": 128,
+      "max_path": 3,
+      "jumps": 30,
+      "edge_width_tests": 24870
+    },
+    {
+      "n": 9,
+      "T": 1,
+      "alternatives": 5205,
+      "prefixes": 81,
+      "patterns": 512,
+      "max_path": 3,
+      "jumps": 4,
+      "edge_width_tests": 6728
+    },
+    {
+      "n": 9,
+      "T": 2,
+      "alternatives": 10168,
+      "prefixes": 162,
+      "patterns": 512,
+      "max_path": 3,
+      "jumps": 8,
+      "edge_width_tests": 11688
+    },
+    {
+      "n": 9,
+      "T": 4,
+      "alternatives": 20094,
+      "prefixes": 324,
+      "patterns": 512,
+      "max_path": 3,
+      "jumps": 16,
+      "edge_width_tests": 21608
+    },
+    {
+      "n": 9,
+      "T": 9,
+      "alternatives": 44909,
+      "prefixes": 729,
+      "patterns": 512,
+      "max_path": 3,
+      "jumps": 36,
+      "edge_width_tests": 46408
+    },
+    {
+      "n": 9,
+      "T": 10,
+      "alternatives": 49872,
+      "prefixes": 810,
+      "patterns": 512,
+      "max_path": 3,
+      "jumps": 40,
+      "edge_width_tests": 51368
+    },
+    {
+      "n": 11,
+      "T": 1,
+      "alternatives": 7925,
+      "prefixes": 121,
+      "patterns": 2048,
+      "max_path": 3,
+      "jumps": 5,
+      "edge_width_tests": 12010
+    },
+    {
+      "n": 11,
+      "T": 2,
+      "alternatives": 15488,
+      "prefixes": 242,
+      "patterns": 2048,
+      "max_path": 3,
+      "jumps": 10,
+      "edge_width_tests": 20890
+    },
+    {
+      "n": 11,
+      "T": 4,
+      "alternatives": 30614,
+      "prefixes": 484,
+      "patterns": 2048,
+      "max_path": 3,
+      "jumps": 20,
+      "edge_width_tests": 38650
+    },
+    {
+      "n": 11,
+      "T": 11,
+      "alternatives": 83555,
+      "prefixes": 1331,
+      "patterns": 2048,
+      "max_path": 3,
+      "jumps": 55,
+      "edge_width_tests": 100810
+    },
+    {
+      "n": 11,
+      "T": 10,
+      "alternatives": 75992,
+      "prefixes": 1210,
+      "patterns": 2048,
+      "max_path": 3,
+      "jumps": 50,
+      "edge_width_tests": 91930
+    },
+    {
+      "n": 13,
+      "T": 1,
+      "alternatives": 11213,
+      "prefixes": 169,
+      "patterns": 8192,
+      "max_path": 3,
+      "jumps": 6,
+      "edge_width_tests": 19500
+    },
+    {
+      "n": 13,
+      "T": 2,
+      "alternatives": 21920,
+      "prefixes": 338,
+      "patterns": 8192,
+      "max_path": 3,
+      "jumps": 12,
+      "edge_width_tests": 33948
+    },
+    {
+      "n": 13,
+      "T": 4,
+      "alternatives": 43334,
+      "prefixes": 676,
+      "patterns": 8192,
+      "max_path": 3,
+      "jumps": 24,
+      "edge_width_tests": 62844
+    },
+    {
+      "n": 13,
+      "T": 13,
+      "alternatives": 139697,
+      "prefixes": 2197,
+      "patterns": 8192,
+      "max_path": 3,
+      "jumps": 78,
+      "edge_width_tests": 192876
+    },
+    {
+      "n": 13,
+      "T": 10,
+      "alternatives": 107576,
+      "prefixes": 1690,
+      "patterns": 8192,
+      "max_path": 3,
+      "jumps": 60,
+      "edge_width_tests": 149532
+    }
+  ]
+}

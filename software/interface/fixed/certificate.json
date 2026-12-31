@@ -1,0 +1,146 @@
+{
+  "geometry": [
+    {
+      "n": 3,
+      "N_B": 5,
+      "rank_Z": 4,
+      "phase_qubits": 0,
+      "coherent_chart_rank": 5,
+      "mask_bits": 2,
+      "A_branches": 64,
+      "B_fiber": 1,
+      "phase_identities": 1,
+      "central_joint_atoms_n3": 4096
+    },
+    {
+      "n": 5,
+      "N_B": 18,
+      "rank_Z": 12,
+      "phase_qubits": 5,
+      "coherent_chart_rank": 18,
+      "mask_bits": 4,
+      "A_branches": 32768,
+      "B_fiber": 32,
+      "phase_identities": 32768
+    },
+    {
+      "n": 7,
+      "N_B": 39,
+      "rank_Z": 24,
+      "phase_qubits": 14,
+      "coherent_chart_rank": 39,
+      "mask_bits": 6
+    },
+    {
+      "n": 9,
+      "N_B": 68,
+      "rank_Z": 40,
+      "phase_qubits": 27,
+      "coherent_chart_rank": 68,
+      "mask_bits": 8
+    },
+    {
+      "n": 15,
+      "N_B": 203,
+      "rank_Z": 112,
+      "phase_qubits": 90,
+      "coherent_chart_rank": 203,
+      "mask_bits": 14
+    },
+    {
+      "n": 25,
+      "N_B": 588,
+      "rank_Z": 312,
+      "phase_qubits": 275,
+      "coherent_chart_rank": 588,
+      "mask_bits": 24
+    },
+    {
+      "n": 31,
+      "N_B": 915,
+      "rank_Z": 480,
+      "phase_qubits": 434,
+      "coherent_chart_rank": 915,
+      "mask_bits": 30
+    },
+    {
+      "n": 41,
+      "N_B": 1620,
+      "rank_Z": 840,
+      "phase_qubits": 779,
+      "coherent_chart_rank": 1620,
+      "mask_bits": 40
+    },
+    {
+      "n": 65,
+      "N_B": 4128,
+      "rank_Z": 2112,
+      "phase_qubits": 2015,
+      "coherent_chart_rank": 4128,
+      "mask_bits": 64
+    }
+  ],
+  "physical": {
+    "source_sha256": "19495cb20629bda0d2310288d15f36fceacf72edebef5fbc949a15cc178ebe08",
+    "T": 31,
+    "locations": 466101,
+    "Pauli_alternatives": 3903939,
+    "Z_X_edges": [
+      171121,
+      171121
+    ],
+    "max_mass_Z_per_15000": {
+      "rough": 42,
+      "start": 30,
+      "space": 34,
+      "rough_seam": 137,
+      "start_seam": 125,
+      "space_seam": 129,
+      "diagonal": 8,
+      "time": 46,
+      "time_seam": 141,
+      "diagonal_seam": 8,
+      "final": 19,
+      "final_seam": 19
+    },
+    "max_mass_X_per_15000": {
+      "bottom": 42,
+      "space": 34,
+      "time": 66,
+      "diagonal": 8
+    }
+  },
+  "bare": {
+    "ancilla_only_bare_signs_pct": 1.2097013268044505,
+    "ancilla_only_all_representatives_pct": 1.0135340636099375,
+    "idle_switch": "1/2998"
+  },
+  "X_reference": {
+    "infinite_series": "7705674037133599877886751314705217589228111762321860174933187404154222220544092649589641668755395691237766930399863855713319996416233312318149538000000000000000000000000000000/4371271380335502606209200119977689022110717238755294693557289946072709993334762184700629065509363804059430023929216877783395407658797572002606782494745554797484352247526037064823",
+    "rounded": 1762799279,
+    "max_tilt": 0.9910637242894517
+  },
+  "X_unchanged_weights": {
+    "infinite_series": "1728639272447024408123347453263669539401781425729020934253509947500784416046915483764999361718196269992627904302592282623731700140579326302196438838278421085072872535375212906270285028961261506331961806833024518592099186029845633810426730790715253881438413714164913811272000000000000000000000000000000000000000000000000/1596598767976065088876648854496845314309934696084853073299481512765315813494917208121728901535796564253408146345104534084483008615405124895555245376575800609072657804813503947858777302977323756296269553923682806320266075957271495294154995004590522373893091111886626817736050798712144042418163563089309142985552028585781319",
+    "rounded": 1082701119,
+    "max_tilt": 0.9775626298241891
+  },
+  "Z": {
+    "integer_tests": 22968,
+    "min_slack": 9902230802,
+    "den": 1000000000000000000000000,
+    "contributions_per_trillion": [
+      1446872073,
+      18411,
+      61,
+      59,
+      5794606256
+    ],
+    "rounded": 7241496860
+  },
+  "infidelity_per_trillion": {
+    "original": 9005822053,
+    "tightened_X_only": 8325723893,
+    "conservative_double_long_returns": 9772615679
+  }
+}

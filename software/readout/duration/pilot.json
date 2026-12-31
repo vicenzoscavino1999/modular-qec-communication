@@ -1,0 +1,167 @@
+{
+  "design": "ef9dd2571b679871add940ea450d4ae69fc51647ab80173cd62d426f5157283c",
+  "local_per_mille": 3,
+  "utc": "2026-12-20T05:40:26.731648+00:00",
+  "runs": [
+    {
+      "n": 7,
+      "T": 25,
+      "u": 1,
+      "N": 20000,
+      "seed": 627010050,
+      "ref": 82,
+      "errors": [
+        85
+      ],
+      "changed": [
+        3
+      ],
+      "seconds": 0.415,
+      "circuit": "74857436f39904b72b48624fa64f24607d958f54fbcaf6570ad77ca3c8898b2d"
+    },
+    {
+      "n": 7,
+      "T": 25,
+      "u": 3,
+      "N": 20000,
+      "seed": 627030050,
+      "ref": 1434,
+      "errors": [
+        1466
+      ],
+      "changed": [
+        52
+      ],
+      "seconds": 0.751,
+      "circuit": "2f3041b8209434a0dd51c82cdc1e3d8f98a93e919cdfa415b9728d916b778a52"
+    },
+    {
+      "n": 7,
+      "T": 25,
+      "u": 5,
+      "N": 20000,
+      "seed": 627050050,
+      "ref": 4641,
+      "errors": [
+        4725
+      ],
+      "changed": [
+        230
+      ],
+      "seconds": 1.204,
+      "circuit": "8f2e37aa98f47c78d5925e8be19a3f6d96bd6d6579e7af6de72167931f9853e9"
+    },
+    {
+      "n": 7,
+      "T": 25,
+      "u": 7,
+      "N": 20000,
+      "seed": 627070050,
+      "ref": 7791,
+      "errors": [
+        7891
+      ],
+      "changed": [
+        594
+      ],
+      "seconds": 1.754,
+      "circuit": "75783eb28eab6207e0ad59d5a4eef503c24daff79b8e5e0cae3318c112cc61cf"
+    },
+    {
+      "n": 7,
+      "T": 25,
+      "u": 9,
+      "N": 20000,
+      "seed": 627090050,
+      "ref": 9482,
+      "errors": [
+        9531
+      ],
+      "changed": [
+        1091
+      ],
+      "seconds": 2.431,
+      "circuit": "99fcb15a2d3d330a03ab9e8abf04d74028e0469eee629e35b29c59d0b2c60b19"
+    },
+    {
+      "n": 15,
+      "T": 25,
+      "u": 1,
+      "N": 20000,
+      "seed": 627810050,
+      "ref": 0,
+      "errors": [
+        0
+      ],
+      "changed": [
+        0
+      ],
+      "seconds": 2.502,
+      "circuit": "884a6732a6fadbe1987f72003049c3424b0d6c16c7e641864965354e1a17be0f"
+    },
+    {
+      "n": 15,
+      "T": 25,
+      "u": 3,
+      "N": 20000,
+      "seed": 627830050,
+      "ref": 117,
+      "errors": [
+        135
+      ],
+      "changed": [
+        24
+      ],
+      "seconds": 4.626,
+      "circuit": "5bbf365e5c5ff70eb5234d15525a48dcb66af3f4aa2f924ddcbb902de3c4f7f2"
+    },
+    {
+      "n": 15,
+      "T": 25,
+      "u": 5,
+      "N": 20000,
+      "seed": 627850050,
+      "ref": 1737,
+      "errors": [
+        1884
+      ],
+      "changed": [
+        273
+      ],
+      "seconds": 7.982,
+      "circuit": "2e9731b05c1b98c9463e3b727bae77f25b8f4d03ab97637e106f503bd6615239"
+    },
+    {
+      "n": 15,
+      "T": 25,
+      "u": 7,
+      "N": 20000,
+      "seed": 627870050,
+      "ref": 6512,
+      "errors": [
+        6829
+      ],
+      "changed": [
+        1297
+      ],
+      "seconds": 13.243,
+      "circuit": "ed988ea6c2333131bac3b124bbcb57aedb994fd90756f03d1e4df47addb73549"
+    },
+    {
+      "n": 15,
+      "T": 25,
+      "u": 9,
+      "N": 20000,
+      "seed": 627890050,
+      "ref": 9570,
+      "errors": [
+        9691
+      ],
+      "changed": [
+        3059
+      ],
+      "seconds": 19.898,
+      "circuit": "4ff716b0d6629531024804d7547cae0cb08d8d5e7f8a07a9f035c1c56f56cc91"
+    }
+  ]
+}
