@@ -9,7 +9,6 @@
 \pagestyle{empty}
 \begin{document}
 \centering
-% Figure 1. Panel c comes from make_figures.py.
 \vspace*{\fill}
 \definecolor{readblue}{HTML}{0072B2}
 \definecolor{sendorange}{HTML}{C04F00}
@@ -69,16 +68,85 @@
 \node[letter] at (9.72,0) {c};
 \node[head] at (10.15,0) {Nine bits, three rounds};
 \node[anchor=north west,inner sep=0pt] at (9.63,-.36) {\includegraphics[width=6.39cm]{figures/constant_message}};
-\node[letter] at (0,-5.11) {d};
-\node[head] at (.42,-5.11) {How the minimum costs scale with distance};
-\begin{scope}[shift={(.1,-5.43)}]
+% Same oblique projection in all three views. The seam is at y=1/2.
+\node[letter] at (0,-4.99) {d};
+\node[head] at (.42,-4.99) {Space--time geometry at exponentially small error};
+\node[anchor=east,inner sep=0pt] at (16.02,-4.99) {$T=n,\quad R\le e^{-\kappa n}$};
+\foreach \k/\centre in {1/2.73,2/8.10,3/13.47}{
+  \begin{scope}[shift={(\centre,-7.38)}]
+    \begin{scope}[shift={(-1.75,0)},x={(2.34cm,-.32cm)},y={(1.16cm,.68cm)},z={(0cm,1.42cm)},
+        line join=round,line cap=round,
+        hull/.style={draw=muted!64,line width=.43pt},
+        hidden/.style={draw=muted!51,dash pattern=on 1.5pt off 1.4pt,line width=.4pt}]
+      \ifnum\k=1
+        \fill[readblue!21] (0,0,0)--(1,0,0)--(1,0,1)--(0,0,1)--cycle;
+        \fill[readblue!37] (1,0,0)--(1,1,0)--(1,1,1)--(1,0,1)--cycle;
+        \fill[readblue!11] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+        \foreach \t in {0.125,0.25,...,0.875}{
+          \draw[white,line width=.49pt] (0,0,\t)--(1,0,\t)--(1,1,\t);
+          \draw[white,line width=.49pt] (\t,0,0)--(\t,0,1)--(\t,1,1);
+          \draw[white,line width=.49pt] (0,\t,1)--(1,\t,1)--(1,\t,0);
+        }
+        \foreach \u in {.0625,.1875,...,.9375}{
+          \foreach \v in {.0625,.1875,...,.9375}{
+            \fill[readblue] (\u,0,\v) circle (.73pt);
+            \fill[readblue!85!black] (1,\u,\v) circle (.68pt);
+            \fill[readblue] (\u,\v,1) circle (.66pt);
+          }
+        }
+        \draw[readblue!78!black,line width=.52pt] (0,0,0)--(1,0,0)--(1,1,0)--(1,1,1)--(0,1,1)--(0,0,1)--cycle
+           (0,0,1)--(1,0,1)--(1,1,1) (1,0,1)--(1,0,0);
+        \draw[ink!85,dash pattern=on 1.65pt off 1.35pt,line width=.5pt]
+           (0,.5,1)--(1,.5,1)--(1,.5,0);
+        \draw[axis] (-.12,0,0)--node[midway,rotate=90,anchor=south,inner sep=2pt,font=\sffamily\scriptsize]{Time}(-.12,0,1.05);
+      \else
+        \draw[hidden] (0,0,0)--(0,1,0)--(1,1,0) (0,1,0)--(0,1,1);
+        \draw[hull] (0,0,1)--(0,1,1)--(1,1,1)--(1,1,0);
+        \ifnum\k=2
+          \fill[sendorange!24] (0,.5,0)--(1,.5,0)--(1,.5,1)--(0,.5,1)--cycle;
+          \foreach \u in {.125,.25,...,.875}{
+            \draw[white,line width=.65pt] (\u,.5,0)--(\u,.5,1) (0,.5,\u)--(1,.5,\u);
+          }
+          \foreach \u in {.0625,.1875,...,.9375}{
+            \foreach \v in {.0625,.1875,...,.9375}{
+              \fill[sendorange] (\u-.018,.5,\v-.027)--(\u+.018,.5,\v-.027)--(\u+.018,.5,\v+.027)--(\u-.018,.5,\v+.027)--cycle;
+            }
+          }
+          \draw[sendorange,line width=.8pt] (0,.5,0)--(1,.5,0)--(1,.5,1)--(0,.5,1)--cycle;
+          \fill[muted!6,opacity=.91] (0,0,1)--(1,0,1)--(1,.5,1)--(0,.5,1)--cycle;
+          \draw[sendorange,line width=.85pt] (0,.5,1)--(1,.5,1);
+        \else
+          \fill[deepteal!8] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+          \draw[hidden] (0,.5,1)--(0,.5,0)--(1,.5,0)--(1,.5,1);
+          \draw[hull] (0,0,1)--(0,1,1)--(1,1,1);
+        \fi
+        \draw[hull] (0,0,0)--(1,0,0)--(1,1,0)
+          (0,0,0)--(0,0,1)--(1,0,1)--(1,0,0) (1,0,1)--(1,1,1);
+        \node[font=\sffamily\bfseries\scriptsize,inner sep=0pt,text=ink] at (.5,.77,1) {A};
+        \node[font=\sffamily\bfseries\scriptsize,inner sep=0pt,text=ink] at (.5,.23,1) {B};
+      \fi
+      \ifnum\k=3
+        \draw[deepteal,line width=1.55pt] (0,.5,1)--(1,.5,1);
+        \foreach \u in {.0625,.1875,...,.9375}
+          \filldraw[fill=deepteal,draw=white,line width=.42pt] (\u,.5,1) circle (1.7pt);
+      \fi
+    \end{scope}
+  \end{scope}
+}
+\foreach \x/\col/\lab/\pow in {2.73/readblue/Volume/3,8.10/sendorange/Surface/2,13.47/deepteal/Line/1}{
+ \node[font=\sffamily\bfseries\small,text=\col,inner sep=0pt] at (\x,-8.02) {\lab\enspace\ifnum\pow=1 $\Theta(n)$\else $\Theta(n^\pow)$\fi};
+}
+\node at (2.73,-8.46) {Values per module or raw parity bits};
+\node at (8.10,-8.46) {Total bits with local decoding};
+\node at (13.47,-8.46) {Bits deferred to readout};
+\begin{scope}[shift={(.05,-8.86)},y=.87cm]
 \fill[muted!9] (0,0) rectangle (16.02,-.69);
 \foreach \y in {-.69,-1.39,-2.09,-2.79} \draw[muted!45] (0,\y)--(16.02,\y);
 \node[head] at (.16,-.345) {Stage and error target};
 \node[font=\sffamily\bfseries\footnotesize,text=readblue] at (7.44,-.345) {Values per module};
 \node[font=\sffamily\bfseries\footnotesize] at (10.93,-.345) {Bits, raw parities};
 \node[font=\sffamily\bfseries\footnotesize,text=sendorange] at (14.33,-.345) {Bits, local decoding};
-\node[anchor=west,inner sep=0pt] at (.16,-1.04) {Whole block, fixed $T$ and target};
+\node[anchor=west,inner sep=0pt] at (.16,-1.04) {Whole block, fixed $T$ and $\varepsilon$};
 \node[anchor=west,inner sep=0pt] at (.16,-1.74) {Whole block, $T=n$, error $\le e^{-\kappa n}$};
 \node[anchor=west,inner sep=0pt] at (.16,-2.44) {After readout, $T=n$, error $\le e^{-\kappa n}$};
 \foreach \x/\col in {7.44/readblue,10.93/ink}{
@@ -87,21 +155,20 @@
 \node[font=\small,text=\col] at (\x,-2.44) {$\Theta(n^2)$};}
 \node[font=\small,text=sendorange] at (14.33,-1.04) {$\Theta(1)$};
 \node[font=\small,text=sendorange] at (14.33,-1.74) {$\Theta(n^2)$};
-\node[font=\small,text=sendorange] at (14.33,-2.44) {$\Theta(n)$};
+\node[font=\small,text=deepteal] at (14.33,-2.44) {$\Theta(n)$};
 \end{scope}
 \end{tikzpicture}
 \par\vspace*{\fill}
 \newpage
-% Figure 4. The curves show asymptotic orders, not measured delays.
 \vspace*{\fill}
-\resizebox{.885\linewidth}{!}{%
+\resizebox{.974\linewidth}{!}{%
 % Schematic of the scaling laws in Supplementary Note 6.
 % Each lane is a separate implementation of the same decision.
 \definecolor{delayink}{HTML}{22303A}
 \definecolor{delayguide}{HTML}{92A1AC}
 \definecolor{delaylocal}{HTML}{BF5000}
 \definecolor{delayraw}{HTML}{006DA8}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,text=delayink,
+\begin{tikzpicture}[x=1cm,y=.932cm,font=\sffamily\footnotesize,text=delayink,
   panel/.style={font=\sffamily\bfseries\small,anchor=west,inner sep=0pt},
   head/.style={font=\sffamily\bfseries\footnotesize,inner sep=0pt},
   phase/.style={font=\sffamily\footnotesize,rounded corners=2pt,
@@ -175,7 +242,92 @@
 \node[anchor=west,inner sep=0pt] at (12.92,3.82) {$\Theta(n)$ cycles};
 \node[anchor=west,inner sep=0pt] at (12.92,3.38) {$\Theta(\log n)$ cycles};
 \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}%
+}
+\par\vspace*{\fill}
+\newpage
+\vspace*{\fill}
+\resizebox{.87\linewidth}{!}{%
+\begin{tikzpicture}[x=.62cm,y=.56cm,font=\sffamily\small,
+ xlogic/.style={line width=1.45pt,teal!60!black},
+ zlogic/.style={line width=1.45pt,purple!75!black},
+ seamline/.style={line width=1pt,dashed,black!70}]
+\foreach \s in {0,6.51}{
+ \begin{scope}[xshift=\s cm]
+ \fill[blue!9] (0,0) rectangle (9,5);
+ \ifdim\s pt=0pt
+ \fill[orange!13] (0,2.5) rectangle (9,5);
+ \else
+ \fill[orange!13] (0,0) rectangle (4.5,5);
+ \fi
+ \draw[gray!38,very thin] (0,0) grid (9,5);
+ \draw[gray!65] (0,0) rectangle (9,5);
+ \node at (2.6,3.5) {\bfseries A};
+ \node at (6.5,1.5) {\bfseries B};
+ \draw[zlogic] (.63,0) -- (.63,5);
+ \end{scope}}
+\draw[seamline] (0,2.5) -- (9,2.5);
+\draw[seamline] (15,0) -- (15,5);
+\draw[xlogic] (0,.7) -- (9,.7);
+\draw[xlogic] (0,4.3) -- (9,4.3);
+\draw[zlogic] (18.87,0) -- (18.87,5);
+\node at (4.5,5.78) {\bfseries Each side has a logical $X$};
+\node at (15,5.78) {\bfseries Each side has a logical $Z$};
+\node at (4.5,-.83) {Frame costs $\Theta(n^2)$ bits};
+\node at (15,-.83) {One bit gives the frame};
+\node at (4.5,-1.58) {B can retain the qubit};
+\node at (15,-1.58) {A measures a logical $Z$};
+\draw[xlogic] (2,-2.85) -- (3.2,-2.85);
+\node[anchor=west] at (3.35,-2.85) {Logical $X$};
+\draw[zlogic] (7.1,-2.85) -- (8.3,-2.85);
+\node[anchor=west] at (8.45,-2.85) {Logical $Z$};
+\draw[seamline] (12.25,-2.85) -- (13.45,-2.85);
+\node[anchor=west] at (13.6,-2.85) {Module boundary};
+\end{tikzpicture}%
+}
+\par\vspace*{\fill}
+\newpage
+\vspace*{\fill}
+\resizebox{.98\linewidth}{!}{%
+% Logical X paths in two bands. Profiles and paths are schematic.
+\begin{tikzpicture}[x=.60cm,y=.425cm,font=\sffamily\small,
+ profileline/.style={draw=blue!48!black,line width=.65pt},
+ pathX/.style={draw=teal!60!black,line width=1.15pt,line join=round},
+ cutZ/.style={draw=purple!74!black,line width=1.1pt,densely dashed}]
+\foreach \shift in {0,6.78}{
+ \begin{scope}[xshift=\shift cm]
+ \fill[orange!10] (0,0) rectangle (10,7);
+ \draw[gray!65] (0,0) rectangle (10,7);
+ \node[anchor=east] at (9.82,6.40) {A};
+ \node[anchor=west] at (.18,.58) {A};
+ \end{scope}
+}
+\def\bandsteps{-- ++(2.2,0) -- ++(0,-.8) -- ++(1.9,0) -- ++(0,-.8)
+ -- ++(2,0) -- ++(0,-.8) -- ++(1.7,0) -- ++(0,-.8) -- ++(2.2,0)}
+\fill[blue!10] (0,4.1) \bandsteps -- (10,3.3) -- (7.8,3.3) -- (7.8,4.1)
+ -- (6.1,4.1) -- (6.1,4.9) -- (4.1,4.9) -- (4.1,5.7) -- (2.2,5.7)
+ -- (2.2,6.5) -- (0,6.5) -- cycle;
+\foreach \y in {4.1,6.5}{\draw[profileline] (0,\y) \bandsteps;}
+\foreach \y in {4.32,5.30,6.28}{\draw[pathX] (0,\y) \bandsteps;}
+\draw[cutZ] (5.2,0) -- (5.2,7);
+
+\node at (5,7.84) {\bfseries A wide band can bend};
+\node at (5,-.83) {Disjoint paths in B follow the steps};
+\begin{scope}[xshift=6.78cm]
+ \fill[blue!10] (0,6.5) \bandsteps -- (10,2.5) -- (0,2.5) -- cycle;
+ \draw[profileline] (0,6.5) \bandsteps;
+ \draw[profileline] (0,2.5) -- (10,2.5);
+ \draw[pathX] (0,6.1) \bandsteps;
+ \draw[cutZ] (8.86,0) -- (8.86,7);
+ 
+ \node at (5,7.84) {\bfseries A narrow exit limits recovery};
+ \node at (5,-.83) {Every path in B must pass the pinch};
+\end{scope}
+\draw[pathX] (3,-2.04) -- (4.1,-2.04);
+\node[anchor=west] at (4.24,-2.04) {Logical $X$ in B};
+\draw[cutZ] (9.2,-2.04) -- (10.3,-2.04);
+\node[anchor=west] at (10.45,-2.04) {Logical $Z$ with minimum weight in B};
+\end{tikzpicture}%
 }
 \par\vspace*{\fill}
 \end{document}

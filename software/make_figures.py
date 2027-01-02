@@ -1,264 +1,147 @@
-"""Draw the article figures from the numerical extracts and paired calibration intervals."""
+"""Generate the numerical figures from the bundled records."""
 import argparse
-import gzip
 import json
-import os
+import subprocess
+import sys
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+COMPRESSION = HERE/'interface/compression/results.json'
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.ticker import NullFormatter
+from matplotlib.ticker import NullLocator
 from matplotlib.patches import Rectangle, FancyArrowPatch, Circle
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-DATA = HERE/'data'
-COL = ['#222222', '#0072B2', '#D55E00', '#009E73', '#CC79A7', '#757575', '#56B4E9']
-MARK = ['o', 's', '^', 'D', 'v', 'P', 'x']
-NAMES = {'global':'Global', 'bell':'Full strip', 'half':'Half strip', 'owner':'Single owner',
-         'one':'One bit', 'zero':'Silence', 'r1.0':'Full strip', 'r0.5':'Half strip',
-         'r0.25':'Quarter strip', 'rho25':'Quarter strip', 'rho50':'Half strip',
-         'rho100':'Full strip', 'flag':'Flag', 'vote':'Vote', 'raw1':'Raw bit'}
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.titlesize':9,
                      'axes.labelsize':8,'legend.fontsize':6.7,'xtick.labelsize':7,
                      'ytick.labelsize':7,'axes.spines.top':False,'axes.spines.right':False,
                      'axes.linewidth':.6,'lines.linewidth':1.25,'pdf.fonttype':42})
 
-def read(name):
-    with gzip.open(DATA/(name+'.json.gz'),'rt',encoding='utf8') as src:
-        return json.load(src)
-
-def panels(titles):
-    rows = len(titles)//2
-    fig, axes = plt.subplots(rows,2,figsize=(7.05,2.42*rows),layout='constrained')
-    for i,(ax,title) in enumerate(zip(axes.flat,titles)):
-        ax.set_title(title,loc='left',pad=6)
-        ax.text(-.16,1.035,'abcdef'[i],transform=ax.transAxes,fontweight='bold',fontsize=11)
-        ax.grid(axis='y',color='#e0e0e0',lw=.5)
-        ax.set_axisbelow(True)
-    return fig, axes.flatten()
-
 def save(fig,out,name):
-    if name in ('fig5_hardware','extended_soft_loss','fig5b_kunlun_ibm_virtual_bipartition') and not include_archive:
-        plt.close(fig)
-        return
     fig.savefig(out/(name+'.pdf'),metadata={'CreationDate':None,'ModDate':None})
     plt.close(fig)
 
-def curve(ax,x,rows,key='risk',ci='wilson95',style=0,label=None,ls='-',log=False,zero_dx=0):
-    y=np.array([r[key] for r in rows])
-    lo,hi=np.array([r[ci] for r in rows]).T
-    color=COL[style]
-    ax.plot(x,np.where(y>0,y,np.nan) if log else y,ls=ls,color=color,
-            marker=MARK[style],ms=2.7,label=label)
-    ax.fill_between(x,np.maximum(lo,1e-8) if log else lo,hi,color=color,alpha=.13,lw=0,
-                    where=y>0 if log else None)
-    if log:
-        z=y==0
-        from matplotlib.transforms import ScaledTranslation
-        # Separate coincident upper limits in display points, leaving the data unchanged.
-        offset=ScaledTranslation(zero_dx/72,0,ax.figure.dpi_scale_trans)
-        ax.scatter(np.asarray(x)[z],hi[z],marker='v',facecolors='none',edgecolors=color,
-                   s=19,transform=ax.transData+offset)
-        ax.set_yscale('log')
+# Size text in points at the source width of 508 pt. Both figures are set
+# to the same width in the article and Supplementary Information.
+INK = '#22303A'
+MUTED = '#50616E'
+BLUE, ORANGE, TEAL, PURPLE = '#0072B2', '#BF5000', '#00755E', '#79599F'
+PALETTE = [INK, BLUE, ORANGE, TEAL, '#CC79A7', '#777F85', '#56B4E9']
+MARK = ['o', 's', '^', 'D', 'v', 'P', 'x']
+PLOT_STYLE = {'font.family':'DejaVu Sans', 'font.size':9, 'text.color':INK,
+              'axes.labelcolor':INK, 'axes.edgecolor':INK, 'axes.labelsize':9,
+              'axes.spines.top':False, 'axes.spines.right':False, 'axes.linewidth':.65,
+              'xtick.labelsize':8.3, 'ytick.labelsize':8.3,
+              'xtick.color':INK, 'ytick.color':INK,
+              'xtick.major.size':3, 'ytick.major.size':3,
+              'xtick.major.width':.65, 'ytick.major.width':.65,
+              'lines.linewidth':1.35, 'legend.fontsize':8, 'pdf.fonttype':42}
 
-def legend(ax,**opts):
-    ax.legend(frameon=False,handlelength=1.6,**opts)
-
-def planar(out):
-    pts=read('planar_2d')['points']
-    fig,axs=panels(['5% noise, all blocks','5% noise, 90% retained',
-                    'Full strip, all blocks','Half strip, all blocks'])
-    for ax,alpha in zip(axs[:2],('100','90')):
-        block=sorted((r for r in pts if r['p_code']==500),key=lambda r:r['n'])
-        for i,k in enumerate(('global','r1.0','r0.5','r0.25')):
-            curve(ax,[r['n'] for r in block],[r['methods'][k]['alpha'][alpha] for r in block],
-                  style=i,label=NAMES[k],log=True,zero_dx=(-5,5,0,0)[i])
-        ax.set(xlabel='Patch side, n',ylabel='Logical risk')
-    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',
-               ncol=4,frameon=False,handlelength=1.6)
-    for ax,k in zip(axs[2:],('r1.0','r0.5')):
-        for i,n in enumerate((9,17,25,33)):
-            block=sorted((r for r in pts if r['n']==n and r['in_1B']),key=lambda r:r['p'])
-            if block:
-                curve(ax,[100*r['p'] for r in block],[r['methods'][k]['alpha']['100'] for r in block],
-                      style=i,label=f'n = {n}')
-        ax.set(xlabel='Bit-flip probability (%)',ylabel='Logical risk');legend(ax)
-    save(fig,out,'fig1_area_law_2d_scale')
-
-def erasures(out):
-    pts=read('erasures_3L2')['points']
-    fig,axs=panels(['Full strip, all blocks','Quarter strip, all blocks',
-                    'Quarter strip, 90% retained','Maximum message length'])
-    for ax,k,alpha in zip(axs[:3],('global','rho25','rho25'),('100','100','90')):
-        for i,n in enumerate((9,15,25,41,65)):
-            data=sorted((r for r in pts if r['n']==n),key=lambda r:r['t'])
-            curve(ax,[r['t'] for r in data],[r['methods'][k]['alpha'][alpha] for r in data],
-                  'posterior_risk','posterior_risk_interval95',i,f'n = {n}')
-        ax.axvline(.5,lw=.75,ls=':',color='#555555')
-        ax.set(xlim=(.29,.601) if alpha=='90' else (.42,.56),ylim=(-.012,.515),
-               xlabel='Erasure probability',ylabel='Logical risk')
-    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',
-               ncol=5,frameon=False,handlelength=1.6,title='Patch size in panels a–c',title_fontsize=7.4)
-    ax=axs[3];rows=sorted((r for r in pts if r['t_code']==300),key=lambda r:r['n'])
-    for i,k in enumerate(('global','rho100','rho50','rho25')):
-        ax.plot([r['n'] for r in rows],[r['methods'][k]['bits']['max'] for r in rows],
-                color=COL[i],marker=MARK[i],ms=3,label=NAMES[k])
-    ax.set(xlabel='Patch side, n',ylabel='Bits per block',yscale='log')
-    legend(ax,ncol=2,loc='upper center',bbox_to_anchor=(.5,-.26),columnspacing=1.25)
-    save(fig,out,'fig2_erasures_3L2_scale')
-
-def circuit(out):
-    pts=read('circuit_2p1d')['points']
-    fig,axs=panels(['0.5% link noise','2.5% link noise',
-                    'Message length','Decoding time, 90% retained'])
-    for j,ax in enumerate(axs):
-        mult=5 if j==1 else 1
-        rows=sorted((r for r in pts if r['schedule']=='distance' and r['mult']==mult and
-                     r['p_code']==5),key=lambda r:r['d'])
-        x=[r['d'] for r in rows]
-        for i,k in enumerate(('global','bell','half','owner')):
-            if k not in rows[0]['methods']:
-                continue
-            vals=[r['methods'][k] for r in rows]
-            if j<2:
-                for alpha,ls in [('100','-'),('90','--')]:
-                    curve(ax,x,[v['alpha'][alpha] for v in vals],style=i,
-                          label=('Single owner (a, c, d)' if k=='owner' else NAMES[k]) if alpha=='100' else None,
-                          ls=ls,log=True)
-            else:
-                if j==2: y=[v['bits'] for v in vals]
-                else:
-                    times=[v['alpha']['90']['latency'] for v in vals]
-                    y=[t['median_us'] for t in times]
-                    ax.fill_between(x,y,[t['p95_us'] for t in times],color=COL[i],alpha=.10,lw=0)
-                ax.plot(x,y,marker=MARK[i],ms=3,color=COL[i],label=NAMES[k])
-        ax.set(xticks=x,xlabel='Code distance, d = T',
-               ylabel=('Logical risk','Logical risk','Bits per block','Time per shot (µs)')[j],yscale='log')
-    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',
-               ncol=4,frameon=False,handlelength=1.6)
-    save(fig,out,'fig4_2p1d_stim_modular')
-
-def comb(out):
-    data=read('comb_exact_dp');group=data['homogeneous']['1/10'];rows=group['rows']
-    fig,axs=panels(['Uniform noise, 90% retained','Communication at 90% retention',
-                    'Reliable leaf, fixed background','Reliable leaf, near-fair background'])
-    x=sorted(map(int,rows))
-    for i,k in enumerate(('zero','flag','joint')):
-        axs[0].plot(x,[rows[str(w)]['modes'][k]['90']['minus_log_per_w'] for w in x],
-                    color=COL[i],label=('Silence','Typicality bit','Joint')[i])
-    legend(axs[0]);axs[0].set_xlabel('Rungs, w')
-    from plot_inputs import extension_data
-    _, reverse = extension_data()
-    h = float(reverse['h'])
-    ax = axs[1]
-    by_budget = {r['b']: r for r in reverse['results'] if r['w'] == 200}
-    budgets = sorted(by_budget)
-    rates = np.array(budgets)/(200*h)
-    for i,w in enumerate((16,64,200)):
-        row = rows[str(w)]
-        bs = sorted(set(row['normalized_grid'].values()))
-        if w == 200:
-            xs, ys = rates, [float(by_budget[b]['forward']['90']['exponent']) for b in budgets]
-        else:
-            xs = np.array(bs)/(w*h)
-            ys = [row['budgets'][str(b)]['results']['90']['minus_log_per_w'] for b in bs]
-        ax.step(xs, ys, where='post', color=COL[i], label=f'One way, {w}')
-    ax.step(rates,[float(by_budget[b]['reverse']['90']['exponent']) for b in budgets],
-            where='post',color=COL[3],lw=1.6,label='Two rounds, 200')
-    ax.plot(rates[1:],[float(by_budget[b]['upper_one_way_effective']) for b in budgets[1:]],
-            ':',color=COL[5],label='One-way ceiling')
-    ax.axvline(float(reverse['normalized_reverse_rate']), color='#777777',ls='--',lw=.7)
-    ax.set(xlabel='Bits per rung / rung entropy', xlim=(-.025,1.16))
-    fig.set_size_inches(7.05,5.5)
-    legend(ax,ncol=3,loc='upper center',bbox_to_anchor=(.5,-.24),fontsize=6.35,columnspacing=.78,handletextpad=.36)
-    for ax,group in zip(axs[2:],('fixed','near_fair')):
-        rr=data['heterogeneous'][group];ws=sorted(map(int,rr))
-        for i,k in enumerate(('zero','one','joint')):
-            for a,ls in [('100','-'),('90','--')]:
-                ax.plot(ws,[rr[str(w)][k][a]['minus_log_per_w'] for w in ws],ls,
-                        color=COL[i],label=('Silence','One bit','Joint')[i] if a=='100' else None,
-                        zorder=4 if i==1 else 2,lw=.95 if i==1 else 1.45,
-                        marker='s' if i==1 else None,markevery=24,ms=2.4)
-        ax.set_xlabel('Rungs, w')
-    legend(axs[2],loc='center right',bbox_to_anchor=(1,.33))
-    for ax in axs:ax.set_ylabel('−ln(risk) / w')
-    save(fig,out,'fig3_comb_exact_dp')
-
+def panel(fig, x, y, w, h, tag_x, tag_y, tag, title, grid='y'):
+    width, height = fig.get_size_inches()*72
+    ax = fig.add_axes((x/width, y/height, w/width, h/height))
+    fig.text(tag_x/width, tag_y/height, tag, fontsize=11.6, weight='bold', va='center')
+    fig.text((tag_x+18)/width, tag_y/height, title, fontsize=9.7, weight='bold', va='center')
+    ax.set_axisbelow(True)
+    if grid:
+        ax.grid(axis=grid, color='#D3DDE2', lw=.55)
+    return ax
 
 def compression_bars(ax, raw, bits):
     """Mean length for fitted arithmetic coding, fixed lengths for the two other reports."""
-    d=json.loads((HERE/'interface/compression/results.json').read_bytes())['confirmation']
+    d=json.loads(COMPRESSION.read_bytes())['confirmation']
     assert d['blocks']==375424 and d['lossless_packets_checked']==3*d['blocks']
     avg=d['arithmetic']['payload']['sum']/d['blocks']
     assert round(avg,2)==485.75 and round(100*(1-bits/avg),2)==60.27
     assert all(avg<d[key]['payload']['mean'] for key in ['coordinates','combinatorial'])
-    ax.grid(False)
-    for y,x,title,colour in [(2,raw,'Raw inputs, fixed',COL[1]),(1,avg,'Lossless, mean','#00755E'),
-                             (0,bits,'Contacts, fixed',COL[2])]:
-        ax.barh(y,x,height=.25,color=colour)
-        ax.text(32,y+.20,title,ha='left',va='bottom',fontsize=7.5)
+    for y,x,title,colour in [(2,raw,'Raw inputs, fixed',BLUE),(1,avg,'Lossless, mean',TEAL),
+                             (0,bits,'Contacts, fixed',ORANGE)]:
+        ax.barh(y,x,height=.28,color=colour)
+        ax.text(40,y+.22,title,ha='left',va='bottom',fontsize=8.8)
         label=f'{x:,.2f}' if y==1 else f'{x:,}'
-        ax.text(x+85,y,label,ha='left',va='center',color=colour,fontsize=7.55)
-    ax.set(yticks=[],xlim=(0,4110),ylim=(-.41,2.77),xticks=[0,1000,2000,3000],
+        ax.text(x+90,y,label,ha='left',va='center',color=colour,fontsize=8.6,weight='bold')
+    ax.set(yticks=[],xlim=(0,4320),ylim=(-.43,2.77),xticks=[0,1000,2000,3000],
            xticklabels=['0','1,000','2,000','3,000'],xlabel='Payload (bits)')
-    ax.tick_params(axis='x',labelsize=6.7)
+    ax.tick_params(axis='x',labelsize=7.9)
 
+def comparison_panel(fig, study):
+    """Compare two packet lengths on the same blocks at n = T = 31."""
+    # At three rounds the preprint reports the two minima in Table XIV.
+    early = study[31,3]
+    for equal, key in ((True,(5,5)), (False,(3,5))):
+        feasible=[r for (l,w),r in early.items() if (w==l)==equal and r['cp_hi']<=.01]
+        best=min(feasible,key=lambda r:(r['bits'],r['Q_per_side']))
+        assert best==early[key]
+        assert all(r['cp_lo']>.01 for (l,w),r in early.items()
+                   if (l==w)==equal and r['bits']<best['bits'])
+    rows = study[31,31]
+    # Index the records by reported width L, then local width W.
+    indices = [(6,6),(6,7),(6,8),(6,11),(7,7),(7,8)]
+    data = [rows[p] for p in indices]
+    assert [(r['bits'],r['errors']) for r in data] == [
+        (161,1054),(161,444),(161,359),(161,340),(193,382),(193,185)]
+    assert all(r['N']==50000 and r['global_errors']==0 and r['global_hi']<.000257
+               and r['Q_per_side']==32*(15*(r['W']-1)+r['L']-1) for r in data)
+    assert rows[6,6]['cp_lo']>.01>rows[6,8]['cp_hi']
+    assert rows[6,7]['cp_lo']<.01<rows[6,7]['cp_hi']
+    assert rows[6,8]['cp_lo']>rows[7,8]['cp_hi']
+    assert (rows[6,8]['F_only_wrong'],rows[6,8]['W_only_wrong_vs_F'])==(741,46)
+    for equal, widths in ((True,(7,7)), (False,(6,8))):
+        ok = [r for (l,w),r in rows.items() if (w==l)==equal and r['cp_hi']<=.01]
+        assert min(ok,key=lambda r:(r['bits'],r['Q_per_side']))==rows[widths]
+    assert all(r['cp_lo']>.01 for (l,w),r in rows.items()
+               if r['bits'] < (193 if l==w else 161))
 
-def resource_panel(ax, study):
-    """Smallest tested packet, then fewest detector inputs, at a common risk target."""
-    ax.set(xlim=(0,100), ylim=(0,100))
+    ax = fig.add_axes([0,0,1,114/514],xlim=(0,508),ylim=(0,114))
     ax.set_axis_off()
-    def label(x,y,s,ha='left',size=7.6,weight='normal'):
-        ax.text(x,y,s,ha=ha,va='center',fontsize=size,fontweight=weight,color='#191919')
-    label(.15,92,'f',size=11,weight='bold')
-    label(6,92,'Resources at 1% risk, n = 31',size=9)
-    label(99,92,'Bar lengths relative to equal width at each duration','right',7.5)
-    for x,title in [(4,'Rounds'),(15.2,'Width rule'),(26.8,r'($W$, $L$)'),(40,'Bits sent'),
-                    (59,'Queries per module'),(79,r'Time ($\mu$s)'),(95,'Error (%)')]:
-        label(x,73,title,'center',7.6,'bold')
-    for y in (64,34,4):
-        ax.axhline(y,color='#a8a8a8',lw=.55)
-    for t,y in [(3,49),(31,19)]:
-        rows = study[31,t]
-        selected=[]
-        for equal in (True,False):
-            feasible = [r for (l,w),r in rows.items() if (l==w)==equal and r['cp_hi']<=.01]
-            selected.append(min(feasible,key=lambda r:(r['bits'],r['Q_per_side'])))
-        base=selected[0]
-        assert all(r['cp_lo']>.01 for (l,w),r in rows.items() if (l==w and r['bits']<base['bits']) or r['bits']<selected[1]['bits'])
-        assert [(r['L'],r['W']) for r in selected] == {3:[(5,5),(3,5)],31:[(7,7),(6,8)]}[t]
-        label(4,y,str(t),'center',8.3,'bold')
-        for j,(r,method,color) in enumerate(zip(selected,['Equal width','Wider local strip'],[COL[2],COL[3]])):
-            pos = y + (6.6 if j==0 else -6.6)
-            label(9.1,pos,method,size=7.2)
-            label(26.8,pos,f"({r['W']}, {r['L']})",'center')
-            for x,key in [(31.6,'bits'),(50.6,'Q_per_side'),(70.6,'median_us')]:
-                ax.barh(pos,10*r[key]/base[key],height=6.1,left=x,color=color,lw=0)
-                val = f"{r[key]:#.2g}".rstrip(".") if key=='median_us' else f"{r[key]:,}"
-                label(x+16.8,pos,val,'right')
-            label(95,pos,f"{100*r['risk']:.2g}",'center')
+    def label(x,y,s,ha='center',size=8.35,weight='normal',color=INK):
+        ax.text(x,y,s,ha=ha,va='center',fontsize=size,fontweight=weight,color=color)
+    label(4,104,'f','left',11.6,'bold')
+    label(22,104,'Local processing and message length, 31 rounds','left',9.7,'bold')
+    label(503,104,'Global matching gave 0 errors in 50,000 blocks','right',8.0,color=MUTED)
+    ax.axhspan(78,94,color='#EEF3F6',lw=0)
+    for x,s in [(25,'Bits sent'),(81,r'Reported $L$'),(141,r'Local $W$'),(197,'Queries'),
+                (253,r'CPU ($\mu$s)'),(312,'Error (%)')]:
+        label(x,86,s,size=8.35,weight='bold')
+    # Horizontal uncertainty intervals use a common linear scale in per cent.
+    left,scale=355,58
+    for value,caption in [(0,'0'),(1,'1% target'),(2,'2%')]:
+        x=left+value*scale
+        label(x,86,caption,size=8.2,color=INK if value==1 else MUTED)
+        ax.plot([x,x],[3,78],color='#617783' if value==1 else '#D3DEE2',
+                lw=.7,ls=(0,(3,2)) if value==1 else '-')
+    for y in [78,29,3]:
+        ax.axhline(y,color='#AEBEC6',lw=.7)
+    for y,r in zip((71.5,59.5,47.5,35.5,22.5,9.5),data):
+        l,w=r['L'],r['W']
+        style=2 if l==w else 3
+        col=PALETTE[style]
+        label(25,y,str(r['bits']),weight='bold')
+        label(81,y,str(l))
+        label(141,y,str(w))
+        label(197,y,f"{r['Q_per_side']:,}")
+        label(253,y,f"{r['median_us']:.1f}")
+        label(312,y,f"{100*r['risk']:.3f}",color=col,weight='bold')
+        low,est,high=[100*r[k] for k in ('cp_lo','risk','cp_hi')]
+        assert 0<=low<=est<=high<=2.5
+        ax.errorbar(left+scale*est,y,xerr=[[scale*(est-low)],[scale*(high-est)]],
+                    fmt=MARK[style],color=col,ms=4.3,elinewidth=1,capsize=2,mew=.9)
 
+@plt.rc_context(PLOT_STYLE)
 def certified_circuit(out):
-    from plot_inputs import extension_data
+    """Article Fig. 2 and preprint Fig. 4. Compare local width and report length."""
+    from plot_inputs import extension_data, studies
     from matplotlib.lines import Line2D
     from matplotlib.transforms import offset_copy
     circuit, _ = extension_data()
-    fig=plt.figure(figsize=(7.05,8.09))
-    pair=fig.add_gridspec(1,2,left=.083,right=.978,bottom=.781,top=.957,wspace=.275)
-    three=fig.add_gridspec(1,3,left=.083,right=.978,bottom=.457,top=.636,wspace=.39)
-    risk,size=[fig.add_subplot(cell) for cell in pair]
-    sweep,cost,budget=[fig.add_subplot(cell) for cell in three]
-    axes=(risk,size,sweep,cost,budget)
-    titles=['Logical errors, n = T','Message size',
-            'Same decision, n = T = 31','Nine bits, n = 31','Suppression, n = T = 31']
-    for ax,letter,title in zip(axes,'abcde',titles):
-        ax.set_title(title,loc='left',pad=8,fontsize=8.3 if ax in axes[2:] else 9)
-        ax.annotate(letter,(0,1),xycoords='axes fraction',xytext=(-33,8),textcoords='offset points',
-                    fontweight='bold',fontsize=11,annotation_clip=False)
-        ax.grid(axis='y',color='#e0e0e0',lw=.5)
-        ax.set_axisbelow(True)
+    fig=plt.figure(figsize=(508/72,514/72))
+    risk=panel(fig,44,356,197,130,4,503,'a','Full strip and global matching')
+    size=panel(fig,303,356,194,130,259,503,'b','Message size')
+    sweep=panel(fig,18,155,135,109,4,282,'c','Same decision, 31 rounds',grid=None)
+    cost=panel(fig,204,155,119,109,174,282,'d','Nine bits, three rounds')
+    budget=panel(fig,375,155,122,109,348,282,'e','Suppression, 31 rounds')
     methods = ('Certified Strip','Global unit','Global DEM')
     n = np.array([3,5,7,9,11])
     styles = (2,1,0)  # Full strip, global with unit weights, global with model weights
@@ -271,70 +154,43 @@ def certified_circuit(out):
             y = np.array([r['risk'] for r in rows])
             lo, hi = np.array([r['wilson95'] for r in rows]).T
             ok = y>0
-            risk.plot(x,np.where(ok,y,np.nan),'-' if j==0 else '--',color=COL[style],lw=1)
+            risk.plot(x,np.where(ok,y,np.nan),'-' if j==0 else '--',color=PALETTE[style],lw=1)
             risk.errorbar(x[ok],y[ok],yerr=[y[ok]-lo[ok],hi[ok]-y[ok]],ls='none',
-                          marker=MARK[style],color=COL[style],ms=3,capsize=1.3,lw=.75)
+                          marker=MARK[style],color=PALETTE[style],ms=3.75,capsize=1.6,lw=.85)
             for distance,limit in zip(n[~ok],hi[~ok]):
                 # Horizontal offsets in points keep zero-count limits clear of control-X bars.
                 offset = {('Global DEM',9):-8, ('Global unit',11):-6, ('Global DEM',11):11}
                 trans = offset_copy(risk.transData,fig=fig,x=offset[method,distance],units='points')
-                risk.plot(distance,limit,ls='none',marker='v',mfc='none',mec=COL[style],
-                          ms=4.15,transform=trans)
-    handles = [Line2D([],[],ls='none',color=COL[i],marker=MARK[i],ms=3.8,label=m)
+                risk.plot(distance,limit,ls='none',marker='v',mfc='none',mec=PALETTE[style],
+                          ms=4.55,transform=trans)
+    handles = [Line2D([],[],ls='none',color=PALETTE[i],marker=MARK[i],ms=4.5,label=m)
                for i,m in zip(styles,('Full strip','Global (unit)','Global (model)'))]
-    risk.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,-.294),ncol=3,
-                handlelength=.85,columnspacing=.95,handletextpad=.35,frameon=False,fontsize=6.8)
+    risk.legend(handles=handles,loc='upper center',bbox_to_anchor=(.495,-.255),ncol=3,
+                handlelength=.85,columnspacing=.95,handletextpad=.35,frameon=False,fontsize=8.05)
     risk.add_artist(risk.get_legend())
     risk.legend(handles=[Line2D([],[],color='#42484D',ls=ls,lw=1.1,label=label)
-                         for ls,label in [('-','Depolarizing'),('--','Control X')]],
-                loc='lower left',ncol=1,frameon=False,borderpad=.3,fontsize=6.6)
-    risk.set(yscale='log',xlim=(2.13,12.11),xlabel='Code distance, n = T',ylabel='Logical risk',xticks=n)
+                         for ls,label in [('-','Depolarizing'),('--','Control X (XI)')]],
+                loc='lower left',ncol=1,frameon=False,borderpad=.3,fontsize=8.05)
+    risk.set(yscale='log',xlim=(2.13,12.11),xlabel='Code distance, n = T',ylabel='Error probability',xticks=n)
     cells = sorted((r for r in circuit['results'] if r['decoder']==methods[0] and
                     r['scenario']=='depolarizing'),key=lambda r:r['n'])
     for key,i,label in [('raw_alice_bits',1,'Raw record'),('packet_bits',2,'Boundary message')]:
-        size.plot(n,[r[key] for r in cells],color=COL[i],marker=MARK[i],ms=3.2,label=label)
+        size.plot(n,[r[key] for r in cells],color=PALETTE[i],marker=MARK[i],ms=4.05,label=label)
     for r in (cells[0],cells[-1]):
         size.annotate(f"{r['compression']:.2f}×",(r['n'],r['packet_bits']),
-                      xytext=(0,-8),textcoords='offset points',ha='center',va='top',
-                      color=COL[2],fontsize=7.2)
+                      xytext=(7 if r['n']==3 else -5,-7),textcoords='offset points',ha='center',va='top',
+                      color=ORANGE,fontsize=8.65)
     size.set(yscale='log',ylim=(3.05,1250),xticks=n,xlim=(2.4,11.6),
              xlabel='Code distance, n = T',ylabel='Bits per block')
-    legend(size,loc='upper center',bbox_to_anchor=(.5,-.294),ncol=2,columnspacing=1.1,fontsize=6.8)
-    from plot_inputs import studies
-    first, _, second, widths = studies()
-    # The worked example in Fig. 1 counts inputs per side and actual transmitted bits.
-    example = second[9,3][3,5]
-    assert example['Q_per_side'] == ((9-1)//2*(5-1)+(3-1))*(3+1) == 72
-    assert example['bits'] == (3-1)*(3+1)+1 == 9
-    mini,small=plt.subplots(figsize=(2.43,1.71))
-    mini.subplots_adjust(left=.19,right=.965,bottom=.248,top=.982)
-    small.grid(axis='y',color='#e0e0e0',lw=.45)
-    small.set_axisbelow(True)
-    x = [n for n,t in first if t == 3]
-    assert x == [5,7,9,11,15,21,31]
-    assert [(second[d,3][3,d]['Q_per_side'], first[d,3][1]['bits'])
-            for d in (5,31)] == [(40,9),(1808,9)]
-    for key, col, marker in [('old','#344653','^'),('new',COL[1],'s')]:
-        vals = [first[n,3][1] for n in x]
-        y,lo,hi = [100*np.array([a[key+'_'+k] for a in vals]) for k in
-                   ('risk','wilson95_low','wilson95_high')]
-        small.errorbar(x,y,yerr=[y-lo,hi-y],color=col,marker=marker,
-                       ms=3.4,capsize=1.65,elinewidth=.75,lw=1.15)
-    small.set(xlabel='Code distance, n',ylabel='Logical error (%)',xticks=[5,9,15,21,31],
-              xlim=(3.8,32.3),ylim=(0,4.28),yticks=range(5))
-    small.set_xlabel('Code distance, n',labelpad=1.6)
-    small.set_ylabel('Logical error (%)',labelpad=1.8)
-    small.tick_params(pad=2)
-    small.axhline(1,color='#696969',lw=.8,ls=(0,(4,3)),zorder=1.65)
-    small.text(6.05,3.38,'Three columns',color='#344653',ha='left',va='center',fontsize=7.75)
-    small.text(30.8,1.51,'Full width',color=COL[1],ha='right',va='center',fontsize=7.75)
-    assert np.isclose(y.min(),.74) and np.isclose(y.max(),.866)
-    save(mini,out,'constant_message')
+    size.legend(frameon=False,loc='upper center',bbox_to_anchor=(.5,-.255),ncol=2,columnspacing=1.25,fontsize=8.05,handlelength=1.6)
+    _, _, second, widths = studies()
+
     # Same strip, graph representatives and tie rule in both implementations.
     raw=(15+1)*6*32
     contact=6*32+1
     row=second[31,31][7,7]
     assert raw==row['Q_per_side']==3072 and contact==row['bits']==193
+
     compression_bars(sweep,raw,contact)
     cost.axhline(1,color='#626262',lw=.8,ls=(0,(4,3)))
     for w in (3,4,5,6,7,8,9,31):
@@ -342,26 +198,25 @@ def certified_circuit(out):
         ms=r['median_us']
         y,lo,hi=[100*r[v] for v in ('risk','cp_lo','cp_hi')]
         i={3:2,5:3,31:1}.get(w,5)
-        cost.errorbar(ms,y,yerr=[[y-lo],[hi-y]],color=COL[i],marker=MARK[i],
-                      ms=3.8 if i!=5 else 2.6,elinewidth=.8,capsize=1.6)
-        labels={3:(2.48,3.72),5:(3.45,2.36),31:(10.20,2.38)}
+        cost.errorbar(ms,y,yerr=[[y-lo],[hi-y]],color=PALETTE[i],marker=MARK[i],
+                      ms=4.45 if i!=5 else 2.55,elinewidth=.8,capsize=1.6 if i!=5 else 1.15)
+        labels={3:(2.66,3.72),5:(3.12,2.32),31:(10.50,2.32)}
         if w in labels:
             cost.annotate(f'W = {w}', (ms,hi if w!=3 else y),xytext=labels[w],
-                          ha='center',va='center',fontsize=7.1,
+                          ha='center',va='center',fontsize=8.45,
                           arrowprops=dict(arrowstyle='-',lw=.55,color='#505050',shrinkB=2))
     cost.set(xscale='log',xlim=(.91,19),ylim=(0,4.3),yticks=range(5),
              xlabel=r'Time per block ($\mu$s)',ylabel='Logical error (%)')
     cost.set_xticks([1,2,4,8,16],['1','2','4','8','16'])
-    cost.xaxis.set_minor_formatter(NullFormatter())
-    # The 161-bit comparison in the Article comes from these two prespecified curves.
+    cost.xaxis.set_minor_locator(NullLocator())
+    # Panel e fixes the extra width at five. Panel f varies local width and report length.
     assert [(second[31,31][6,w]['bits'],second[31,31][6,w]['errors']) for w in (6,11)]==[(161,1054),(161,340)]
     assert second[31,31][6,6]['cp_lo'] > .01 > second[31,31][6,11]['cp_hi']
-    # The same eight tested messages for both decoders. A decreasing
-    # transform reverses the lower and upper simultaneous risk limits.
+    # The negative logarithm reverses the bounds of each interval.
     budget.set(xlim=(.62,8.6),ylim=(0,9.6),xticks=[1,2,4,6,8],yticks=range(0,10,2),
                xlabel=r'Bits per round, $b/T$',ylabel=r'$-\ln R$')
     budget.axhline(np.log(100),color='#626262',lw=.8,ls=(0,(4,3)))
-    budget.text(8.43,np.log(100)-.32,'1% risk',ha='right',va='top',fontsize=6.5,color='#505050')
+    budget.text(8.43,np.log(100)-.98,'1% risk',ha='right',va='top',fontsize=7.85,color='#505050')
     for rule,label,style in [('F','Equal width',2),('+','Wider local strip',3)]:
         rows=widths.rule(second[31,31],rule)
         assert [r['L'] for r in rows]==list(range(2,10))
@@ -374,464 +229,408 @@ def certified_circuit(out):
         assert lo.min()>0 and hi.max()<budget.get_ylim()[1]
         if rule=='+':
             assert (rows[0]['errors'],rows[-1]['errors'])==(13699,21)
-        budget.errorbar(x,y,yerr=[y-lo,hi-y],color=COL[style],marker=MARK[style],
-                        ms=3.2,capsize=1.65,elinewidth=.8,label=label)
+        budget.errorbar(x,y,yerr=[y-lo,hi-y],color=PALETTE[style],marker=MARK[style],
+                        ms=4.05,capsize=1.65,elinewidth=.8,label=label)
     # Six reported columns put the two curves on opposite sides of the target.
     x161 = second[31,31][6,6]["bits"]/31
     budget.plot([x161,x161],[2.25,-np.log(second[31,31][6,11]["risk"])],
                 color='#666666',lw=.75,ls=':',zorder=1)
-    budget.text(x161,1.4,'161 bits',ha='center',va='center',fontsize=6.6,color='#414141')
-    budget.legend(loc='upper left',frameon=False,handlelength=.95,handletextpad=.35,borderpad=0,fontsize=6.7)
-    resource_panel(fig.add_axes([.012,.222,.976,.17]),second)
-    from plot_inputs import long_study
-    rows,grid,_,_=long_study()
-    # The out-of-sample risks and the packet series share the same n and W rule.
-    g=fig.add_axes([.081,.055,.409,.112])
-    h=fig.add_axes([.567,.055,.414,.112])
-    for left,tag,title in [(.013,'g','Longer storage'),(.503,'h','Bits per round at 1% risk')]:
-        fig.text(left,.199,tag,fontweight='bold',fontsize=11)
-        fig.text(left+.066,.199,title,fontsize=8.5)
-    g.set(xlim=(-.04,3.12),ylim=(-.47,1.57),xticks=[0,.5,1,1.5,2,2.5,3],xlabel='Logical error (%)')
-    g.set_yticks([1,0],['96','128'])
-    g.set_ylabel('Rounds',labelpad=1.2)
-    g.set_xticklabels(['0','0.5','1','1.5','2','2.5','3'])
-    g.set_axisbelow(True)
-    g.grid(axis='x',lw=.45,color='#dedede')
-    g.axvline(1,lw=.85,color='#535353',ls=(0,(4,3)))
-    for l,color,mk in [(6,'#79599F','o'),(7,COL[1],'s'),(8,'#007C5C','D')]:
-        for t,y in ((96,1),(128,0)):
-            r=rows[t,l]
-            x,lo,hi=[r[key]*100 for key in ('risk','lower','upper')]
-            assert (hi<1 if l>=grid[t]['passing'] else lo>1)
-            g.errorbar(x,y,xerr=[[x-lo],[hi-x]],color=color,marker=mk,ms=3.9,
-                       capsize=2,elinewidth=.9,label=f'L = {l}' if t==96 else None)
-            dx={8:-6,7:8,6:0}[l]
-            g.annotate(f"{r['bits']} bits",(x,y),xytext=(dx,5.8),textcoords='offset points',
-                       fontsize=6.6,ha='center',color=color,
-                       fontweight='bold' if l==grid[t]['passing'] else 'normal',
-                       bbox=dict(boxstyle='square,pad=.06',fc='white',ec='none'))
-    g.legend(loc='lower center',bbox_to_anchor=(.5,1.005),ncol=3,frameon=False,
-             handletextpad=.33,columnspacing=1.6,borderpad=0,fontsize=7)
-    # Read both the first qualifying packet and any shorter unresolved packet.
-    # Equal spacing of sampled T is also used in Supplementary Fig. 1b,c.
-    import csv
-    with (HERE/'memory/duration/results.csv').open(encoding="utf8",newline="") as f:
-        early=[r for r in csv.DictReader(f) if r['rule']=='W+']
-    times=[1,3,4,6,8,12,16,24,31,96,128]
-    packets=[]
-    for t in times:
-        limits=[(int(r['bits']),float(r['sim_lo']),float(r['sim_hi'])) for r in early if int(r['T'])==t]
-        if t in grid:
-            limits=[(r['bits'],r['lower'],r['upper']) for (u,_),r in rows.items() if u==t]
-        assert sorted(b for b,_,_ in limits)==[(l-1)*(t+1)+1 for l in range(2,10)]
-        packets.append((min(b for b,lo,hi in limits if lo<=.01),min(b for b,lo,hi in limits if hi<=.01)))
-    assert [b for _,b in packets]==[5,9,16,29,37,53,69,126,161,583,904]
-    assert {t:a for t,(a,b) in zip(times,packets) if a<b}=={4:11,6:22,24:101}
-    h.set(xlim=(-.55,10.65),ylim=(0,8.25),yticks=[0,2,4,6,8],xlabel=r'Storage rounds, $T$')
-    h.set_xticks(range(len(times)),[str(t) for t in times],fontsize=6.65)
-    h.set_axisbelow(True)
-    h.axvspan(8.5,10.65,color='#e7f2f6',lw=0,zorder=-2)
-    h.grid(axis='y',lw=.45,color='#dedede')
-    for label,color,marker,off in [(r'$b/T$','#007C5C','D',-.145),
-                                    (r'$b/[T\ln(T+1)]$','#79599F','o',.145)]:
-        for j,(t,(lo,hi)) in enumerate(zip(times,packets)):
-            scale=t if off<0 else t*np.log1p(t)
-            x=j+off
-            h.plot(x,hi/scale,ls='none',color=color,marker=marker,ms=4.3,mec='white',mew=.4,
-                   label=label if j==0 else None)
-            if lo<hi:
-                h.plot([x,x],[lo/scale,hi/scale],color=color,lw=.75,zorder=1)
-                h.plot(x,lo/scale,ls='none',color=color,mfc='white',mew=.8,ms=3.25,marker=marker)
-    h.legend(loc='lower center',bbox_to_anchor=(.5,.975),ncol=2,frameon=False,
-             handlelength=1,handletextpad=.35,columnspacing=1.3,borderpad=0,fontsize=7.2)
+    budget.text(x161,1.4,'161 bits',ha='center',va='center',fontsize=8.05,color='#414141')
+    budget.legend(loc='upper left',frameon=True,framealpha=1,edgecolor='none',handlelength=.95,handletextpad=.35,borderpad=0,fontsize=7.85)
+    comparison_panel(fig,second)
     save(fig,out,'extended_certified_circuit')
 
-def willow_settings(data):
-    result=[]
-    for cell,row in data['cells'].items():
-        device,basis,rounds=cell.split('/')
-        d=int(device.split('_')[0][1:])
-        result.append((d,basis,int(rounds[1:]),row))
-    return sorted(result,key=lambda p:(p[0],p[2],p[1]!='Z'))
 
-def dots(ax,x,values,i,label=None,marker=None):
-    y=100*np.array([v['risk'] for v in values])
-    lo,hi=100*np.array([v['ci95'] for v in values]).T
-    ax.vlines(x,lo,hi,lw=1,color=COL[i])
-    ax.plot(x,y,ls='none',ms=4,marker=marker or MARK[i],color=COL[i],label=label)
-    ax.set_ylabel('Observed error (%)')
+def duration_figure(out):
+    """Supplementary Figure 1. Use a single set of checked durations for a–e."""
+    with plt.rc_context():
+        from memory.figures import duration
+        plt.rcParams.update(PLOT_STYLE)
+        data, selected = duration.read()
+        times = duration.Ts+(96,128)
+        wider, equal = duration.W, duration.F
+        packets = [selected[t,wider] for t in times]
+        assert [b for _,b in packets]==[5,9,16,29,37,53,69,126,161,583,904]
+        assert {t:a for t,(a,b) in zip(times,packets) if a<b}=={4:11,6:22,24:101}
+        fig=plt.figure(figsize=(508/72,500/72))
+        a=panel(fig,47,357,449,115,4,488,'a',r'Logical error at fixed report widths, $W=L+5$')
+        b=panel(fig,47,189,192,111,4,316,'b','Message budget at 1% risk')
+        c=panel(fig,297,189,199,111,260,316,'c','Report width at 1% risk')
+        d=panel(fig,47,34,192,85,4,147,'d','Error at 96 and 128 rounds',grid='x')
+        e=panel(fig,297,34,199,85,260,147,'e','Cost per round at 1% risk')
+        a.set(xscale='log',yscale='log',xlim=(2.68,150),ylim=(.002,23),
+              xlabel=r'Storage rounds, $T$',ylabel='Logical error (%)')
+        duration.ticks(a,times[1:],[.003,.01,.03,.1,.3,1,3,10])
+        a.axhline(1,color=MUTED,lw=.85,ls=(0,(4,3)))
+        for L,col,mark in [(5,ORANGE,'v'),(6,PURPLE,'o'),(7,BLUE,'s')]:
+            pts=[data[t,wider,L] for t in times[1:]]
+            duration.risks(a,pts,times[1:],col,mark,f'$L={L}$')
+        a.legend(loc='upper left',frameon=True,framealpha=1,edgecolor='none',borderpad=.15,
+                 handlelength=1.4,ncol=3,columnspacing=1.2)
+        b.set(xlim=(-.55,10.65),xlabel=r'Storage rounds, $T$',yscale='log',
+              ylim=(3.9,1350),ylabel='Message (bits)')
+        duration.ticks(b,range(len(times)),[5,10,20,50,100,200,500,1000])
+        for ax in [b,e]:
+            ax.axvspan(8.5,10.65,color='#E5F1F6',lw=0,zorder=-2)
+            ax.set_xticks(range(len(times)),[str(t) for t in times],fontsize=7.65)
+        # Filled points pass the upper limit. Open points have a shorter
+        # unresolved budget, from the very same confidence intervals.
+        def packet_series(ax,pairs,scale,col,mark,label,offset):
+            for j,((lower,upper),denominator) in enumerate(zip(pairs,scale,strict=True)):
+                x=j+offset
+                ax.plot(x,upper/denominator,ls='none',color=col,ms=4.8,marker=mark,
+                        label=label if j==0 else None,mew=.45,mec='white')
+                if lower<upper:
+                    ax.plot([x,x],[lower/denominator,upper/denominator],color=col,lw=.85,zorder=1)
+                    ax.plot(x,lower/denominator,ls='none',color=col,mfc='white',mew=.88,ms=3.55,marker=mark)
+        packet_series(b,[selected[t,equal] for t in duration.Ts],np.ones(len(duration.Ts)),
+                      ORANGE,'^','Equal width',-.145)
+        packet_series(b,packets,np.ones(len(times)),TEAL,'D','Wider local strip',.145)
+        b.legend(loc='upper left',frameon=True,framealpha=1,edgecolor='none',borderpad=0,handlelength=.95,handletextpad=.35)
+        sample=times[3:]
+        c.set(xlim=(-.54,len(sample)-.45),ylim=(3.48,9.55),
+              xlabel=r'Storage rounds, $T$',ylabel=r'Reported width, $L$')
+        c.axvspan(5.5,len(sample)-.45,color='#E5F1F6',lw=0,zorder=-2)
+        c.set_xticks(range(len(sample)),[str(t) for t in sample])
+        c.set_yticks(range(4,9))
+        for j,t in enumerate(sample):
+            linear=min(L for L in range(2,10) if 4*data[t,wider,L]['b']>=17*t)
+            logarithmic=3+next(i for i in range(6) if 4**i>=t)
+            low,passed=[1+(v-1)//(t+1) for v in selected[t,wider]]
+            assert low<=passed and data[t,wider,passed]['hi']<=.01
+            if t<=31:
+                assert linear==logarithmic==passed
+            else:
+                assert (linear,logarithmic,passed)==(6,7,7 if t==96 else 8)
+            for pos,h,col,mk,name in [(j-.23,linear,BLUE,'s','Linear'),
+                                      (j,logarithmic,PURPLE,'^','Logarithmic'),
+                                      (j+.23,passed,TEAL,'D','Tested')]:
+                c.plot(pos,h,ls='none',color=col,marker=mk,ms=4.5,mew=.35,mec='white',
+                       label=name if j==0 else None)
+            if low<passed:
+                c.plot([j+.23]*2,[low,passed],color=TEAL,lw=.8,zorder=1)
+                c.plot(j+.23,low,ls='none',color=TEAL,mfc='white',mew=.8,ms=3.55,marker='D')
+        c.legend(loc='upper left',ncol=3,frameon=False,borderpad=.1,
+                 handlelength=.8,handletextpad=.28,columnspacing=.95,fontsize=7.65)
+        d.set(xlim=(-.04,3.11),ylim=(-.43,1.68),xticks=[0,.5,1,1.5,2,2.5,3],
+              xlabel='Logical error (%)',ylabel='Rounds')
+        d.set_yticks([1,0],['96','128'])
+        d.set_xticklabels(['0','0.5','1','1.5','2','2.5','3'])
+        d.axvline(1,lw=.85,color=MUTED,ls=(0,(4,3)))
+        for L,color,mk in [(6,PURPLE,'o'),(7,BLUE,'s'),(8,TEAL,'D')]:
+            for t,y in ((96,1),(128,0)):
+                row=data[t,wider,L]
+                x,lo,hi=[row[key]*100 for key in ('r','lo','hi')]
+                assert (hi<1 if row['b']>=selected[t,wider][1] else lo>1)
+                d.errorbar(x,y,xerr=[[x-lo],[hi-x]],color=color,marker=mk,ms=4.5,
+                           capsize=2.2,elinewidth=1,label=f'L = {L}' if t==96 else None)
+                dx={8:-7,7:8,6:0}[L]
+                d.annotate(f"{row['b']} bits",(x,y),xytext=(dx,7),textcoords='offset points',
+                           fontsize=7.95,ha='center',color=color,
+                           fontweight='bold' if row['b']==selected[t,wider][1] else 'normal',
+                           bbox=dict(boxstyle='square,pad=.11',fc='white',ec='none'))
+        d.legend(loc='lower center',bbox_to_anchor=(.5,1.01),ncol=3,frameon=False,
+                 handletextpad=.3,columnspacing=1.3,borderpad=0,fontsize=8)
+        e.set(xlim=(-.55,10.65),ylim=(0,8.25),yticks=[0,2,4,6,8],xlabel=r'Storage rounds, $T$')
+        packet_series(e,packets,times,TEAL,'D',r'$b/T$',-.145)
+        packet_series(e,packets,np.array(times)*np.log1p(times),PURPLE,'o',r'$b/[T\ln(T+1)]$',.145)
+        e.legend(loc='lower center',bbox_to_anchor=(.5,1.01),ncol=2,frameon=False,
+                 handlelength=1,handletextpad=.35,columnspacing=1.3,borderpad=0,fontsize=8)
+        save(fig,out,'supp_duration')
 
-def loss_changes():
-    # The archived QuEra comparison uses paired changes without the raw acquisitions.
-    source = DATA / 'quera_loss_contrasts.json'
-    stats = json.loads(source.read_text(encoding='utf8'))
-    assert stats['distance']==5 and stats['coverage']==.9
-    values = np.array([[stats['rows'][basis][contrast]
-                        for contrast in ('local_minus_bare','flags_minus_local')]
-                       for basis in 'XZ'])
-    np.testing.assert_allclose(values.round(2),
-        [[[-2.24,-2.88,-1.63],[.11,-.11,.23]],[[-2.19,-3.,-1.28],[.06,-.24,.33]]])
-    return values
 
-def hardware(out):
-    cells=willow_settings(read('hardware_willow'));other=read('hardware_kunlun_ibm')
-    ibm=other['ibm']['total']
-    from plot_inputs import PACKET_LABELS, records
-    atoms,soft=records()
-    fig,axs=panels(['Willow, ten rounds','Harvard/QuEra, distance 5',
-                    'Willow, distance 7','Stim, distance 11'])
-    def series(ax,x,rows,i,label,ls='-'):
-        y=np.array([100*r['risk'] for r in rows])
-        lo,hi=100*np.array([r['ci95'] for r in rows]).T
-        ax.errorbar(x,y,yerr=[np.maximum(0,y-lo),np.maximum(0,hi-y)],color=COL[i],
-                    marker=MARK[i],ms=3.5,ls=ls,capsize=2,label=label)
-    zrows=[row for d,b,t,row in cells if b=='Z' and t==10]
-    for k,label,i in [('zero','Silence',5),('one','One bit',1),('global','Global',0),('bell','Contacts',2)]:
-        series(axs[0],[3,5,7],[r['methods'][k]['alpha']['90'] for r in zrows],i,label)
-    series(axs[0],[5,7],[soft['cells'][k]['methods']['S2-sparse']['90'] for k in
-                          ('d5_at_q4_7/Z/r10','d7_at_q6_7/Z/r10')],3,'One alternative')
-    axs[0].set(xticks=[3,5,7],xlabel='Code distance',ylabel='Block error (%)')
-    changes=loss_changes()
-    ax=axs[1]
-    ax.axhline(0,color='#444C54',lw=.7,ls=(0,(4,2)))
-    for idx,(basis,i) in enumerate([('X',1),('Z',2)]):
-        y,lo,hi=changes[idx].T
-        ax.errorbar(np.arange(2)+(.09 if idx else -.09),y,yerr=[y-lo,hi-y],
-                    marker=MARK[i],ls='none',lw=1.2,capsize=3.1,color=COL[i],ms=4.3,label=basis+' memory')
-    ax.set(xlim=(-.45,1.45),ylim=(-3.35,.75),xticks=[0,1],yticks=[-3,-2,-1,0],
-           xticklabels=['Use losses locally\n24 bits','Also send flags\n48 bits'],
-           ylabel='Change in error (pp)')
-    for i,ax in enumerate(axs[:2]):
-        if i==0:
-            ax.margins(y=.12)
-            ax.set_ylim(bottom=0)
-        legend(ax,loc='upper center',bbox_to_anchor=(.5,-.29),ncol=(3,2)[i],
-               handletextpad=.45,columnspacing=1.1)
-    # Paired contrasts in the held-out blocks. Negative differences reduce error.
-    tests=json.loads((HERE/'matched/intervals.json').read_text(encoding='utf8'))
-    for ax,key,bits,ylim,ticks in (
-        (axs[2],'willow',(100,111),(-1.84,.35),[-1.5,-1,-.5,0]),
-        (axs[3],'stim',(176,188),(-.083,.031),[-.06,-.04,-.02,0,.02])):
-        rows=tests['cells'][key]['primary_and_controls']
-        ax.axhline(0,color='#444C54',lw=.7,ls=(0,(4,2)))
-        for x,method,col in [(0,'CalAB minus Hard',1),(1,'S2-sparse minus CalAB',3)]:
-            row=rows[method]
-            y=100*row['difference']
-            lo,hi=100*np.asarray(row['ci95'])
-            ax.errorbar(x,y,yerr=[[y-lo],[hi-y]],marker=MARK[col],ms=5,ls='none',
-                        color=COL[col],lw=1.3,capsize=3)
-            ax.annotate(f'{y:+.3f}'.replace('-','−'),(x,y),xytext=(10, -8 if x == 0 else 0),
-                        textcoords='offset points',va='center',fontsize=7.4)
-        ax.set(xlim=(-.4,1.65),ylim=ylim,yticks=ticks,xticks=[0,1],
-               xticklabels=[f'Add calibrated score\n{bits[0]} to {bits[1]} bits',
-                            f'Replace score with\none alternative, {bits[1]} bits'],
-               ylabel='Change in error (pp)')
-    fig.get_layout_engine().set(hspace=.064)
-    save(fig,out,'fig5_hardware')
+def interface_data():
+    """Read the two bounds and the paired CPU replay of the classical output."""
+    from interface.fixed.results import decisions, delivery
+    fixed = HERE/'interface/fixed'
+    times = delivery('optimized', decisions(), False)
+    z = json.loads((fixed/'grid.json').read_bytes())['claimed']
+    xz = json.loads((fixed/'certificate.json').read_bytes())
+    qubit = xz['infidelity_per_trillion']['tightened_X_only']
+    assert (z, qubit) == (7243022774, 8325723893) and qubit-z == 1082701119
+    assert times.shape == (12*6, 2) and np.all(times[:, 1] <= times[:, 0])
+    assert list((times >= 99).sum(axis=0)) == [72, 69]
+    assert round(times[:, 0].sum()*120) == 861043
+    # Round the bounds upwards to three decimal places in percent.
+    bounds = tuple(f'{(v + 9_999_999)//10_000_000 / 1000:.3f}' for v in (z, qubit))
+    return times, bounds
 
-    fig,axs=panels(['Willow, 90% retained','Stim, 90% retained',
-                    'Neutral atoms, global decoding','Neutral atoms, distance scaling'])
-    styles=(0,2,1,5,4,3,6)
-    for i,(name,label) in enumerate(PACKET_LABELS.items()):
-        for ax,keys in ((axs[0],['d5_at_q4_7/X/r10','d5_at_q4_7/Z/r10','d7_at_q6_7/Z/r10']),
-                        (axs[1],['stim','stim_p005'])):
-            series(ax,np.arange(len(keys))+(i-3)*.075,[soft['cells'][k]['methods'][name]['90'] for k in keys],styles[i],label,'none')
-    axs[0].set(xticks=range(3),xticklabels=['5X','5Z','7Z'],xlabel='Distance and basis',ylabel='Block error (%)')
-    axs[1].set(xticks=range(2),xticklabels=['0.3','0.5'],xlabel='Physical fault rate (%)',ylabel='Block error (%)')
-    for i,name in enumerate(('Global bare','Global flagged','Global BP+OSD flagged')):
-        keys=['d3X','d5X','d3Z','d5Z']
-        series(axs[2],np.arange(4)+.1*(i-1),[atoms['cells'][k]['methods'][name]['90'] for k in keys],
-               i,('Ignore loss','Use loss','BP+OSD with loss')[i],'none')
-    axs[2].set(xticks=range(4),xticklabels=['3X','5X','3Z','5Z'],xlabel='Distance and basis',ylabel='Block error (%)')
-    for i,name in enumerate(('Frontier flagged','Half B flags','Vote B flags','Zero B flags')):
-        vals=[atoms['suppression'][b][name]['90'] for b in 'XZ']
-        lo,hi=np.array([atoms['suppression_ci95'][b][name]['90'] for b in 'XZ']).T
-        axs[3].errorbar(np.arange(2)+.08*(i-1.5),vals,yerr=[vals-lo,hi-vals],marker=MARK[i],ls='none',color=COL[i],capsize=2,
-                        label=('Full strip','Half strip','Vote','Silence')[i])
-    axs[3].axhline(1,color='.45',lw=.8,ls=':')
-    axs[3].set(xticks=[0,1],xticklabels=['X','Z'],xlabel='Logical basis',ylabel='Per-round ratio\n(d=3 / d=5)')
-    fig.get_layout_engine().set(wspace=.12)
-    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',
-               ncol=4,frameon=False,handlelength=1.2,handletextpad=.5,columnspacing=1.6)
-    for ax in axs[2:]:
-        legend(ax,loc='upper center',bbox_to_anchor=(.5,-.27),ncol=2,columnspacing=1.1,handletextpad=.4)
-    save(fig,out,'extended_soft_loss')
 
-    ticks=[f'{d}{basis}/{t}' for d,basis,t,_ in cells]
-    fig,axs=panels(['Error, all blocks','Error, 90% retained','Message length','Full-strip compression',
-                    'Time, all blocks','Time, 90% retained'])
-    for i,k in enumerate(('global','bell','half','owner','one','zero')):
-        x=np.arange(7)+(i-2.5)*.105
-        vals=[row['methods'][k] for *_,row in cells]
-        for ax,a in zip(axs,('100','90')):
-            dots(ax,x,[r['alpha'][a] for r in vals],i,NAMES[k])
-            ax.set_yscale('symlog',linthresh=.03)
-        axs[2].plot(x,[r['bits'] for r in vals],ls='none',marker=MARK[i],ms=3,color=COL[i],label=NAMES[k])
-        if k=='bell':
-            axs[3].bar(range(7),[r['compression'] for r in vals],color=COL[i],width=.55)
-        for ax,a in zip(axs[4:],('100','90')):
-            times=[r['alpha'][a]['latency'] for r in vals]
-            ax.vlines(x,[v['median_us'] for v in times],[v['p95_us'] for v in times],lw=.8,color=COL[i])
-            ax.plot(x,[v['median_us'] for v in times],ls='none',marker=MARK[i],ms=3,color=COL[i])
-            ax.set(ylabel='Serial time per shot (µs)',yscale='log')
-    for ax in axs:
-        ax.set(xticks=range(7),xticklabels=ticks)
-    for ax in axs[:2]:
-        ax.set(ylim=(-.005,50))
-        ax.set_yticks([0,.03,.1,1,10,30],labels=['0','0.03','0.1','1','10','30'])
-        ax.yaxis.set_minor_formatter(NullFormatter())
-    for ax,values in zip(axs[4:],[[20,40,80,160],[60,100,200,400]]):
-        ax.set(xlabel='Distance and basis / rounds',ylabel='Time per shot (µs)')
-        ax.set_yticks(values,labels=list(map(str,values)))
-        ax.yaxis.set_minor_formatter(NullFormatter())
-    axs[2].set_ylabel('Bits per shot');axs[3].set_ylabel('Global bits / full-strip bits')
-    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',ncol=6,frameon=False,
-               handlelength=1.1,handletextpad=.32,columnspacing=1.4)
-    save(fig,out,'fig5a_willow_virtual_bipartition')
-
-    fig,axs=panels(['Kunlun [[18,4,4]]','Kunlun [[18,6,3]]','IBM, pooled chains','IBM, one-bit messages',
-                    'Compression','Error reduction at 90% retention'])
-    def as_percent(row):
-        return {'risk':100*row['risk'],'ci95':100*np.asarray(row['ci95'])}
-    for ax,code in zip(axs,(4,6)):
-        for tag,r in other['kunlun'].items():
-            if r['design']['k']!=code:continue
-            i=('Z1','X1','Z2').index(tag[2:]);xs=sorted(map(int,r['bell']))
-            for a,ls in [('100','-'),('90','--')]:
-                vals=[r['bell'][str(x)]['alpha'][a] for x in xs]
-                curve(ax,xs,[as_percent(v) for v in vals],'risk','ci95',i,tag[2:] if a=='100' else None,ls)
-                b=r['design']['b_seam'];ax.plot(b,100*r['bell'][str(b)]['alpha'][a]['risk'],
-                                               marker='o',ms=6.2,mfc='none',mec=COL[i],mew=.8)
-        ax.set(xlabel='Bits per shot',ylabel='Word error (%)',xticks=range(0,19,3) if code==4 else range(0,11,2))
-        legend(ax,loc='upper right')
-    entries=sorted(ibm['budget_curve'].values(),key=lambda r:r['actual_mean_bits'])
-    for i,a in enumerate(('100','90')):
-        curve(axs[2],[r['actual_mean_bits'] for r in entries],[as_percent(r['alpha'][a]) for r in entries],
-              'risk','ci95',i,a+'% kept')
-        dots(axs[3],np.arange(3)+.13*(i-.5),[ibm['methods'][k]['alpha'][a] for k in ('vote','flag','raw1')],i,a+'% kept')
-    axs[2].set(xlabel='Mean bits per chain',ylabel='Chain error (%)')
-    axs[3].set(xticks=range(3),xticklabels=['Vote','Flag','Raw bit'],xlabel='Message content',ylabel='Chain error (%)')
-    legend(axs[2]);legend(axs[3])
-    willow=next(r for d,b,t,r in cells if (d,b,t)==(7,'Z',10))
-    change=next(v for v in willow['paired_differences'] if v['name']=='postselection' and v['left'][0]=='bell')
-    summary=[('Willow 7Z',willow['methods']['bell']['compression'],change['difference'],change['ci95'])]
-    for key,r in other['kunlun'].items():
-        design=r['design'];seam=design['b_seam'];v=r['bell'][str(seam)]['postselection']
-        summary.append((f'k={key[1]}, {key[2:]}',len(design['wire_bell'])/seam,v['block'],v['ci95']))
-    v=ibm['methods']['vote']['postselection']
-    summary.append(('IBM vote',entries[-1]['actual_mean_bits'],v['block'],v['ci95']))
-    for i,(name,ratio,gain,ci) in enumerate(summary):
-        axs[4].plot(ratio,i,'o',color=COL[1],ms=4)
-        axs[5].hlines(i,100*ci[0],100*ci[1],color=COL[2])
-        axs[5].plot(100*gain,i,'o',color=COL[2],ms=4)
-    for ax in axs[4:]:
-        ax.set(yticks=range(len(summary)),yticklabels=[r[0] for r in summary])
-        ax.invert_yaxis()
-    axs[4].set(xlabel='Global bits / transmitted bits',xscale='log')
-    major_ticks = [1, 2, 5, 10, 20]
-    axs[4].set_xticks(major_ticks, labels=[str(tick) for tick in major_ticks])
-    axs[4].xaxis.set_minor_formatter(NullFormatter())
-    axs[5].set_xlabel('Reduction (percentage points)')
-    save(fig,out,'fig5b_kunlun_ibm_virtual_bipartition')
-
-def timing(out):
-    import csv
-    from matplotlib.lines import Line2D
-    from matplotlib.ticker import FuncFormatter
-    def table(name):
-        with (HERE/'readout'/'tables'/(name+'.csv')).open(encoding='utf8') as f:
-            return list(csv.DictReader(f))
-    cir=table('circuit')
-    real=[x for x in table('willow') if int(x['T'])>10 and int(x['h']) in (4,5,6)]
-    def rows(b,h):
-        return sorted((r for r in real if r['basis']==b and int(r['h'])==h),key=lambda u:int(u['T']))
-    assert len(real)==78 and all(int(a['N'])==50000 for a in real)
-    assert [sum(int(r['changed']) for r in real if int(r['h'])==h) for h in (4,5,6)]==[647,226,111]
-    assert [sum(r['status']=='supported' for r in rows(b,h)) for h in (4,5,6) for b in 'XZ']==[13,5,13,13,13,13]
-    with (HERE/'willow_series.csv').open(encoding='utf8') as f:
-        tab={(x['basis'],x['T'],x['h']):x for x in csv.DictReader(f)}
-    for r in real:
-        u=tab[r['basis'],r['T'],r['h']]
-        assert r['changed']==u['changed'] and r['late']==u['late_bits'] and r['full']==u['total_bits']
-        assert np.allclose([float(u[k+'_pct']) for k in ('lo99','hi99')],
-                           [100*float(r[k+'_joint']) for k in ('lo99','hi99')])
-    navy,orange,green,black='#0072B2','#BD5000','#007961','#203340'
-    fig,axs=plt.subplots(2,2,figsize=(7.1,4.98))
-    fig.subplots_adjust(left=.096,right=.984,top=.937,bottom=.157,wspace=.325,hspace=.60)
-    a,b,c,d=axs.flat
-    for ax,letter,title in zip(axs.flat,'abcd',('Willow, distance 7, h = 4','Circuit simulation, T = n',
-                                                'Willow, X memory','Willow, Z memory')):
-        ax.set_title(title,loc='left',pad=7,fontsize=9.1)
-        ax.annotate(letter,(0,1),xycoords='axes fraction',xytext=(-38,7),textcoords='offset points',
-                    fontweight='bold',fontsize=11,annotation_clip=False)
-        ax.set_axisbelow(True)
-        ax.grid(axis='y',color='#dce1e4',lw=.55)
-    t=np.array([int(u['T']) for u in rows('X',4)])
-    for ax in (a,c,d):
-        ax.set(xlabel='Storage rounds, T',xticks=[13,50,90,130,170,210,250],xlim=(2,262))
-    for ax in (a,b):
-        ax.set(yscale='log',ylabel='Bits per block')
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda x,_:f'{x:,.0f}'))
-    a.set(ylim=(18,4600),yticks=[30,100,300,1000,3000])
-    vals=np.array([int(z['full']) for z in rows('X',4)])
-    assert (vals==10*t).all()
-    a.plot(t,vals,'o-',color=black,ms=3.1,lw=1.4)
-    a.text(113,2250,'Total   10T',color=black,fontsize=8,ha='center')
-    for basis,color,k,loc in [('X',navy,37,57),('Z',orange,34,21.5)]:
-        v=[int(u['late']) for u in rows(basis,4)]
-        assert set(v)=={k}
-        a.plot(t,v,color=color,ls='-' if basis=='X' else '--',lw=1.25)
-        a.text(134,loc,f'Late in {basis}   {k}',color=color,ha='center',fontsize=7.8)
-    n=np.array([int(q['n']) for q in cir])
-    assert n.tolist()==list(range(3,32,2))
-    for key,label,color,sym,ls,last in [('total','Total',black,'o','-',961),
-              ('raw_late','Late, raw plane',navy,'s','--',480),('late','Late, contacts',orange,'^','-',31)]:
-        y=[int(r[key]) for r in cir]
-        assert y[-1]==last
-        b.plot(n,y,marker=sym,color=color,label=label,ls=ls,ms=3.1,lw=1.15)
-        b.text(32,y[-1],f'{last}',color=color,fontsize=7.3,va='center')
-    b.set(xlim=(2,36.5),ylim=(2,2000),yticks=[3,10,30,100,300,1000],xticks=[3,7,11,15,19,23,27,31],
-          xlabel='Code distance, n')
-    b.legend(loc='upper left',borderpad=.1,frameon=False,handlelength=1.5,fontsize=7.3)
-    for ax,basis in [(c,'X'),(d,'Z')]:
-        ax.set(ylim=(-.005,.165),yticks=[0,.05,.10,.15],ylabel='Changed decisions (%)')
-        ax.axhline(.1,ls=(0,(4,3)),lw=.85,color='#46545b')
-        for j,(h,col,sym) in enumerate([(4,navy,'o'),(5,orange,'s'),(6,green,'^')]):
-            data=rows(basis,h)
-            y,lo,hi=[100*np.array([float(r[k]) for r in data]) for k in ('share','lo99_joint','hi99_joint')]
-            assert hi.max()<.165
-            ax.errorbar(t+(j-1)*4.4,y,yerr=[y-lo,hi-y],fmt=sym,ms=3.1,ls='none',
-                        capsize=1.15,elinewidth=.7,mew=.65,color=col,mfc=col if j==0 else 'white',
-                        label=f'h = {h}'+(' (preselected)' if h==4 else ' (exploratory)'))
-    handles,labels=d.get_legend_handles_labels()
-    handles.append(Line2D([],[],color='#46545b',ls='--',lw=.85))
-    fig.legend(handles,labels+['0.10% criterion'],loc='lower center',bbox_to_anchor=(.533,.012),
-               ncol=4,frameon=False,columnspacing=1.55,fontsize=7.55,handlelength=1.4,handletextpad=.5)
-    save(fig,out,'timing_windows')
-
-include_archive = False
-
+@plt.rc_context(PLOT_STYLE)
 def interface_figure(out):
-    """One fixed matrix, a CPU replay of the frame decision and a separate quantum output."""
-    from interface.fixed.results import decisions,delivery
-    times=delivery('optimized',decisions(),False)
-    z=json.loads((HERE/'interface/fixed/grid.json').read_bytes())['claimed']
-    xz=json.loads((HERE/'interface/fixed/certificate.json').read_bytes())
-    assert z==7243022774 and xz['infidelity_per_trillion']['tightened_X_only']==8325723893
-    ink,grey,blue,orange,teal='#22303A','#50616E','#0072B2','#BC4E00','#00755E'
-    fig=plt.figure(figsize=(7.05,6.1))
-    ax=fig.add_axes([0,0,1,1],xlim=(0,508),ylim=(0,439))
-    ax.axis('off')
-    def txt(x,y,s,c=ink,sz=8,ha='left',w='normal',**kw):
+    """Shared 193-bit construction, classical CPU timing and two analytical bounds."""
+    times, (frame_limit, qubit_limit) = interface_data()
+    width, height = 508, 420
+    fig = plt.figure(figsize=(width/72, height/72))
+    ax = fig.add_axes([0,0,1,1], xlim=(0,width), ylim=(0,height))
+    ax.set_axis_off()
+
+    def txt(x,y,s,c=INK,sz=8.4,ha='left',w='normal',**kw):
         ax.text(x,y,s,color=c,fontsize=sz,ha=ha,va='center',fontweight=w,**kw)
-    def head(letter,y,s):
-        txt(3,y,letter,sz=11,w='bold')
-        txt(27,y,s,sz=9,w='bold')
-    def line(x,y,x1,y1,c='#B6C4C9',lw=.65,**kw):
-        ax.plot([x,x1],[y,y1],color=c,lw=lw,solid_capstyle='butt',**kw)
+    def heading(letter,y,title,note):
+        txt(4,y,letter,sz=11.6,w='bold')
+        txt(22,y,title,sz=9.9,w='bold')
+        txt(503,y,note,MUTED,8.4,'right')
+    def line(x,y,x1,y1,c='#B6C4C9',lw=.65):
+        ax.plot([x,x1],[y,y1],color=c,lw=lw,solid_capstyle='butt')
     def rect(x,y,w,h,col):
         ax.add_patch(Rectangle((x,y),w,h,fc=col,ec='none'))
-    def arrow(x,y,u,v,c=ink):
-        ax.add_patch(FancyArrowPatch((x,y),(u,v),arrowstyle='-|>',mutation_scale=7,lw=.9,color=c,shrinkA=0,shrinkB=0))
-    head('a',429,'Pairing contacts at the seam')
-    txt(503,429,r'$n=T=31$    ·    15,072 queries per module',grey,8,'right')
-    # All 30 columns. Each vertical pair of vertices maps to exactly one bit.
-    left,dx=49,7.75
-    for j,n,label,fc,c in [(0,9,'Into frame','#FBECDF',orange),(9,12,'Paired in time','#E7F3FA',blue),(21,9,'Omitted','#F0F2F3',grey)]:
-        rect(left+j*dx,311,n*dx,90,fc)
-        txt(left+(j+n/2)*dx,409,label,c,7.6,'center','bold')
-    for j in [9,21]:line(left+j*dx,311,left+j*dx,401,'#FFFFFF',1.5)
-    xx=left+(np.arange(9,21)+.5)*dx
+
+    # The 30 seam columns have three roles. In each of the 12 central
+    # columns one reported bit compares two successive contact planes.
+    heading('a',409,'How A builds the 193-bit message',r'Full-width matching   ·   $n=T=31$')
+    left, dx = 47, 7.55
+    for j,n,label,fc,c in [(0,9,'For frame bit','#FBECE0',ORANGE),
+                           (9,12,'Paired in time','#E6F2FA',BLUE),
+                           (21,9,'Omitted','#EEF2F4',MUTED)]:
+        center = left+(j+n/2)*dx
+        rect(left+j*dx,303,n*dx,82,fc)
+        txt(center,393,label,c,8.25,'center','bold')
+        txt(center,296,f'{j+1}–{j+n}',INK,8.15,'center')
+    for cut in (9,21):
+        line(left+cut*dx,303,left+cut*dx,385,'white',1.4)
+    txt(left+4.5*dx,350,'Parity of all',ORANGE,8.25,'center')
+    txt(left+4.5*dx,338,'288 contacts',ORANGE,8.25,'center','bold')
+    xx = left+(np.arange(9,21)+.5)*dx
     for r in range(16):
-        y=397.3-5.5*r
-        ax.vlines(xx,y-1.95,y,color=blue,lw=.62)
-        for yy in (y-1.95,y):
-            ax.scatter(xx,np.full(len(xx),yy),s=2.5,color=blue,lw=0,zorder=3)
+        y = 382.5-5.125*r
+        ax.vlines(xx,y-1.07,y+1.07,color=BLUE,lw=.72)
+        for yy in (y-1.07,y+1.07):
+            ax.scatter(xx,np.full(12,yy),s=2.65,color=BLUE,lw=0,zorder=3)
         if r in (0,4,8,12,15):
-            txt(44,y-1,r'{}–{}'.format(2*r,2*r+1),grey,6.9,'right')
-    txt(8,356,'Planes',ink,7.7,'center',rotation=90)
-    for j in [1,9,10,21,22,30]:
-        shift= -2.2 if j in [9,21] else (2.2 if j in [10,22] else 0)
-        txt(left+(j-.5)*dx+shift,304,str(j),grey,7,'center')
-    txt(left+15*dx,300,'Seam column',ink,7.6,'center')
-    # Teach the pairing with a single expanded example.
-    for yy,ss in [(397,r'$a_A(x,2r)$'),(380,r'$a_A(x,2r+1)$')]:
-        txt(302,yy,ss,blue,8.9)
-        line(364,yy,374,yy,blue,.8)
-        line(374,yy,383,388.5,blue,.8)
-    ax.add_patch(Circle((389,388.5),6.6,ec=blue,fc='white',lw=.8))
-    txt(389,388.5,r'$\oplus$',blue,9.7,'center')
-    arrow(396,388.5,411,388.5,blue)
-    txt(415,388.5,r'$m_A(x,r)$',blue,9)
-    txt(302,360,'12 columns × 16 pairs',ink,8.1)
-    txt(302,344,'192 contact parities',blue,8.4,w='bold')
-    txt(302,328,r'+ 1 frame contribution $g_A$',orange,8.4,w='bold')
-    line(302,318,494,318)
-    txt(302,306,'193 bits from A to B',ink,9,w='bold')
-    line(3,289,504,289)
-    head('b',276,'Classical decisions available within 31 μs')
-    txt(503,276,'CPU replay    ·    1 Gbit/s    ·    232 bits on the link',grey,7.6,'right')
-    chart=fig.add_axes([53/508,158/439,444/508,87/439])
+            txt(left-5,y,f'{2*r}–{2*r+1}',INK,7.85,'right')
+    txt(9,344,'Detector planes',INK,8.25,'center',rotation=90)
+    txt(left+15*dx,284,'Seam columns',INK,8.45,'center')
+    for yy,ss in [(384,r'$a_A(x,2r)$'),(364,r'$a_A(x,2r+1)$')]:
+        txt(295,yy,ss,BLUE,9.5)
+        line(359,yy,369,yy,BLUE,.85)
+        line(369,yy,381,374,BLUE,.85)
+    ax.add_patch(Circle((388,374),7,ec=BLUE,fc='white',lw=.9))
+    txt(388,374,r'$\oplus$',BLUE,10,'center')
+    ax.add_patch(FancyArrowPatch((395,374),(412,374),arrowstyle='-|>',mutation_scale=8,
+                                lw=.95,color=BLUE,shrinkA=0,shrinkB=0))
+    txt(417,374,r'$m_A(x,r)$',BLUE,9.7)
+    txt(295,344,'12 columns × 16 time pairs',INK,8.55)
+    txt(295,327,r'192 contact parities  $m_A$',BLUE,9.1,w='bold')
+    txt(295,312,'+ 1 bit for the chosen task',ORANGE,8.9,w='bold')
+    line(295,302,502,302)
+    txt(295,290,'193 bits from A to B',INK,9.6,w='bold')
+    line(4,273,504,273)
+
+    # Each pair of points uses the same time trace. The vertical axis
+    # measures the fraction released within the deadline, regardless of error.
+    heading('b',260,'CPU timing of the classical decision','Emulated 1 Gbit/s link   ·   232 bits per packet')
+    chart=fig.add_axes([56/width,147/height,444/width,84/height])
     idx=np.arange(72)
     for j in range(1,12,2):
-        chart.axvspan(6*j-.5,6*j+5.5,fc='#F1F5F7',ec='none')
+        chart.axvspan(6*j-.5,6*j+5.5,fc='#F0F4F6',ec='none')
     for y in (98.75,99.25,99.5,99.75,100):
-        chart.axhline(y,lw=.45,c='#CFD9DE')
-    chart.axhline(99,c=ink,lw=.86,ls=(0,(3,2)),zorder=1)
-    chart.vlines(idx,times[:,1],times[:,0],color='#8B9AA3',lw=.53,zorder=2)
-    chart.plot(idx,times[:,0],'o',ms=3.4,mec='white',mew=.36,color=blue,label='When ready (72/72 series)')
-    chart.plot(idx,times[:,1],'^',ms=3.15,color=orange,mec=orange,mew=.73,mfc='white',label='In block order (69/72)')
-    chart.plot([],[],c=ink,lw=.86,ls=(0,(3,2)),label='99% target')
-    chart.set(xlim=(-.5,71.5),ylim=(98.68,100.06),ylabel='On time (%)')
+        chart.axhline(y,lw=.5,c='#D1DCE1')
+    chart.axhline(99,c=INK,lw=.85,ls=(0,(3,2)),zorder=1)
+    chart.vlines(idx,times[:,1],times[:,0],color='#8598A4',lw=.56,zorder=2)
+    chart.plot(idx,times[:,0],'o',ms=3.85,mec='white',mew=.42,color=BLUE,label='On completion (72/72 series)')
+    chart.plot(idx,times[:,1],'^',ms=3.55,color=ORANGE,mec=ORANGE,mew=.78,mfc='white',
+               label='In block order (69/72 series)')
+    missed = times[:,1] < 99
+    chart.plot(idx[missed],times[missed,1],'^',ms=4.6,color=ORANGE,mec=ORANGE,mew=.6,zorder=4)
+    chart.plot([],[],c=INK,lw=.85,ls=(0,(3,2)),label='99% target')
+    chart.set(xlim=(-.5,71.5),ylim=(98.68,100.06),ylabel=r'Within 31 $\mu$s (%)')
     chart.set_xticks(6*np.arange(12)+2.5,np.arange(1,13))
     chart.set_yticks([98.75,99,99.25,99.50,99.75,100],['98.75','99','99.25','99.50','99.75','100'])
-    chart.tick_params(length=2.25,width=.63,pad=2,labelsize=7.1)
-    chart.yaxis.set_label_coords(-.089,.5)
+    chart.tick_params(length=2.25,width=.63,pad=2.4,labelsize=8.1)
+    chart.yaxis.set_label_coords(-.094,.5)
     chart.legend(ncol=3,loc='lower center',bbox_to_anchor=(.5,1.025),borderaxespad=0,
-                 borderpad=.2,columnspacing=2.6,handletextpad=.6,handlelength=1.9,fontsize=7.55,frameon=False)
-    txt(275,134,'Block set (six replays of 12,000 blocks each)',ink,7.9,'center')
-    line(3,122,504,122)
-    head('c',109,'Classical and quantum outputs')
-    txt(503,109,'Analytical guarantees at full coverage',grey,7.8,'right')
-    # Two output tasks with independent choices of input and readout.
-    for x,s in [(5,'Input'),(113,'Message from A'),(253,'Action at B'),(406,'Guarantee')]:
-        txt(x,89,s,grey,7.5,w='bold')
-    for y,fc,c,lab,m,action,metric,bound in [
-        (62,'#EDF5FA',blue,'Hidden bit',r'$(m_A,\ g_A)$','Measure in Z','Frame error',r'$R_Z<0.725\%$'),
-        (22,'#E8F5F1',teal,'Encoded qubit',r'$(m_A,\ g_A\oplus l_A)$','Keep the qubits','Infidelity',r'$1-F_e<0.833\%$')]:
-        rect(3,y-17,501,34,fc)
-        txt(10,y+5,lab,c,8,'left','bold')
-        txt(10,y-6,'A measures in Z',ink,7.4)
-        txt(113,y,m,ink,9.4)
-        arrow(212,y,239,y,c)
-        txt(253,y+5,action,ink,8,'left','bold')
-        txt(253,y-6,'Estimate the frame' if y==62 else 'Ideal local recovery',ink,7.6)
-        txt(406,y+5,metric,c,7.5)
-        txt(406,y-6,bound,c,8.6)
+                 borderpad=.18,columnspacing=2.2,handletextpad=.52,handlelength=1.65,fontsize=8.25,
+                 frameon=False)
+    txt(278,123,'Block set (six replays of 12,000 blocks each)',INK,8.5,'center')
+    line(4,113,504,113)
+
+    # A measures in Z for either task. The extra parity for preserving a
+    # qubit changes one bit of the message and can require 16 more queries.
+    heading('c',100,'Proved error bounds at full coverage',r'A measures in $Z$ for both tasks')
+    for x,s in [(10,'Task and local access'),(166,'Last bit from A'),(263,'Action at B'),(381,'Error bound')]:
+        txt(x,82,s,MUTED,8.15,w='bold')
+    for y,fc,c,task,access,bit,action,detail,metric,symbol,limit in [
+        (60,'#EAF4FB',BLUE,'Infer a logical flip','15,072 queries per module',r'$g_A$',
+         r'Measure in $Z$','Estimate the frame','Frame error',r'R_Z',frame_limit),
+        (21,'#E7F5F0',TEAL,'Preserve a qubit','Up to 16 extra queries in A',r'$g_A\oplus l_A$',
+         'Keep data qubits','Ideal local recovery','Entanglement infidelity',r'1-F_e',qubit_limit)]:
+        rect(4,y-17,500,34,fc)
+        txt(10,y+6,task,c,9.1,w='bold')
+        txt(10,y-6.2,access,INK,8.1)
+        txt(200,y,bit,INK,10.6,'center')
+        txt(263,y+6,action,INK,8.6,w='bold')
+        txt(263,y-6.2,detail,INK,8.1)
+        txt(381,y+6,metric,INK,8.25)
+        txt(381,y-6.2,rf'$\mathbf{{{symbol}<{limit}\%}}$',c,9.8)
     save(fig,out,'interface_193')
 
+
+# Format the device, circuit and window panels consistently.
+@plt.rc_context()
+def comparison_figures(out, archive):
+    import comparison_plots as published
+    from readout import plot as windows
+
+    def size_legend(legend, size):
+        for label in legend.get_texts():
+            label.set_fontsize(size)
+            label.set_color(INK)
+
+    def render(fig, dest, name):
+        if name not in {'fig4_2p1d_stim_modular', 'fig5a_willow_virtual_bipartition',
+                        'timing_windows'}:
+            if archive:
+                save(fig,dest,name)
+            else:
+                plt.close(fig)
+            return
+        timing = name == 'timing_windows'
+        if not timing:
+            fig.set_size_inches(7.05, 2.58 * (len(fig.axes)//2))
+        for a in fig.axes:
+            a.tick_params(labelsize=7.85 if not timing else 7.6, labelcolor=INK)
+            a.set_title(a.get_title(loc='left'), loc='left', fontsize=9.15,
+                        color=INK, fontweight='bold', pad=7)
+            for axis in (a.xaxis, a.yaxis):
+                axis.label.set_fontsize(8.25)
+                axis.label.set_color(INK)
+            for t in a.texts:
+                if t.get_text() in ('a','b','c','d','e','f'):
+                    t.set_color(INK)
+                else:
+                    t.set_fontsize(max(7.75,t.get_fontsize()))
+            if a.get_legend():
+                size_legend(a.get_legend(),7.7)
+        if timing:
+            fig.axes[1].legend(loc='upper left', borderpad=.05, handlelength=1.25,
+                               handletextpad=.42, labelspacing=.28, fontsize=7.8,
+                               labelcolor=INK, frameon=False)
+        for legend in fig.legends:
+            size_legend(legend,8.15)
+        save(fig,dest,name)
+
+    old_save = published.save
+    try:
+        published.save = render
+        published.circuit(out)
+        published.hardware(out)
+        if archive:
+            published.timing(out)
+    finally:
+        published.save = old_save
+
+    if not archive:
+        closing_figures(out)
+        return
+
+    # Keep the three numerical tables below their own panels.
+    fig=plt.figure(figsize=(524/72,250/72))
+    windows.figure(fig)
+    for a in fig.axes:
+        a.tick_params(labelsize=7.25)
+        for axis in (a.xaxis,a.yaxis):
+            axis.label.set_fontsize(7.65)
+        for t in a.texts:
+            t.set_fontsize(7.15)
+        if a.get_legend():
+            size_legend(a.get_legend(),7.8)
+    for t in fig.texts:
+        if t.get_text().strip().endswith('(initial)'):
+            t.set_text('h = 4 (preselected)')
+        t.set_fontsize(max(t.get_fontsize()+.46,7.3))
+    save(fig,out,'supp_readout')
+
+
+
+@plt.rc_context(PLOT_STYLE)
+def closing_figures(out):
+    """The final plane in a simulated strip and the prespecified Willow window."""
+    import csv
+    from matplotlib.ticker import StrMethodFormatter
+
+    def records(name):
+        with (HERE/'readout'/name).open(encoding='utf-8-sig') as f:
+            return list(csv.DictReader(f))
+
+    cir=records('tables/circuit.csv')
+    def column(key):
+        return np.array([int(r[key]) for r in cir])
+
+    n=column('n')
+    assert n.tolist()==list(range(3,32,2)) and np.all(column('N')==100000)
+    assert np.array_equal(column('total'),n*n) and np.array_equal(column('late'),n)
+    assert np.array_equal(column('raw_late'),(n*n-1)//2)
+    assert column('decision_changes').sum()==116 and column('packet_changes')[-1]==10575
+    assert np.all(column('decision_changes')[n>13]==0)
+    fig=plt.figure(figsize=(7.12,2.72))
+    a=panel(fig,48,38,193,128,3,183,'a','Total and late payloads')
+    b=panel(fig,305,38,200,128,264,183,'b','Effect of fixing earlier contacts')
+    for ax in (a,b):
+        ax.set(xlabel='Code distance, n',xticks=[3,7,11,15,19,23,27,31],xlim=(1.8,36.7))
+    a.set(yscale='log',ylabel='Bits per block',ylim=(2,2800),yticks=[3,10,30,100,300,1000])
+    a.yaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
+    a.yaxis.set_minor_locator(NullLocator())
+    for key,legend,col,ms,ls in [
+            ('total','Total, contacts',INK,'o','-'),('raw_late','Late, raw plane',BLUE,'s','--'),
+            ('late','Late, contacts',ORANGE,'^','-')]:
+        vals=column(key)
+        a.plot(n,vals,ls,marker=ms,color=col,label=legend,ms=3.35,lw=1.1)
+        a.text(32,vals[-1],str(vals[-1]),color=col,fontsize=7.65,va='center')
+    a.legend(loc='upper left',borderpad=.05,handlelength=1.45,fontsize=7.6,
+             handletextpad=.5,labelspacing=.26,frameon=False)
+    b.set(xlim=(1.8,33),ylim=(-.14,4.5),ylabel='Changes per 100,000 blocks')
+    levels=[0,1,10,100,1000,10000]
+    b.set_yticks(np.log10(1+np.array(levels)),[f'{q:,}' for q in levels])
+    for key,title,col,symbol in [('packet_changes','Packets',BLUE,'s'),('decision_changes','Decisions',ORANGE,'o')]:
+        b.plot(n,np.log10(1+column(key)),marker=symbol,color=col,ms=3.45,lw=1.18,label=title)
+    b.legend(loc='center right',bbox_to_anchor=(1,.55),borderpad=.18,frameon=True,
+             facecolor='white',edgecolor='none',framealpha=1,
+             fontsize=8,handlelength=1.7,handletextpad=.55)
+    save(fig,out,'supp_readout')
+
+    data=[r for r in records('willow/results.csv') if int(r['h'])==4 and r['role']=='reserved']
+    assert len(data)==26 and sum(int(r['N']) for r in data)==1300000
+    assert sum(int(r['change']) for r in data)==647
+    fig=plt.figure(figsize=(7.12,2.55))
+    for idx,(basis,tag,late,colour) in enumerate([('X','a',37,BLUE),('Z','b',34,ORANGE)]):
+        group=sorted((r for r in data if r['basis']==basis),key=lambda row:int(row['T']))
+        assert len(group)==13 and all(int(r['late'])==late and int(r['N'])==50000 for r in group)
+        t=np.array([int(r['T']) for r in group])
+        y,lo,hi=(100*np.array([float(r[k]) for r in group]) for k in
+                 ['change_rate','change_lower_simul','change_upper_simul'])
+        assert max(hi)<.17 and np.allclose(y,[int(r['change'])/500 for r in group])
+        assert sum(hi<=.10)==(13 if basis=='X' else 5)
+        ax=panel(fig,47+idx*258,38,199,117,3+idx*258,171,tag,f'{basis} memory, {late} late bits')
+        ax.set(xlim=(2,261),ylim=(-.007,.171),xticks=[13,50,90,130,170,210,250],
+               yticks=[0,.05,.10,.15],ylabel='Decisions changed (%)',xlabel='Storage rounds, T')
+        ax.yaxis.set_major_formatter(StrMethodFormatter('{x:.2f}'))
+        ax.axhline(.10,color=MUTED,ls=(0,(4,3)),lw=1)
+        ax.errorbar(t,y,yerr=[y-lo,hi-y],fmt='o' if idx==0 else 's',
+                    color=colour,capsize=2.55,elinewidth=1,ms=4.1,mew=1,ls='none')
+        if not idx:
+            ax.text(130,.114,'0.10% criterion',color=MUTED,ha='center',fontsize=8)
+    save(fig,out,'timing_windows')
+
+
 def generate(out, archive=False):
-    import subprocess
-    import sys
-    global include_archive
-    include_archive = archive
-    out=out.resolve()
-    out.mkdir(exist_ok=True,parents=True)
+    import comparison_plots as panels
+    out = out.resolve()
+    out.mkdir(exist_ok=True, parents=True)
+    panels.constant_message(out)
+    certified_circuit(out)
+    duration_figure(out)
+    interface_figure(out)
+    comparison_figures(out, archive)
     if archive:
-        for draw in (planar,erasures,comb):
+        for draw in (panels.planar, panels.erasures, panels.comb):
             draw(out)
-    for draw in (circuit,certified_circuit,hardware,timing,interface_figure):
-        draw(out)
-    for script,name in [('memory/figures/duration.py','supp_duration.pdf'),
-                        ('readout/plot.py','supp_readout.pdf')]:
-        subprocess.run([sys.executable,'-B',str(HERE/script),str(out/name)],check=True)
-    if archive:
         subprocess.run([sys.executable,'-B',str(HERE/'interface/plot.py'),'--output',str(out)],check=True)
     print("PASS",15 if archive else 8,"numerical plots in",out)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,default=HERE/'figures')
-    parser.add_argument('--archive',action='store_true',help='Also draw the seven additional comparisons in the integral preprint')
+    parser.add_argument('--archive',action='store_true',help='Draw the 15 numerical figures of the integral preprint instead')
     args=parser.parse_args()
     generate(args.output,args.archive)

@@ -1,35 +1,54 @@
 Rebuilding results from circuits and device records
 Local decoding changes how communication scales in a modular quantum memory
 
-Use the environment from README.txt. Start each task in the folder
-containing verify.py unless a command changes directory. Choose the task
-you need. Follow each sequence in order. Use a fresh extraction for a
-simulation, a new timing run or a download, since some scripts replace
-the supplied results. Keep the original copy for the default checks.
-Run one expensive simulation at a time. Use fewer workers to limit memory.
-A replay from the same seeds tests errors, paired outcomes and messages.
-Processor, load and scheduling affect any new timing measurement.
+Choose one result below. Start in the extracted folder containing
+verify.py with the environment from README.txt active. Run each group of
+commands in order. Independent tasks can use separate copies of the ZIP.
+Keep an untouched extraction for comparison when a replay writes files.
 
-    1   Recalculate bounds and statistics
-    2   Repeat the width and duration studies
-    3   Compare two ways of sending 193 bits
-    4   Replay a closing window and the emulated link
-    5   Decode the rotated circuit and device records
-    6   Find results in the integral preprint
+Sections 1-2 use only Python and the included data. Sections 3-5 flag
+the optional steps that require a compiler, hardware-specific timing
+tools or a download. Use fewer workers if memory is limited. CPU times
+vary with processor, load and scheduling.
+
+    1   Bounds and statistics
+    2   Width and duration
+    3   Seven-column strip and fixed matrix
+    4   Closing window and transport
+    5   Rotated circuit and Willow records
+    6   Additional results in the extended preprint
     7   Sources and reuse
 
-1. Recalculate bounds and statistics
-------------------------------------
+1. Bounds and statistics
+------------------------
+
+To repeat the circuit path counts, bootstrap fits and five intermediate
+durations in addition to the standard run, use
 
     python -B verify.py --full
 
-This includes the default checks. It also reconstructs path tables from
-the circuit, checks the calibration strips, refits paired bootstrap
-samples and simulates 500,000 blocks at five intermediate durations.
-The last line is PASS FULL. It uses the supplied histograms at 96 and
-128 rounds. Section 2 below explains how to regenerate those blocks.
+This simulates 500,000 blocks at T = 6, 8, 12, 16 and 24. Look for
+PASS FULL. For fresh simulations of the width grid or the 96- and
+128-round tests, use Section 2. To include all eight article plots in
+the same run, append --figures.
 
-For one calculation at a time, the following commands use local files.
+To reproduce just one comparison, choose a command below. These options
+work offline with the records in the ZIP.
+
+    python -B verify.py --finite
+        Compression and the fixed matrix, including the qubit bound
+        (Figs. 2c and 3, SI 2.5, 7.1 and 8.1.1-8.1.2).
+    python -B verify.py --extensions
+        Raw parities, two messages and paired comparisons (SI Notes 4-5).
+    python -B verify.py --resources
+        Gate counts, accepted blocks and decision time (Fig. 4, SI Note 6).
+    python -B verify.py --interface
+        Window decoding, link traces and Willow contact selection
+        (SI Tables 5-6 and Section 8.3).
+    python -B geometry/orientation.py
+        Two straight cuts and the one-bit example at distance 31 (SI 7.2).
+
+For individual steps in the proofs of SI Notes 3 and 5, run
 
     python -B memory/check_W.py --quick
     python -B memory/hidden_signs/check_parity.py
@@ -54,50 +73,61 @@ examples for SI 4.2, 5.2 and Note 6.
     window_repair.py      Repairs and request limits
     routing.py            Matching, routing and gate counts
 
-2. Repeat the width and duration studies
-----------------------------------------
+2. Width and duration
+---------------------
 
-Fig. 2a,b and SI Table 1. Run
+Here n is the code distance and T the number of rounds. W counts the
+columns inspected locally and L the columns reported. In the width
+tables Q_per_side counts inspected values per module, risk is a
+fraction and CPU time is in microseconds per block.
+
+Circuit noise (Fig. 2a,b and SI Table 1)
 
     python -B circuit/replicate_circuit.py
 
-The program checks the 30 result rows against data/results_certified_point.json.
-Its ten processes simulate 3,200,000 production blocks and 5,000 separate
-validation blocks for two noise models.
+Ten processes simulate 5,000 validation blocks and 3,200,000 production
+blocks for two link models. The script compares the validation runs,
+all 64 batches and the 30 results with data/results_certified_point.json.
 
-Fig. 1c, Fig. 2d-f and SI Tables 2-3. Run
+Local and reported widths (Fig. 1c, Fig. 2d-f and SI Tables 2-3)
 
     python -B memory/replicate_widths.py --workers 2
 
-This program simulates the width and duration comparisons in a temporary
-directory. It checks seeds, counts and paired outcomes for 3,250,000 blocks
-and rebuilds the two CSV tables with the supplied timing traces. To measure
-the timings separately on this host, run the following in a fresh copy.
+The script repeats 3,250,000 blocks in a temporary folder. It compares
+the paired outcomes and rebuilds both tables using the original timing
+traces. For new measurements on this CPU run, in a separate extraction,
 
     python -B memory/paired_T.py --timing
     python -B memory/timing_W.py
     python -B memory/analyse_T.py
     python -B memory/analyse_W.py
 
-In memory/paired_results.csv, Frontier or old means W=L and Prefix or
-new means W=n. The independent repeat is in memory/confirmation.json.
-For Fig. 2e select n=T=31 and W=L or W=L+5 in memory/width_results.csv.
-For Fig. 2f use n=31 at T=3 and 31. Within each group (W=L or W>L)
-keep cp_hi <= 0.01, minimize bits and break ties by Q_per_side.
-At T=31 the minimum for W=L uses seven columns and 193 bits. The
-wider choice has W=8 and L=6 and sends 161 bits.
+Fig. 1c fixes T=L=3 and sends nine bits. In memory/paired_results.csv,
+Frontier or old denotes W=L and Prefix or new denotes W=n. Fig. 2d
+uses an independent sample. See memory/confirmation.json.
 
-Fig. 2g,h and SI Fig. 1. In memory/duration/results.csv, width denotes the
-shared grid and duration the five additional settings replayed by verify.py
---full. For the 96- and 128-round study choose one of these commands.
+For Fig. 2e select n=T=31 and W=L or W=L+5 in memory/width_results.csv.
+For Fig. 2f use the same 50,000 blocks. Compare L=6 at W=6,7,8,11 to
+vary local work at 161 bits. Compare L=6,7 at W=8 to vary the report.
+At L=6, W=8 the columns F_only_wrong and W_only_wrong_vs_F count the
+741 errors corrected and 46 introduced relative to W=6. The bars use
+cp_lo and cp_hi. The timing batches supply median_us.
+
+For the minimum at 1%, group by W=L or W>L, keep rows with cp_hi <= 0.01,
+minimize bits and break ties by Q_per_side.
+
+Duration (SI Fig. 1)
+
+In memory/duration/results.csv, width identifies the shared grid and
+duration the five intermediate settings in Section 1. For 96 and 128
+rounds choose one of the following.
 
     python -B long_duration/analysis.py
         Compute the intervals and paired tests from counts.json.
     python -B long_duration/replay.py --control
-        Run just the six-round control.
-    python -B long_duration/replay.py
-        Start with that control and repeat all 400,000 blocks at
-        96 and 128 rounds. Choose 1 to 8 workers to fit available memory.
+        Repeat the six-round control alone.
+    python -B long_duration/replay.py --workers 2
+        Run the control and all 400,000 blocks. Use 1 to 8 workers.
 
 The full replay writes to long_duration/_tmp. Each of the 512 histogram
 bins records which of nine decoders failed on one block. The shortest
@@ -106,18 +136,17 @@ long_duration/comparison.json, "excluida" means the rule was excluded
 and "resuelta" means it predicted the measured minimum. Exact Stim
 replay depends on versions, processor instructions and batch size.
 
-3. Compare two ways of sending 193 bits
----------------------------------------
+3. Seven-column strip and fixed matrix
+--------------------------------------
 
-Fig. 2c. To send the raw values and the seven-column contacts for the
-same simulated blocks, run
+Seven-column decision and lossless compression (Fig. 2c)
 
     python -B readout/forward.py
 
-This compares 100,000 decisions and two joint histograms. Append --quick
-for a sample of 128 blocks per seed. To encode and decode all three
-lossless formats, use a C++17 compiler (MSVC 2022 and Windows SDK on
-Windows) and run
+This compares the raw and contact messages on 100,000 blocks, including
+the two joint histograms. Append --quick for 128 blocks per seed.
+To reconstruct the inputs with three lossless codes, use a C++17
+compiler (MSVC 2022 and the Windows SDK on Windows) and run
 
     python -B interface/compression/compare.py --workers 3
 
@@ -125,15 +154,18 @@ Use one worker on a machine with limited memory. The program compares
 with interface/compression/results.json. Of 400,000 blocks, 12,288 train
 the probability table and a further 12,288 support exploration. Charging
 the 314,928 table bits once raises the mean arithmetic code length from
-485.75 to 486.59 bits across the remaining 375,424 blocks. SI 7.1.1
+485.75 to 486.59 bits across the remaining 375,424 blocks. SI 8.1.1
 derives the lower bound of 218.85 bits for lossless prefix codes.
 
-Fig. 3. For this fixed matrix, interface/fixed/grid.py evaluates 22,968
-inequalities for the frame. certificate.py adds the phase contribution
-for the qubit. The program results.py uses seeds.json and decisions_*.npz.
-Only the 72,000 confirmation blocks enter the paired accuracy estimate.
-Both local rules miss two of them and global matching misses none.
-The timing traces initial.npz and optimized.npz reuse blocks across runs.
+Full-width decision and qubit recovery (Fig. 3)
+
+The 192 pairs are listed in interface/fixed/matrix_192x448.txt.
+In that directory grid.py evaluates 22,968 inequalities for the frame,
+certificate.py adds the phase contribution and results.py compares
+decisions from seeds.json and decisions_*.npz. The paired accuracy
+estimate uses only 72,000 confirmation blocks. Both local rules miss
+two of them and global matching misses none. The timing traces in
+initial.npz and optimized.npz reuse blocks across runs.
 
 To rebuild the inputs and compare decisions with the supplied files,
 use Windows x64 with AVX2, CPython headers, Visual Studio 2022 Build Tools
@@ -153,28 +185,17 @@ and decoder.py. To time it after building the modules and inputs, run
 python -B timing.py confirmation_01 in interface/fixed. The benchmark
 assumes logical CPUs 4, 6, 8 and 10 and a 10 MHz performance counter.
 
-SI 4.4 uses a separate rotated circuit. In interface/rotated, geometry.py
-enumerates single faults, propagation.py compares circuits and noise.py
-evaluates the five rate pairs reported in rates.json.
+4. Closing window and transport
+-------------------------------
 
-4. Replay a closing window and the emulated link
-------------------------------------------------
-
-SI Tables 7 and 8 use a window with one open plane. A fixes 186 earlier
-contacts, then adds seven bits. At L=7, widening the local strip from
-seven to nine columns reduced the error count from 3,282 to 1,259 on the
-same 400,000 blocks. This rule differs from both messages in Section 3.
+One open plane (SI Tables 5 and 6)
 
     python -B interface/window/reproduce.py
     python -B interface/link/summary.py
-    python -B interface/calibration/reproduce.py
 
 The first command uses the four paired files to reproduce nine rows
 and 27 simultaneous intervals. Append --full --workers 2 to resimulate.
 The second decodes trace.npz and compares 104 traces with both CSV files.
-The third uses pairs.bin to recover the 99% error limits of 0.8115% and
-0.3214% in SI 7.3.3. Append --control to reconstruct the pairs from
-unsplit syndromes or --full to repeat the entire calibration.
 
 Timing on a new host. Use the Windows tools in Section 3. Replace 4 and
 6 with logical CPU indices on different physical cores. Choose a new
@@ -184,17 +205,15 @@ output name and use the same stem for both commands that refer to it.
     python -B interface/link/bench.py --out repeat.npz --cpu 4 6
     python -B interface/link/summary.py --stem repeat --write
 
-The output files repeat.csv and repeat_paired.csv appear in interface/link.
-In the recorded benchmark 12,000 blocks are reused across runs. They come
-from the development sample for Fig. 3. After 3,072 skipped blocks and
-72 warm-up blocks per group, the four groups use zero-based indices
-3,144 to 6,143. Counters and byte padding raise transmitted lengths to
-264, 384 or 480 bits. The link is emulated in shared memory.
+Find repeat.csv and repeat_paired.csv in interface/link. The emulation
+uses shared memory. The four groups reuse 12,000 blocks from the Fig. 3
+development sample across runs. Each group uses zero-based indices
+3,144 to 6,143 after 3,072 skipped blocks and 72 warm-up blocks.
+Counters and byte padding raise the payloads to 264, 384 or 480 bits.
 
-To regenerate inputs for the optional development benchmark, first run
-python -B interface/link/records.py. Then run the same bench.py command
-without --out repeat.npz. The following scripts reproduce the separate
-controls for window width, prefix availability and choice of reference.
+For the development sample, run python -B interface/link/records.py
+then bench.py as above without --out repeat.npz. To study window width,
+prefix availability or the choice of reference separately, run
 
     python -B interface/window/baseline/reproduce.py
     python -B interface/link/base/reproduce.py
@@ -204,7 +223,7 @@ Append --full to the window baseline or reference command to repeat
 its simulation. To measure the link control again, append --measure
 repeat --cpu 4 6 to the link/base command.
 
-SI Figs. 2 and 3. For the simulated windows, run the commands in order.
+SI Fig. 2. For the simulated windows, run the commands in order.
 
     python -B readout/experiment.py
     python -B readout/exact.py
@@ -222,71 +241,56 @@ SI Figs. 2 and 3. For the simulated windows, run the commands in order.
 The duration sweep uses the supplied pilot choice. To repeat the pilot,
 run python -B readout/duration/duration.py --pilot before the sweep.
 
-5. Decode the rotated circuit and device records
-------------------------------------------------
+5. Rotated circuit and Willow records
+-------------------------------------
 
-ED Fig. 1 and SI Table 4. The short command tests the circuit and the
-distance-three collision. The full command simulates 50,000 blocks per
-setting, 180 settings in all, and compares the outputs with
-data/circuit_2p1d.json.gz. The raw simulation writes to runs/rotated.
+Rotated circuit (ED Fig. 1 and SI Table 4)
+
+Choose the short test of the circuit and the distance-three collision,
+or repeat 50,000 blocks for each of 180 settings. The full run writes to
+runs/rotated and compares the paired histograms, budgets and errors with
+data/circuit_2p1d.json.gz.
 
     python -B experiments.py rotated
     python -B experiments.py rotated --full --workers 3
 
-ED Fig. 2 and the Kunlun and IBM preprint comparisons. To check the
-published tables offline use python -B experiments.py devices. To process
-the source records, choose an input directory outside the extraction.
-These commands use ../inputs. Keep the Kunlun decoder in that directory,
-separate from the Python environment for the neutral-atom analysis.
+Willow at several distances (ED Fig. 2)
+
+Run python -B experiments.py devices to recover the reported comparisons
+from the supplied aggregate records. To decode the original files, the
+combined replay also processes Kunlun and IBM for the extended preprint.
+Use a cache outside the extraction, here ../inputs. Keep the Kunlun
+dependency in the indicated subfolder.
 
     python -m pip install --no-deps --target ../inputs/kunlun_ldpc ldpc==0.1.53
     python -B experiments.py devices --full --cache ../inputs --workers 2
 
-The first run needs a connection for missing records. It checks 54
-Willow and Kunlun files and three IBM files, then rebuilds seven Willow
-series, five Kunlun series and 41 IBM acquisitions. See runs/devices/
-for willow.json and kunlun_ibm.json. Reuse the input directory on later
-runs. The default installation alone suffices for the table checks.
+The first run downloads missing inputs. It checks 54 Willow and Kunlun
+files and three IBM files. The seven Willow series, five Kunlun series
+and 41 IBM acquisitions are in runs/devices/willow.json and
+runs/devices/kunlun_ibm.json. Later runs can reuse the cache.
 
-SI Tables 5-6 and the neutral-atom comparison in the integral preprint.
-Use the following commands in order. The two sources.py steps retrieve
-only the required records. Once cached in hardware/sources/ they can
-be reused. The code and the circuit models are in this ZIP.
+Willow across storage times (SI Fig. 3 and Section 8.3.4)
 
-    python -m pip install ldpc==2.4.1
-    python -B hardware/sources.py willow
-    python -B matched/replay.py --workers 2
-    python -B matched/refit.py
-    python -B hardware/sources.py bluvstein
-    python -B hardware/atom_loss.py
-    python -B compare_quera_flags.py
-    python -B hardware/alternatives.py
-    python -B hardware/check_measurements.py
+Run python -B readout/contacts/check.py to compare the saved selected
+contacts and full-strip decisions shot by shot. Message lengths come
+from readout/contacts/layouts.json.gz. The file readout/tables/willow.csv
+gives changes for the separate four-plane window. At 130 rounds in Z
+the bootstrap and convolution limits give different classifications.
+SI 8.3.4 reports both.
 
-The matched replay checks predictions, margins and tie order. The refit
-recomputes confidence comparisons. The last step recomputes summaries
-from the decoded shots. It compares errors and paired intervals with
-data/results_soft_boundary.json and data/results_bluvstein.json.
-
-Willow contact selection and commitment across durations.
-
-For the saved decisions alone, run python -B readout/contacts/check.py.
-It compares selected.npz with the full strip records for each shot and
-checks message lengths against layouts.json.gz in readout/contacts.
-
-For a replay from the public recordings, fetch.py reads the distance-seven
-files from Google Quantum AI's google_105Q_surface_code_d3_d5_d7.zip
-on Zenodo (record 13273331). Only the fetch steps need a connection.
-Run this sequence in a fresh extraction. It selects a window in simulation
-at ten rounds before using the other durations.
+To decode from the source, start in a fresh extraction. The fetch steps
+retrieve the distance-seven files from Google Quantum AI's
+google_105Q_surface_code_d3_d5_d7.zip on Zenodo (record 13273331).
+The first two commands reproduce the ten-round reference and choose the
+window in simulation. The last two retrieve the remaining measurements.
 
     python -B readout/willow/fetch.py reference
     python -B readout/willow/protocol.py
-    python -B readout/willow_windows/extend.py simulate
     python -B readout/willow/fetch.py anchor
     python -B readout/willow/fetch.py reserved
 
-Contact selection (SI 7.3.4). With the inputs in place, run
+For contact selection, run
 
     python -B readout/contacts/replay.py --workers 4
 
@@ -297,65 +301,60 @@ Append --save new.npz to export instead. It rebuilds both bases at all
 mask seed is 616402000 + 2T and for Z it is one higher. Independent
 masks for the reduced messages use the corresponding seed plus 1,000.
 
-Window duration. Use the default download location from the fetch steps
-above. The preselected window has four planes. Five and six planes are
-exploratory comparisons on the same acquisitions. The 12-bit transfer
-reproduces the six-plane decisions.
+For the four-plane window, use the default download location and run
 
     python -B readout/willow/measure.py --workers 4
     python -B readout/willow/analyze.py
-    python -B readout/willow_windows/extend.py measure --workers 4
-    python -B readout/willow_windows/summary.py
-    python -B readout/willow_plane/transfer.py --workers 4
-    python -B readout/willow_plane/check.py
-    python -B willow_trends.py
 
-The DESIGN.md files under readout/duration, readout/willow and
-readout/willow_windows record the prespecified choices in Spanish.
-These dated inputs and the corresponding selection records retain
-their original identifiers so that their checksums stay verifiable.
+The three DESIGN.md files in readout/duration, readout/willow and
+readout/willow_windows are dated study records in Spanish. They preserve
+the prespecified decisions and are inputs to the corresponding scripts.
 
-To rebuild the supplied timing summaries from the per-shot traces, run
+6. Additional results in the extended preprint
+----------------------------------------------
 
-    python -B readout/willow_timing/analyze.py
-    python -B readout/willow_timing/control.py
-
-For a new timing measurement, replace 4 with an available logical CPU.
-Times exclude acquisition and transport between devices.
-
-    python -B readout/willow_timing/latency.py --cpu 4 --out repeat.npz
-    python -B readout/willow_timing/analyze.py repeat.npz
-
-6. Find results in the integral preprint
-----------------------------------------
-
-To draw all 15 numerical plots, including the seven additional preprint
-plots, run this command from the extraction root.
+The following commands use the same ZIP. For all 15 numerical plots
+in the extended preprint, run
 
     python -B make_figures.py --archive --output preprint_figures
 
-    Preprint    Article or SI       Additional preprint plot
-    Fig. 1c     Fig. 1c
-    Fig. 3      Fig. 4 diagram
-    Fig. 4      Fig. 2
-    Fig. 5      Fig. 3
-    Fig. 6                          projection_window.pdf
-    Fig. 7      SI Fig. 3
-    Fig. 9                          fig1_area_law_2d_scale.pdf
-    Fig. 10                         fig2_erasures_3L2_scale.pdf
-    Fig. 11                         fig3_comb_exact_dp.pdf
-    Fig. 18     ED Fig. 1
-    Fig. 19                         fig5_hardware.pdf
-    Fig. 20     SI Fig. 1
-    Fig. 24     SI Fig. 2
-    Fig. 25                         extended_soft_loss.pdf
-    Fig. 26     ED Fig. 2
-    Fig. 27                         fig5b_kunlun_ibm_virtual_bipartition.pdf
+    Preprint      File in preprint_figures/                    Article
+    Fig. 1c       constant_message.pdf                        Fig. 1c
+    Fig. 4        extended_certified_circuit.pdf              Fig. 2a-f
+    Fig. 5        interface_193.pdf                           Fig. 3
+    Fig. 6        projection_window.pdf
+    Fig. 7        timing_windows.pdf                          SI 2a, SI 3
+    Fig. 9        fig1_area_law_2d_scale.pdf
+    Fig. 10       fig2_erasures_3L2_scale.pdf
+    Fig. 11       fig3_comb_exact_dp.pdf
+    Fig. 18       fig4_2p1d_stim_modular.pdf                  ED 1
+    Fig. 19       fig5_hardware.pdf
+    Fig. 20       supp_duration.pdf                           SI 1a-e
+    Fig. 24       supp_readout.pdf                            SI 2b
+    Fig. 25       extended_soft_loss.pdf
+    Fig. 26       fig5a_willow_virtual_bipartition.pdf        ED 2
+    Fig. 27       fig5b_kunlun_ibm_virtual_bipartition.pdf
 
-SI Tables 1 through 8 correspond, in order, to preprint Tables XII,
-XIII, XIV, VIII, X, XI, IV and V. For proofs, use the section numbers
-of the document you are reading. The following commands
-cover the additional models in the preprint.
+Preprint Fig. 4f uses the same paired blocks as article Fig. 2f. The
+second page of article_diagrams.pdf gives the diagram for preprint
+Fig. 3. Pages 3 and 4 show the straight cuts and the staircase in F.21.
+SI Tables 1-6 correspond to preprint Tables XII, XIII, XIV, VIII, IV and V.
+
+Geometries and noise models
+
+For irregular boundaries, run
+
+    python -B verify.py --geometry
+
+geometry/layouts.py and geometry/crosscheck.py compare backward and
+forward fault propagation on small patches. geometry/staircase.py uses
+integer inequalities to bound transfer and return sums for all sizes.
+
+For the rotated circuit in interface/rotated, geometry.py
+enumerates single faults, propagation.py compares circuits and noise.py
+evaluates the five rate pairs reported in rates.json.
+
+To run the finite, planar and repetition-code examples, use
 
     python -B experiments.py finite
     python -B experiments.py planar
@@ -374,9 +373,14 @@ complete dynamic program run
     python -B experiments.py planar --full --workers 2
     python -B experiments.py comb --full
 
-The new tables appear under runs/planar and runs/comb. The compressed
-references in data/ supply the plots. For the extra chip and confidence
-panels, see Section 5.
+The new tables appear under runs/planar and runs/comb. The plots read
+the compressed reference data in data/.
+
+To check the archived coefficient tables with saved counts, run
+python -B verify.py --coefficients. Appendix H of the extended preprint
+gives the additional comparisons and their data sources.
+
+Projection and calibration
 
 Preprint Fig. 6a averages over faults and random seeds. Its 193-bit
 projection has a mean frame error bound below 0.6062%. The fixed matrix
@@ -394,20 +398,78 @@ Rounding each contribution upwards first gives 0.006061054869.
 The calculation in interface/projection/fraction.py also covers 156
 bits and bounds the fraction of unsuccessful seeds at 193 bits.
 
-To check the archived coefficient tables with saved counts, run
-python -B verify.py --coefficients. Appendix H of the integral preprint
-gives the additional comparisons and their data sources.
+For the calibration control, run
+
+    python -B interface/calibration/reproduce.py
+
+This uses pairs.bin to recover the 99% error limits of 0.8115% and
+0.3214%. Append --control to reconstruct the pairs from unsplit
+syndromes or --full to repeat the entire calibration.
+
+Additional Willow windows and timing
+
+Start with the distance-seven data and four-plane measurements in
+Section 5. These commands compare windows of five and six planes on
+the same records and reconstruct the six-plane decisions with 12 bits.
+
+    python -B readout/willow_windows/extend.py simulate
+    python -B readout/willow_windows/extend.py measure --workers 4
+    python -B readout/willow_windows/summary.py
+    python -B readout/willow_plane/transfer.py --workers 4
+    python -B readout/willow_plane/check.py
+    python -B willow_trends.py
+
+The last command checks 78 series and six slopes against willow_series.csv
+and willow_trends.csv. Slopes are in percentage points per 100 rounds.
+
+To rebuild the preprint timing summaries from the per-shot traces, run
+
+    python -B readout/willow_timing/analyze.py
+    python -B readout/willow_timing/control.py
+
+For a new timing measurement, replace 4 with an available logical CPU.
+Times exclude acquisition and transport between devices.
+
+    python -B readout/willow_timing/latency.py --cpu 4 --out repeat.npz
+    python -B readout/willow_timing/analyze.py repeat.npz
+
+Alternative messages and neutral-atom loss
+
+Use a separate environment with the dependencies from README.txt for
+this replay. The two sources.py commands retrieve the required
+measurements and cache them in hardware/sources/.
+
+    python -m pip install ldpc==2.4.1
+    python -B hardware/sources.py willow
+    python -B matched/replay.py --workers 2
+    python -B matched/refit.py
+    python -B hardware/sources.py bluvstein
+    python -B hardware/atom_loss.py
+    python -B compare_quera_flags.py
+    python -B hardware/alternatives.py
+    python -B hardware/check_measurements.py
+
+The matched replay checks predictions, margins and tie order. The refit
+recomputes confidence comparisons. The last step recomputes summaries
+from the decoded shots. It compares errors and paired intervals with
+data/results_soft_boundary.json and data/results_bluvstein.json.
 
 7. Sources and reuse
 --------------------
 
-Software and data summaries by Vicenzo Scavino Alfaro. See
-LICENSE.txt for the software and data terms. The original circuit
-implementations and summaries are archived at
-https://doi.org/10.5281/zenodo.25474172. All code used here is included.
+Vicenzo Scavino Alfaro. The ZIP contains the code and derived records
+used for the offline calculations. LICENSE.txt gives reuse terms.
+The extended preprint is arXiv:2612.08578. The software series and
+this release are available at
 
-The experimental comparisons use existing records partitioned in
-software. The original measurements retain their respective terms.
+https://doi.org/10.5281/zenodo.24815191
+https://github.com/vicenzoscavino1999/modular-qec-communication/tree/v1.5.0
+
+The original circuit implementations are archived at
+https://doi.org/10.5281/zenodo.25474172
+
+The device studies partition existing records in software. The original
+measurements retain their respective terms.
 
 Google Quantum AI, Willow (CC BY 4.0)
 https://doi.org/10.5281/zenodo.13273331

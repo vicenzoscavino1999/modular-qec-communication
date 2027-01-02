@@ -1,4 +1,4 @@
-"""Fixed contact selection for Willow at distance seven, Supplementary Section 7.3.4.
+"""Fixed contact selection for Willow at distance seven, Supplementary Section 8.3.4.
 
 Use the public matching graphs before looking at the measurement records.
 Detector and packet indices start at zero. Bell shares are synthetic.

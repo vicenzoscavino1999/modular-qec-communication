@@ -1,8 +1,9 @@
-"""Offline paired comparison for Section 7.3.4. Run replay.py for raw detector files."""
+"""Offline paired comparison for Section 8.3.4. Run replay.py for raw detector files."""
 import csv
 import gzip
 import hashlib
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,25 @@ if not __debug__:
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent.parent
 WINDOW = HERE.parent / "willow"
+
+
+def upper_count(changes):
+    """Upper percentile for 50 blocks and a 1/(2*26*100) tail."""
+    block_counts = Counter(map(int, changes.reshape(50, 1000).sum(axis=1)))
+    ways = {0: 1}
+    for _ in range(50):
+        nxt = defaultdict(int)
+        for k, weight in ways.items():
+            for count, freq in block_counts.items():
+                nxt[k + count] += freq * weight
+        ways = nxt
+    assert sum(ways.values()) == 50**50
+    cumulative = 0
+    for count in sorted(ways):
+        cumulative += ways[count]
+        if 5200 * cumulative >= 5199 * 50**50:
+            return count
+    raise AssertionError("Quantile not found")
 
 
 def main():
@@ -26,6 +46,7 @@ def main():
     assert len(rows) == 28 and {(r["basis"], int(r["T"])) for r in rows} == set(windows) | {("Z", 10), ("X", 10)}
     totals = {t: np.zeros(5, dtype=np.int64) for t in durations}
     supported = {"X": 0, "Z": 0}
+    exact = {"X": 0, "Z": 0}
     with np.load(HERE / "selected.npz", allow_pickle=False) as packed:
         assert set(maps) == set(packed.files) == {r["basis"] + r["T"] for r in rows}
         for row in rows:
@@ -68,14 +89,22 @@ def main():
             meets = float(v["hi99_pct"]) <= 0.10
             assert v["status"] == ("supported" if meets else "undetermined")
             supported[b] += int(meets)
+            upper = upper_count(win != ref)
+            assert abs(100 * upper / len(ref) - float(v["conv_hi1000_pct"])) < 1e-10
+            exact[b] += int(upper <= 50)
+            assert (meets != (upper <= 50)) == (b == "Z" and t == 130)
+            if b == "Z" and t in (50, 130):
+                assert (float(v["hi99_pct"]), upper) == (0.100, 50 if t == 50 else 51)
             totals[t] += (len(ref), changes, d, errors, e)
     assert tuple(totals[13]) == (100000, 0, 33, 10411, 10416)
     assert tuple(totals[250]) == (100000, 0, 47, 49612, 49617)
     assert supported == {"X": 13, "Z": 5}
+    assert exact == {"X": 13, "Z": 4}
     shots, reduced, early, _, _ = sum(totals.values())
     assert (shots, reduced, early) == (1300000, 0, 647)
     print(f"PASS Willow contacts | {reduced:,} changes in {shots:,} decisions | 250 rounds: 2,500 -> 754 Z / 755 X bits")
-    print(f"Separate four-plane window | {early:,} changes ({100*early/shots:.3f}%) | 13/13 X and 5/13 Z met the criterion")
+    print(f"Separate four-plane window | {early:,} changes ({100*early/shots:.3f}%) | 200,000 resamples: 13/13 X and 5/13 Z")
+    print("Exact block convolution: 13/13 X and 4/13 Z. Only Z at 130 rounds changes (0.100% to 0.102%).")
     print("Pooled full-strip errors at 13 and 250 rounds: 10.41% and 49.61%. Development rows excluded.")
 
 

@@ -1,4 +1,4 @@
-"""Reproduce the numerical checks for the circuit, raw messages, readout and matched risks."""
+"""Reproduce the article's numerical results from the supplied records."""
 import argparse, hashlib, json, os, shutil, subprocess, sys, tempfile
 from fractions import Fraction as Q
 from pathlib import Path
@@ -223,13 +223,15 @@ def analyze(d,full):
     dest=d/'memory'
     if full:
         equal_counts(dest/'duration/counts.json',d/'reference.json')
-    for folder,script,table in [('budgets','analyse.py','budgets.csv'),
+    for folder,script,table in [('', 'analyse_T.py', 'paired_results.csv'),
+                                ('', 'analyse_W.py', 'width_results.csv'),
+                                ('budgets','analyse.py','budgets.csv'),
                                 ('duration','analyse.py','results.csv')]:
         target=dest/folder/table
         target.rename(d/table)
         subprocess.run(PY+[str(dest/folder/script)],check=True,cwd=d)
         assert target.read_bytes()==(d/table).read_bytes(), table
-    print('PASS budget and duration tables reproduced byte for byte.')
+    print('PASS width, budget and duration tables reproduced byte for byte.')
     subprocess.run(PY+[str(dest/'figures/duration.py'),str(d/'supp_duration.pdf')],check=True,cwd=d)
     assert (d/'supp_duration.pdf').stat().st_size>1000
     extra_checks(dest)
@@ -388,7 +390,7 @@ def finite_checks():
         assert sample['lossless_packets_checked']==3*sample['blocks']
         assert all(sample['mismatched_'+k]==0 for k in ('packets','records','decisions'))
     assert report['raw_rank']==3072 and report['reference_payload']==193
-    # SI 7.1.1. Each round gives 6 fresh masks; 90 interior
+    # SI 8.1.1. Each round gives 6 fresh masks; 90 interior
     # values on each of 32 planes give the entropy contribution.
     from math import log2
     masks, interior = 6*31, 90*32
@@ -403,7 +405,7 @@ def finite_checks():
     a,b=target.numerator,target.denominator
     assert 1000**(1000*b) > 2**a * 999**(999*b)
     assert threshold > report['reference_payload']
-    print('PASS SI 7.1.1: lossless prefix coding > 218.85 bits on average; '
+    print('PASS SI 8.1.1: lossless prefix coding > 218.85 bits on average; '
           'decision payload = 193 bits',flush=True)
     lengths=[cc[k]['payload']['sum'] for k in ('coordinates','combinatorial','arithmetic')]
     assert lengths==[302294616,211563805,182361071]
@@ -412,17 +414,83 @@ def finite_checks():
     assert report['shared_table_bits']==314928 and round(bits+314928/cc['blocks'],2)==486.59
     print('PASS FINITE including saved compression counts',flush=True)
 
+def geometry_checks():
+    for name in ('orientation', 'layouts', 'staircase', 'crosscheck'):
+        subprocess.run(PY+[str(BASE/'geometry'/(name+'.py'))],cwd=BASE,check=True)
+    print('PASS GEOMETRY',flush=True)
+
+def article_data(work):
+    """Rebuild the strip and global error rates from the 64 production batches."""
+    sys.path.insert(0, str(BASE/'modular_qec'))
+    from circuit.sim_certified_point import METHODS, wilson
+    record = read(BASE/'data/results_certified_point.json')
+    shards = record['production_shards']
+    rows = record['results']
+    assert len(shards) == 64 and sum(r['shots'] for r in shards) == 3_200_000
+    assert len(rows) == len(METHODS)*len(record['validation']) == 30
+    for row in rows:
+        group = [g for g in shards if (g['n'],g['scenario']) == (row['n'],row['scenario'])]
+        i = METHODS.index(row['decoder'])
+        shots = sum(g['shots'] for g in group)
+        errors = sum(g['errors'][i] for g in group)
+        assert shots == row['shots'] and errors == row['errors']
+        assert row['risk'] == errors/shots and row['wilson95'] == wilson(errors,shots)
+        assert all(g['packet' if i == 0 else 'raw'] == row['packet_bits'] for g in group)
+    print("PASS Fig. 2a,b and SI Table 1: 30 results from 64 batches",flush=True)
+    for study in ('rotated','devices'):
+        subprocess.run(PY+[str(BASE/'experiments.py'),study,'--output',str(work)],cwd=BASE,check=True)
+    subprocess.run(PY+[str(BASE/'willow_trends.py')],cwd=BASE,check=True)
+
+
+def run_suite(full, figures):
+    with tempfile.TemporaryDirectory(dir=BASE,prefix='local_') as t:
+        d=Path(t)
+        replay=experiments(d,full)
+        try:
+            print("\n1. Local records, communication and error bounds (Figs. 1 and 2)",flush=True)
+            for script in ['check_W.py','hidden_signs/check_parity.py','constants/check_constant.py']:
+                extra=['--quick'] if script=='check_W.py' else []
+                subprocess.run(PY+[str(SRC/script),*extra],check=True,cwd=d)
+            check_paths(full)
+            print("\n2. Lossless compression and the fixed message (Figs. 2c and 3)",flush=True)
+            finite_checks()
+            geometry_checks()
+            print("\n3. Late messages, gates and decision time (Fig. 4 and SI Notes 4-6)",flush=True)
+            resource_checks()
+            extensions(full)
+            print("\n4. CPU traces and paired records (Extended Data and SI Note 8)",flush=True)
+            interface_checks(full)
+            article_data(d)
+            print("\n5. Further bounds for the integral preprint",flush=True)
+            check_exponents()
+        finally:
+            if replay is not None and replay.wait():
+                raise RuntimeError("Intermediate duration replay failed")
+        print("\n6. Widths and storage times (Figs. 1c, 2d-f and SI Fig. 1)",flush=True)
+        analyze(d,full)
+        subprocess.run(PY+[str(BASE/"long_duration/analysis.py")],cwd=BASE,check=True)
+        if figures:
+            subprocess.run(PY+[str(BASE/'make_figures.py'),'--output',str(BASE/'figures')],cwd=BASE,check=True)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     mode=p.add_mutually_exclusive_group()
     mode.add_argument('--full',action='store_true',help='Rebuild path bounds and replay the additional 500,000 blocks')
     mode.add_argument('--coefficients',action='store_true',help='Check the preprint exponent and coefficient tables with saved path counts')
     mode.add_argument('--extensions', action='store_true', help='Raw parities, two messages, readout and paired comparisons')
-    mode.add_argument('--resources', action='store_true', help='Article Fig. 4 and preprint Appendix F: finite tests of gates, accepted blocks and decision time')
-    mode.add_argument('--interface',action='store_true',help='Figure 6 of the preprint, the random projection, Tables IV and V, calibration and controls')
-    mode.add_argument('--finite',action='store_true',help='Article Figs. 2c and 3, lossless bound, fixed matrix, CPU replays, random seeds and rotated code')
+    mode.add_argument('--resources', action='store_true', help='Fig. 4: finite tests of gate counts, accepted blocks and decision time')
+    mode.add_argument('--interface',action='store_true',help='SI Tables 5-6, Willow contact selection and preprint controls')
+    mode.add_argument('--finite',action='store_true',help='Figs. 2c and 3: compression, fixed matrix, paired decisions, timing traces and rotated-code control')
+    mode.add_argument('--geometry',action='store_true',help='Logical paths, circuit signatures and staircase transfer bounds')
+    p.add_argument('--figures',action='store_true',help='Also generate the eight article and supplement plots in figures/')
     args=p.parse_args()
+    if args.figures and any((args.geometry,args.finite,args.interface,args.resources,args.extensions,args.coefficients)):
+        p.error("Use --figures alone or with --full.")
     check_files()
+    if args.geometry:
+        geometry_checks()
+        return
     if args.finite:
         finite_checks()
         return
@@ -436,28 +504,13 @@ def main():
         extensions(False)
         print('PASS EXTENSIONS')
         return
-    check_exponents()
     if args.coefficients:
+        check_exponents()
         sys.path.insert(0,str(SRC/'bell_strips'))
         import check_strips
         check_coefficients(check_strips.c)
         return
-    finite_checks()
-    interface_checks(args.full)
-    resource_checks()
-    extensions(args.full)
-    subprocess.run(PY+[str(BASE/"long_duration/analysis.py")],cwd=BASE,check=True)
-    with tempfile.TemporaryDirectory(dir=BASE,prefix='local_') as t:
-        d=Path(t)
-        replay=experiments(d,args.full)
-        try:
-            for script in ['hidden_signs/check_parity.py','constants/check_constant.py']:
-                subprocess.run(PY+[str(SRC/script)],check=True,cwd=d)
-            check_paths(args.full)
-        finally:
-            if replay is not None and replay.wait():
-                raise RuntimeError("Intermediate duration replay failed")
-        analyze(d,args.full)
+    run_suite(args.full, args.figures)
     print('PASS', 'FULL' if args.full else 'QUICK')
 if __name__=='__main__':
     main()

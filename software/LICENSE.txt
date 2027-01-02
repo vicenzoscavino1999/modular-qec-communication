@@ -26,9 +26,11 @@ The MIT grant above covers the author's original software in this distribution.
 Vicenzo Scavino Alfaro licenses the manuscript, its original figures and the
 author-created derived data under the Creative Commons Attribution 4.0
 International License (CC BY 4.0). To attribute this work, credit Vicenzo
-Scavino Alfaro, “Classical Communication Area Laws and Rate--Exponent Trade-offs in Modular Quantum Error Correction” (2026), link to the license and indicate any
-changes. License terms: https://creativecommons.org/licenses/by/4.0/
+Scavino Alfaro, “Local decoding changes how communication scales in a
+modular quantum memory” (2026), link to the license and indicate any changes.
+https://creativecommons.org/licenses/by/4.0/
 
-Third-party code, software dependencies, and original Willow, Kunlun, IBM and Harvard/QuEra data
-retain their original licenses and notices. Source records and attribution
-are given in the README and the manuscript bibliography.
+Third-party code, software dependencies and original Willow, Kunlun, IBM
+and Harvard/QuEra data retain their original licenses and notices. Sources
+and attribution appear in REPLAYS.txt, Section 7, and in the manuscript
+bibliography.
